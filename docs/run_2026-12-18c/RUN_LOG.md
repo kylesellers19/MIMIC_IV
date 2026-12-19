@@ -106,3 +106,10 @@ All four scripts were copied aside first. Each now writes the sentences added by
   - `scripts/llm_timing_test.py`
   - `docs/adjudication/criteria_revision_proposal.md`
 - **Reading taken: committing this run's own records.** This run's folder is committed after this entry. `FINAL_REPORT.md`, `BLOCKERS.md` and the last log entry are written after the range gate and committed last, after the gate passes on them again.
+
+## Phase 9: final report
+
+- **Nine commits** on `spark-pipeline` (`4c5af80` … `5ff0a35`). The full-range gate (`b12c57d` → `5ff0a35`, 140 files, 9 commits one by one) passes. Nothing was pushed.
+- **Protected files re-hashed against the start of (c):** all match except `scripts/run1110_push_gate.py`, which was changed on purpose in Phase 2 and committed in `08ef65e`. Frozen files and lock records are unchanged, and the plan is unchanged.
+- **Push readiness:** `scripts/run1110_gated_push.sh` pushes the local `run/2026-09-19` (still `b12c57d`). A fast-forward to `spark-pipeline` comes first; the commands are in `FINAL_REPORT.md` §5. Not done.
+- **`FINAL_REPORT.md` and `BLOCKERS.md` written.** They are committed with this entry after the gate passes on them.

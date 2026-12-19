@@ -15,9 +15,18 @@ CHECKS (exit status 1 if any fails)
         rule's lexicon; d3 any window of 30 or more characters that matches a liver-extractor sentence,
         its neighbours or its heading; d4 any heading value of four or more words from the private
         heading tables;
-    (e) counts 1-10 in count columns (markdown tables and count-like JSON keys);
+    (e) counts 1-10 in count columns (markdown tables and count-like JSON keys). A column whose cells are
+        bin labels (it holds a range such as "3-5" or an open bin such as "6+") is a category column,
+        and its small integers are labels, not counts (run_2026-12-18c);
     (f) scripts/masld_config.py: any deleted or changed line;
-    (g) a frozen or locked artifact whose hash differs from this run's start.
+    (g) a frozen or locked artifact whose hash differs from this run's start, and (run_2026-12-18c) a locked
+        GOLD_HOLDOUT artifact whose hash differs from the value in its own lock record
+        (`locked_predictions.json`, `llm_gold_lock.json`). Locked files are hashed and never parsed;
+    (h) a count below 11 recoverable from what the same table or object prints (run_2026-12-18b, F-01/F-02):
+        h1 a percentage whose stated denominator implies a count, or complement, of 1-10;
+        h2 two paired count columns (keep/drop, current/revised, before/after, ...) that differ by 1-10;
+        h3 a suppressed cell ("<11") that equals a printed total minus the other printed cells of its row
+           or column.
 
 EXEMPTIONS FOR (d3) AND (d4), each narrow and stated
     1. the same text already appears in a tracked file at the remote base (it is already public and
@@ -406,32 +415,191 @@ def count_like_key(key):
     return bool(toks & COUNT_KEY_TOKENS) and not (toks & NOT_PATIENT_TOKENS)
 
 
+BIN_LABEL = re.compile(r"^\*{0,2}\s*(\d[\d,]*\s*[-–]\s*\d[\d,]*|\d[\d,]*\s*\+|[≥>]=?\s*\d[\d,]*)\s*\*{0,2}$")
+
+
+def _md_tables(lines):
+    """[(lower-cased header cells, [(line number, cells), ...]), ...] for each markdown table."""
+    out, header, rows = [], None, []
+    for i, line in enumerate(lines + [""], 1):
+        if not line.lstrip().startswith("|"):
+            if header is not None:
+                out.append((header, rows))
+            header, rows = None, []
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if header is None:
+            header = [c.lower() for c in cells]
+        elif not all(set(c) <= set("-: ") for c in cells):
+            rows.append((i, cells))
+    return out
+
+
+def category_columns(header, rows):
+    """Indexes of columns that hold bin labels: some cell is a range ("3-5"), an open bin ("6+", "≥6").
+    A suppressed cell ("<11") is a count, never a label, so it does not make a column categorical."""
+    cols = set()
+    for j in range(len(header)):
+        vals = [r[j] for r in rows if j < len(r)]
+        if any(BIN_LABEL.match(v) for v in vals):
+            cols.add(j)
+    return cols
+
+
 def check_small_counts(path, text, added_linenos):
     """Counts 1-10 in count columns of markdown tables, and in count-like JSON keys. Only added lines."""
     bad = []
     lines = text.splitlines()
     if path.endswith(".md"):
-        header = None
-        for i, line in enumerate(lines, 1):
-            if not line.lstrip().startswith("|"):
-                header = None
-                continue
-            cells = [c.strip() for c in line.strip().strip("|").split("|")]
-            if header is None:
-                header = [c.lower() for c in cells]
-                continue
-            if all(set(c) <= set("-: ") for c in cells):
-                continue
-            if i not in added_linenos:
-                continue
-            for h, c in zip(header, cells):
-                if COUNT_HEADER.search(h) and re.fullmatch(r"[1-9]|10", c.replace(",", "").replace("*", "")):
-                    bad.append({"file": path, "line": i, "column": h})
+        for header, rows in _md_tables(lines):
+            labels = category_columns(header, [r for _, r in rows])
+            for i, cells in rows:
+                if i not in added_linenos:
+                    continue
+                for j, (h, c) in enumerate(zip(header, cells)):
+                    if j in labels:
+                        continue
+                    if COUNT_HEADER.search(h) and re.fullmatch(r"[1-9]|10", c.replace(",", "").replace("*", "")):
+                        bad.append({"file": path, "line": i, "column": h})
     elif path.endswith(".json"):
         for i, line in enumerate(lines, 1):
             m = JSON_INT.match(line)
             if m and i in added_linenos and count_like_key(m.group(1)) and 1 <= int(m.group(2)) <= 10:
                 bad.append({"file": path, "line": i, "key": m.group(1)})
+    return bad
+
+
+# ----------------------------------------------------------------------------- (h)
+# run_2026-12-18b Phase 7.3. Counts below 11 that a reader gets back by arithmetic on what is printed beside them.
+PCT_HEADER = re.compile(r"%|pct|percent|share|rate")
+PAIR_WORDS = re.compile(r"\b(keep|drop|current|revised|before|after|old|new|with|without|v1|v2|original|corrected|"
+                        r"no5719|571\.9 removed|571\.9 kept)\b")
+TOTAL_LABEL = re.compile(r"^\**\s*(total|all|overall|sum)\b", re.I)
+SUPPRESSED = re.compile(r"^<\s*11$")
+PCT_KEY = re.compile(r"(^|_)(pct|percent|share)($|_)|_pct$|pct_")
+DENOM_KEYS = ("n", "denominator", "charts", "admissions", "subjects", "patients")
+
+
+def _num(c):
+    c = c.replace(",", "").replace("*", "").strip()
+    m = re.fullmatch(r"-?\d+(\.\d+)?", c)
+    return float(c) if m else None
+
+
+def _pct(c):
+    m = re.match(r"^\**\s*(-?\d+(?:\.\d+)?)\s*%?", c.replace(",", ""))
+    return float(m.group(1)) if m else None
+
+
+def _small_implied(p, n):
+    """Counts the percentage `p` of `n` can stand for, given its printed precision; True if every reading is a
+    count or complement of 1-10 (so the printed number pins a suppressed count)."""
+    if not n or n <= 0 or p is None or not (0 <= p <= 100):
+        return False
+    k = round(p * n / 100)
+    return (1 <= k <= 10) or (1 <= n - k <= 10)
+
+
+def _tables(lines):
+    """-> [(header, [(lineno, cells)])] for each markdown table."""
+    out, header, rows = [], None, []
+    for i, line in enumerate(lines + [""], 1):
+        if not line.lstrip().startswith("|"):
+            if header is not None:
+                out.append((header, rows))
+            header, rows = None, []
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if header is None:
+            header = [c.lower() for c in cells]
+        elif not all(set(c) <= set("-: ") for c in cells):
+            rows.append((i, cells))
+    return out
+
+
+def check_recovery(path, text, added_linenos):
+    """(h) counts below 11 recoverable by arithmetic. Only findings on added lines are reported."""
+    bad = []
+    lines = text.splitlines()
+    if path.endswith(".md"):
+        for header, rows in _tables(lines):
+            ncol = [j for j, h in enumerate(header) if COUNT_HEADER.search(h) and not PCT_HEADER.search(h)]
+            pcol = [j for j, h in enumerate(header) if PCT_HEADER.search(h) and " of " not in f" {h} "]
+            # a column whose percentages add to about 100 is a share of the table total, not of each row's n
+            colsum = {j: sum(_pct(c[j]) or 0 for _, c in rows if j < len(c)) for j in pcol}
+            pcol = [j for j in pcol if not (len(rows) > 1 and 99.0 <= colsum[j] <= 101.0)]
+            for i, cells in rows:
+                if i not in added_linenos:
+                    continue
+                # h1: percentage over a denominator printed in the same row
+                dens = [_num(cells[j]) for j in ncol if j < len(cells)]
+                dens = [d for d in dens if d is not None and d >= 11]
+                if len(dens) == 1:
+                    for j in pcol:
+                        if j < len(cells) and _small_implied(_pct(cells[j]), dens[0]):
+                            bad.append({"file": path, "line": i, "kind": "h1_percentage_implies_small_count", "column": header[j]})
+                # h2: paired count columns that differ by 1-10
+                paired = [j for j in ncol if PAIR_WORDS.search(header[j])]
+                for a in range(len(paired)):
+                    for b in range(a + 1, len(paired)):
+                        ja, jb = paired[a], paired[b]
+                        if jb < len(cells):
+                            x, y = _num(cells[ja]), _num(cells[jb])
+                            if x is not None and y is not None and x >= 11 and y >= 11 and 1 <= abs(x - y) <= 10:
+                                bad.append({"file": path, "line": i, "kind": "h2_paired_counts_differ_by_1_to_10",
+                                            "column": f"{header[ja]} / {header[jb]}"})
+                # h3, by row: one suppressed cell, a total column, every other count cell printed
+                tot = [j for j in ncol if re.search(r"total|all\b", header[j])]
+                parts = [j for j in ncol if j not in tot]
+                sup = [j for j in parts if j < len(cells) and SUPPRESSED.match(cells[j])]
+                if tot and len(sup) == 1 and all(_num(cells[j]) is not None for j in parts if j != sup[0] and j < len(cells)) \
+                        and tot[0] < len(cells) and _num(cells[tot[0]]) is not None:
+                    bad.append({"file": path, "line": i, "kind": "h3_suppressed_cell_follows_from_row_total", "column": header[sup[0]]})
+            # h2, by row: rows whose labels differ only by a pairing word (".., keep" / ".., drop")
+            strip = lambda c: PAIR_WORDS.sub("", c.lower()).strip(" ,;:-()")
+            labelled = [(i, c) for i, c in rows if c and PAIR_WORDS.search(c[0].lower())]
+            for x in range(len(labelled)):
+                for y in range(x + 1, len(labelled)):
+                    (i1, c1), (i2, c2) = labelled[x], labelled[y]
+                    if strip(c1[0]) != strip(c2[0]) or not (i1 in added_linenos or i2 in added_linenos):
+                        continue
+                    for j in ncol:
+                        if j < len(c1) and j < len(c2):
+                            u, v = _num(c1[j]), _num(c2[j])
+                            if u is not None and v is not None and u >= 11 and v >= 11 and 1 <= abs(u - v) <= 10:
+                                bad.append({"file": path, "line": i2, "kind": "h2_paired_counts_differ_by_1_to_10", "column": header[j]})
+            # h3, by column: a total row and exactly one suppressed cell in a count column
+            totrow = [(i, c) for i, c in rows if c and TOTAL_LABEL.match(c[0])]
+            if totrow:
+                for j in ncol:
+                    body = [(i, c) for i, c in rows if (i, c) not in totrow and j < len(c)]
+                    sup = [(i, c) for i, c in body if SUPPRESSED.match(c[j])]
+                    rest_ok = all(_num(c[j]) is not None for i, c in body if not SUPPRESSED.match(c[j]))
+                    if len(sup) == 1 and rest_ok and j < len(totrow[0][1]) and _num(totrow[0][1][j]) is not None \
+                            and (sup[0][0] in added_linenos or totrow[0][0] in added_linenos):
+                        bad.append({"file": path, "line": sup[0][0], "kind": "h3_suppressed_cell_follows_from_column_total", "column": header[j]})
+    elif path.endswith(".json"):
+        try:
+            obj = json.loads(text)
+        except ValueError:
+            return bad
+
+        def walk(o):
+            if isinstance(o, dict):
+                n = next((o[k] for k in DENOM_KEYS if isinstance(o.get(k), int) and not isinstance(o.get(k), bool)), None)
+                if n is not None and n >= 11:
+                    for k, v in o.items():
+                        if isinstance(v, (int, float)) and not isinstance(v, bool) and PCT_KEY.search(k.lower()) and _small_implied(v, n):
+                            rx = re.compile(r'^\s*"' + re.escape(k) + r'"\s*:\s*' + re.escape(json.dumps(v)) + r"\s*,?\s*$")
+                            hit = [i for i, line in enumerate(lines, 1) if i in added_linenos and rx.match(line)]
+                            if hit:
+                                bad.append({"file": path, "line": hit[0], "kind": "h1_percentage_implies_small_count", "key": k})
+                for v in o.values():
+                    walk(v)
+            elif isinstance(o, list):
+                for v in o:
+                    walk(v)
+        walk(obj)
     return bad
 
 
@@ -447,6 +615,36 @@ def sha(p):
         for b in iter(lambda: f.read(1 << 20), b""):
             h.update(b)
     return h.hexdigest()
+
+
+LOCK_RECORDS = {"predictions": "docs/run_2026-09-19/results/locked_predictions.json",
+                "llm": "docs/run_2026-10-27/results/llm_gold_lock.json"}
+LOCK_MODEL_DIR = "models/run_2026-09-19"
+LOCK_PRED_DIR = "data/processed/run_2026-09-19_preds"
+
+
+def lock_record_hashes(records=None):
+    """{path: sha256} for every artifact the two lock records name. Reads the records (tracked JSON) only."""
+    records = records or LOCK_RECORDS
+    a = json.load(open(records["predictions"]))
+    out = {a["file"]: a["sha256"]}
+    out.update({f"{LOCK_MODEL_DIR}/{k}": v["sha256"] for k, v in a.get("models", {}).items()})
+    out.update({f"{LOCK_PRED_DIR}/{k}": v for k, v in a.get("prediction_files", {}).items()})
+    b = json.load(open(records["llm"]))
+    out.update({k: v["sha256"] for k, v in b["files"].items()})
+    out[b["manifest"]["path"]] = b["manifest"]["sha256"]
+    return out
+
+
+def check_lock_records(records=None):
+    """Hash, and only hash, each locked artifact against its lock record. Nothing in a locked file is parsed."""
+    drift = []
+    for p, want in sorted(lock_record_hashes(records).items()):
+        if not os.path.exists(p):
+            drift.append({"file": p, "problem": "missing"})
+        elif sha(p) != want:
+            drift.append({"file": p, "problem": "hash differs from lock record"})
+    return drift
 
 
 def check_frozen(start):
@@ -468,6 +666,7 @@ def run_gate(base):
     res = {"base": sh("git", "rev-parse", base).strip(), "head": sh("git", "rev-parse", "HEAD").strip(),
            "files_inspected": len(net), "commits_inspected": len([u for u in units if u[0] != "staged"]), "checks": {}}
     merged, paths, types, small, config = {}, set(net), dict(net), [], check_config(net)
+    recov = []                                            # (h), run_2026-12-18b
     for label, ch, text_of in units:
         for p, rec in ch.items():
             paths.add(p)
@@ -479,6 +678,7 @@ def run_gate(base):
                                     binary=types[p].get("binary") or rec.get("binary"))
                 if p.endswith((".md", ".json")) and not rec.get("binary"):
                     small += [dict(f, file=f"{label}::{p}") for f in check_small_counts(p, text_of(p), {n for n, _ in rec["added"]})]
+                    recov += [dict(f, file=f"{label}::{p}") for f in check_recovery(p, text_of(p), {n for n, _ in rec["added"]})]
         config += [dict(f, file=f"{label}::{f['file']}") for f in check_config(ch)]
     res["checks"]["a_forbidden_paths"] = {"findings": check_paths(paths)}
     res["checks"]["b_tabular_or_binary"] = {"findings": check_filetypes(types)}
@@ -490,9 +690,12 @@ def run_gate(base):
                                     **{k: len(v) for k, v in found.items()}}
     res["checks"]["e_small_counts"] = {"findings": small}
     res["checks"]["f_config_append_only"] = {"findings": config}
+    res["checks"]["h_recoverable_small_counts"] = {"findings": recov}
     start = json.load(open(f"{RES}/frozen_hashes_start.json"))
-    res["checks"]["g_frozen_hashes"] = {"findings": check_frozen(start),
-                                        "artifacts_checked": len(start["frozen"]) + len(start["locked"])}
+    locks = lock_record_hashes()
+    res["checks"]["g_frozen_hashes"] = {"findings": check_frozen(start) + check_lock_records(),
+                                        "artifacts_checked": len(start["frozen"]) + len(start["locked"]),
+                                        "lock_record_artifacts_checked": len(locks)}
     for c in res["checks"].values():
         c["pass"] = not c["findings"]
     res["all_pass"] = all(c["pass"] for c in res["checks"].values())

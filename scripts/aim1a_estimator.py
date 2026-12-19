@@ -425,6 +425,254 @@ def run(adjudication_paths, resolution_path=None, strata_path=None, group_cols=(
     return result
 
 
+# ----------------------------------------------------------------------------------------------
+# Domain estimation (added 2026-12-18, run_2026-12-18b Phase 1). A NEW code path: nothing above calls it,
+# and nothing above was changed. It answers "what would the estimates be if the cells were defined
+# differently from the stratification the sample was drawn on" (for example the code axis with ICD-9 571.9
+# removed, decision D-01) WITHOUT re-weighting the sample:
+#   * every chart keeps the design weight of the stratum it was drawn from (fixed at sampling time);
+#   * domain membership (which of the four cells the chart belongs to under the alternative definition) is
+#     supplied separately, chart by chart;
+#   * Horvitz-Thompson domain totals:  T_d = sum_i w_i' 1[d_i = d] y_i,   N_d = sum_i w_i 1[d_i = d].
+# "Insufficient information" is handled as in the stratum estimator: EXCLUDED means the charts of a design
+# stratum that are not insufficient carry the stratum's weight between them (w_i' = w_h n_h / (n_h - ins_h),
+# 0 for the insufficient charts), COUNTED NEGATIVE means w_i' = w_i and y_i = 0.
+# When every chart's domain equals its stratum, T_d = N_d p_d of the stratum estimator and every point
+# estimate, linearized SE and bootstrap replicate equals the stratum estimator's (tests/test_aim1a_domain.py).
+# ----------------------------------------------------------------------------------------------
+def _domain_arrays(strata, domains, outcomes, weights_i):
+    """Validate and coerce per-chart inputs. strata/domains: cell names; outcomes: 'pos'/'neg'/'ins'."""
+    h = np.asarray(strata, dtype=object)
+    d = np.asarray(domains, dtype=object)
+    y = np.asarray(outcomes, dtype=object)
+    w = np.asarray(weights_i, dtype=float)
+    if not (len(h) == len(d) == len(y) == len(w)):
+        raise ValueError("strata, domains, outcomes and weights must have one entry per chart")
+    bad = set(h) - set(CELLS) | set(d) - set(CELLS)
+    if bad:
+        raise ValueError(f"unknown cell labels {sorted(map(str, bad))}")
+    if set(y) - {"pos", "neg", "ins"}:
+        raise ValueError("outcomes must be 'pos', 'neg' or 'ins'")
+    for c in CELLS:
+        wc = w[h == c]
+        if wc.size and not np.all(wc == wc[0]):
+            raise ValueError(f"design weights differ within stratum {c}: weights are fixed per stratum at sampling")
+    return h, d, y, w
+
+
+def domain_counts(strata, domains, outcomes):
+    """{stratum: {domain: {"n", "x", "ins"}}} -- the sufficient statistics of the domain estimator."""
+    out = {}
+    for hc in CELLS:
+        in_h = [i for i, s in enumerate(strata) if s == hc]
+        out[hc] = {}
+        for dc in CELLS:
+            idx = [i for i in in_h if domains[i] == dc]
+            if idx:
+                out[hc][dc] = {"n": len(idx), "x": sum(outcomes[i] == "pos" for i in idx),
+                               "ins": sum(outcomes[i] == "ins" for i in idx)}
+    return out
+
+
+def domain_point_estimates(strata, domains, outcomes, weights_i, insufficient="exclude"):
+    """Under-capture, note-rule PPV and sensitivity (proportions) with cells defined by `domains`.
+
+    Arithmetic is ordered so that, when domains == strata, the result is bit-identical to point_estimates.
+    """
+    h, d, y, w = _domain_arrays(strata, domains, outcomes, weights_i)
+    wh = {c: (w[h == c][0] if np.any(h == c) else 0.0) for c in CELLS}
+    nh = {c: int(np.sum(h == c)) for c in CELLS}
+    insh = {c: int(np.sum((h == c) & (y == "ins"))) for c in CELLS}
+    neff = {c: (nh[c] - insh[c] if insufficient == "exclude" else nh[c]) for c in CELLS}
+    Np = {dc: 0 for dc in CELLS}
+    Nd = {dc: 0 for dc in CELLS}
+    for dc in CELLS:
+        for hc in CELLS:
+            m = (h == hc) & (d == dc)
+            if not np.any(m):
+                continue
+            x = int(np.sum(m & (y == "pos")))
+            Nd[dc] = Nd[dc] + wh[hc] * int(np.sum(m))
+            if neff[hc] > 0:
+                Np[dc] = Np[dc] + (wh[hc] * nh[hc]) * (x / neff[hc])
+    total_pos = sum(Np[c] for c in CELLS)
+    codeneg_pos = sum(Np[c] for c in CODE_NEG)
+    notepos_pos = sum(Np[c] for c in NOTE_POS)
+    notepos_N = sum(Nd[c] for c in NOTE_POS)
+    return {
+        "under_capture": codeneg_pos / total_pos if total_pos > 0 else float("nan"),
+        "ppv": notepos_pos / notepos_N if notepos_N > 0 else float("nan"),
+        "sensitivity": notepos_pos / total_pos if total_pos > 0 else float("nan"),
+    }
+
+
+def domain_population_sizes(strata, domains, weights_i):
+    """Estimated population size of each domain cell, N_d = sum_i w_i 1[d_i = d]; sums to sum_h N_h."""
+    h, d, _, w = _domain_arrays(strata, domains, ["neg"] * len(strata), weights_i)
+    return {c: float(np.sum(w[d == c])) for c in CELLS}
+
+
+def domain_linearized_se(strata, domains, outcomes, weights_i, insufficient="exclude"):
+    """Stratified (by design stratum) linearization of the three ratios with domain cells.
+
+    Linearized variable per chart, z_i = w_i' (a_i - R) y_i / X for under-capture and sensitivity
+    (a_i = 1 if the chart's DOMAIN is a numerator cell) and z_i = (w_i' a_i y_i - R w_i b_i) / N_NP for PPV
+    (b_i = 1 if the domain is note-positive). Var(R) = sum_h sum_{i in h, counted} (z_i - mean_h z)^2, over
+    the charts that count in stratum h (all charts when insufficient is counted negative; the
+    non-insufficient ones when it is excluded, i.e. the number answered in each stratum is held fixed, as in
+    the stratum estimator). With domains == strata this reproduces linearized_se exactly (binomial variance
+    within cell, no finite-population correction). Variance share is reported by DOMAIN cell.
+    """
+    h, d, y, w = _domain_arrays(strata, domains, outcomes, weights_i)
+    est = domain_point_estimates(h, d, y, w, insufficient)
+    nh = {c: int(np.sum(h == c)) for c in CELLS}
+    insh = {c: int(np.sum((h == c) & (y == "ins"))) for c in CELLS}
+    pos = (y == "pos").astype(float)
+    counted = np.ones(len(y), bool) if insufficient == "negative" else (y != "ins")
+    wprime = np.zeros(len(y))
+    for c in CELLS:
+        m = h == c
+        if not np.any(m):
+            continue
+        neff = nh[c] - insh[c] if insufficient == "exclude" else nh[c]
+        if neff > 0:
+            wprime[m & counted] = w[m & counted] * nh[c] / neff
+    X = float(np.sum(wprime * pos))
+    NN = float(np.sum(w * np.isin(d, NOTE_POS)))
+    if not (X > 0) or not (NN > 0):
+        return {k: {"se": float("nan"), "variance_share": {c: 0.0 for c in CELLS}} for k in ("under_capture", "sensitivity", "ppv")}
+
+    def stratified_var(z):
+        contrib = {c: 0.0 for c in CELLS}
+        total = 0.0
+        for hc in CELLS:
+            m = (h == hc) & counted
+            if np.sum(m) == 0:
+                continue
+            dev = z[m] - z[m].mean()
+            total += float(np.sum(dev ** 2))
+            for dc in CELLS:   # attribute each chart's squared deviation to its domain cell
+                contrib[dc] += float(np.sum(dev[d[m] == dc] ** 2))
+        return total, contrib
+
+    out = {}
+    for name, num_cells in (("under_capture", CODE_NEG), ("sensitivity", NOTE_POS)):
+        R = est[name]
+        a = np.isin(d, num_cells).astype(float)
+        v, contrib = stratified_var(wprime * (a - R) * pos / X)
+        out[name] = {"se": float(np.sqrt(v)), "variance_share": {c: (contrib[c] / v if v > 0 else 0.0) for c in CELLS}}
+    R = est["ppv"]
+    b = np.isin(d, NOTE_POS).astype(float)
+    v, contrib = stratified_var((wprime * b * pos - R * w * b) / NN)
+    out["ppv"] = {"se": float(np.sqrt(v)), "variance_share": {c: (contrib[c] / v if v > 0 else 0.0) for c in CELLS}}
+    return out
+
+
+def domain_bootstrap(strata, domains, outcomes, weights_i, reps=BOOTSTRAP_REPS, seed=SEED_BOOTSTRAP,
+                     insufficient="exclude", rng=None):
+    """Stratified bootstrap with charts resampled within DESIGN strata; design weights never change.
+
+    Implemented as a multinomial redraw, within each design stratum, of the counts of the (domain cell,
+    outcome) categories present in it -- what resampling the stratum's charts with replacement produces for
+    these statistics. Categories are drawn in the order (domain cell in CELLS order) x (pos, neg, ins), so
+    when domains == strata the random draws, and hence every replicate, equal bootstrap_counts.
+    """
+    h, d, y, w = _domain_arrays(strata, domains, outcomes, weights_i)
+    rng = rng if rng is not None else np.random.default_rng(seed)
+    Np = np.zeros((reps, len(CELLS)))
+    Nd = np.zeros((reps, len(CELLS)))
+    for hc in CELLS:
+        m = h == hc
+        n = int(np.sum(m))
+        if n == 0:
+            continue
+        wh = float(w[m][0])
+        present = [dc for dc in CELLS if np.any(m & (d == dc))]
+        cnt = []
+        for dc in present:
+            md = m & (d == dc)
+            x, ins = int(np.sum(md & (y == "pos"))), int(np.sum(md & (y == "ins")))
+            cnt += [x, int(np.sum(md)) - x - ins, ins]
+        probs = np.array(cnt, dtype=float) / n
+        draw = rng.multinomial(n, probs, size=reps)
+        INS = draw[:, 2::3].sum(axis=1).astype(float)
+        n_eff = n - INS if insufficient == "exclude" else np.full(reps, float(n))
+        for k, dc in enumerate(present):
+            j = CELLS.index(dc)
+            X = draw[:, 3 * k].astype(float)
+            with np.errstate(invalid="ignore", divide="ignore"):
+                P = np.where(n_eff > 0, X / n_eff, 0.0)
+            Np[:, j] = Np[:, j] + (wh * n) * P
+            Nd[:, j] = Nd[:, j] + wh * draw[:, 3 * k:3 * k + 3].sum(axis=1)
+    is_codeneg = np.array([c in CODE_NEG for c in CELLS])
+    is_notepos = np.array([c in NOTE_POS for c in CELLS])
+    tot = Np.sum(axis=1)
+    res = {}
+    with np.errstate(invalid="ignore", divide="ignore"):
+        res["under_capture"] = Np[:, is_codeneg].sum(axis=1) / tot
+        res["sensitivity"] = Np[:, is_notepos].sum(axis=1) / tot
+        res["ppv"] = Np[:, is_notepos].sum(axis=1) / Nd[:, is_notepos].sum(axis=1)
+    return res
+
+
+def domain_full_estimate(strata, domains, outcomes, weights_i, reps=BOOTSTRAP_REPS, seed=SEED_BOOTSTRAP,
+                         insufficient="exclude"):
+    """Domain analogue of full_estimate: point estimates, bootstrap percentile CI, linearized CIs (percent)."""
+    est = domain_point_estimates(strata, domains, outcomes, weights_i, insufficient)
+    lin = domain_linearized_se(strata, domains, outcomes, weights_i, insufficient)
+    boot = domain_bootstrap(strata, domains, outcomes, weights_i, reps=reps, seed=seed, insufficient=insufficient)
+    out = {}
+    for k in ("under_capture", "ppv", "sensitivity"):
+        se = lin[k]["se"]
+        out[k] = {
+            "estimate_pct": 100 * est[k],
+            "bootstrap_ci_pct": [100 * v for v in percentile_ci(boot[k])],
+            "bootstrap_sd_pct": 100 * float(np.nanstd(boot[k], ddof=1)) if reps > 1 else float("nan"),
+            "linearized_se_pct": 100 * se,
+            "linearized_ci_pct": [100 * (est[k] - Z * se), 100 * (est[k] + Z * se)],
+            "linearized_logit_ci_pct": [100 * v for v in logit_ci(est[k], se)],
+            "linearized_variance_share_by_domain": {CELL_LETTER[c]: lin[k]["variance_share"][c] for c in CELLS},
+        }
+    out["bootstrap_reps"] = reps
+    out["bootstrap_seed"] = seed
+    out["insufficient_handling"] = insufficient
+    out["weights"] = "design weights fixed at sampling; domain membership supplied separately"
+    return out
+
+
+def run_domain(adjudication_paths, domain_path, resolution_path=None, master_key=MASTER_KEY,
+               reps=BOOTSTRAP_REPS, seed=SEED_BOOTSTRAP, positive_levels=POSITIVE_LEVELS, sheet="sample",
+               domain_col="domain_cell"):
+    """Domain estimates from completed forms. domain_path: review_id-keyed csv/parquet with `domain_col`
+    holding one of CELLS per chart (the cell under the alternative definition). Aggregates only."""
+    forms = [read_form(p, sheet) for p in adjudication_paths]
+    rows = pd.concat(forms, ignore_index=True)
+    resolution = read_form(resolution_path, sheet) if resolution_path else None
+    key = pd.read_parquet(master_key)[["review_id", "cell", "weight"]]
+    dom = pd.read_parquet(domain_path) if str(domain_path).endswith(".parquet") else pd.read_csv(domain_path, dtype=str)
+    dom = dom[["review_id", domain_col]].rename(columns={domain_col: "domain_cell"})
+    dom["review_id"] = dom["review_id"].astype(str).str.strip()
+    final = resolve_final(rows, resolution, positive_levels)
+    resolved = final[final["status"] == "resolved"].merge(key, on="review_id", how="inner") \
+                                                   .merge(dom, on="review_id", how="left")
+    if resolved["domain_cell"].isna().any():
+        raise SystemExit("domain file lacks a domain cell for some resolved charts")
+    y = resolved["response"].map(lambda v: collapse(v, positive_levels)).tolist()
+    h, d, w = resolved["cell"].tolist(), resolved["domain_cell"].tolist(), resolved["weight"].astype(float).tolist()
+    moved = int(sum(a != b for a, b in zip(h, d)))
+    dc = domain_counts(h, d, y)
+    return {
+        "domain_file": os.path.basename(str(domain_path)),
+        "charts_with_domain_different_from_stratum": small(moved),
+        "estimated_population_by_domain": {CELL_LETTER[c]: v for c, v in domain_population_sizes(h, d, w).items()},
+        "counts_by_stratum_and_domain": {CELL_LETTER[s]: {CELL_LETTER[t]: {k: small(int(v)) for k, v in dc[s][t].items()}
+                                                          for t in dc[s]} for s in CELLS},
+        "estimates": {("insufficient_excluded" if ins == "exclude" else "insufficient_counted_negative"):
+                      domain_full_estimate(h, d, y, w, reps=reps, seed=seed, insufficient=ins)
+                      for ins in ("exclude", "negative")},
+    }
+
+
 def to_markdown(res):
     L = ["# Aim 1a estimator output (aggregates only)", ""]
     L.append(f"Reviewer rows: {res['inputs']['n_reviewer_rows']}; resolved charts: {res['resolution']['resolved']}; "
@@ -468,9 +716,15 @@ def main():
     ap.add_argument("--sheet", default="sample")
     ap.add_argument("--out", required=True, help="results JSON (aggregates only)")
     ap.add_argument("--md", default=None, help="optional Markdown summary")
+    ap.add_argument("--domain", default=None,
+                    help="optional review_id-keyed csv/parquet with column domain_cell: adds a 'domain_estimates' "
+                         "block (design weights kept, cells redefined). Without it the output is unchanged.")
     a = ap.parse_args()
     res = run(a.adjudication, a.resolution, a.strata, a.group_col, a.master_key, a.reps, a.seed,
               tuple(v.strip() for v in a.positive_levels.split(",")), a.sheet)
+    if a.domain:
+        res["domain_estimates"] = run_domain(a.adjudication, a.domain, a.resolution, a.master_key, a.reps, a.seed,
+                                             tuple(v.strip() for v in a.positive_levels.split(",")), a.sheet)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     with open(a.out, "w") as f:
         json.dump(res, f, indent=1, default=float)

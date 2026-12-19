@@ -1,0 +1,380 @@
+{
+ "status": [
+  {
+   "id": "R01_hagstrom_2021",
+   "before": "verified (PubMed by PMID)",
+   "after": "unresolved",
+   "changed": true,
+   "strict_rule_reason": "title not stated in registry"
+  },
+  {
+   "id": "R02_rinella_2023",
+   "before": "verified (PubMed by PMID)",
+   "after": "verified",
+   "changed": false,
+   "strict_rule_reason": "—"
+  },
+  {
+   "id": "R03_kahn_2016",
+   "before": "verified (PubMed by DOI)",
+   "after": "verified",
+   "changed": false,
+   "strict_rule_reason": "—"
+  },
+  {
+   "id": "R04_chapman_2001",
+   "before": "verified (PubMed by title)",
+   "after": "verified",
+   "changed": false,
+   "strict_rule_reason": "—"
+  },
+  {
+   "id": "R05_harkema_2009",
+   "before": "verified (PubMed by title)",
+   "after": "verified",
+   "changed": false,
+   "strict_rule_reason": "—"
+  },
+  {
+   "id": "R06_quan_2005",
+   "before": "verified (PubMed by author+year+journal (unique candidate; lower confidence))",
+   "after": "unresolved",
+   "changed": true,
+   "strict_rule_reason": "title not stated in registry"
+  },
+  {
+   "id": "R07_charlson_1987",
+   "before": "verified (PubMed by author+year+keywords (unique candidate; lower confidence))",
+   "after": "unresolved",
+   "changed": true,
+   "strict_rule_reason": "journal not stated in registry; title not stated in registry"
+  },
+  {
+   "id": "R08_vacs_steatosis_nlp_2024",
+   "before": "verified (PubMed by PMID)",
+   "after": "unresolved",
+   "changed": true,
+   "strict_rule_reason": "title not stated in registry"
+  },
+  {
+   "id": "R09_alsentzer_2019_bio_clinicalbert",
+   "before": "verified (Crossref by DOI)",
+   "after": "unresolved",
+   "changed": true,
+   "strict_rule_reason": "journal not stated in registry; title not stated in registry"
+  },
+  {
+   "id": "R10_li_2022_clinical_longformer",
+   "before": "verified (Crossref by DOI)",
+   "after": "unresolved",
+   "changed": true,
+   "strict_rule_reason": "journal not stated in registry; title not stated in registry"
+  },
+  {
+   "id": "R11_johnson_2023_mimic_iv",
+   "before": "verified (PubMed by author+year+journal (unique candidate; lower confidence))",
+   "after": "unresolved",
+   "changed": true,
+   "strict_rule_reason": "title not stated in registry"
+  },
+  {
+   "id": "R12_johnson_mimic_iv_note",
+   "before": "unresolved",
+   "after": "unresolved",
+   "changed": false,
+   "strict_rule_reason": "—"
+  },
+  {
+   "id": "R13_collins_2024_tripod_ai",
+   "before": "verified (PubMed by author+year+journal (unique candidate; lower confidence))",
+   "after": "unresolved",
+   "changed": true,
+   "strict_rule_reason": "title not stated in registry"
+  },
+  {
+   "id": "R14_gallifant_2025_tripod_llm",
+   "before": "verified (PubMed by DOI)",
+   "after": "unresolved",
+   "changed": true,
+   "strict_rule_reason": "title not stated in registry"
+  },
+  {
+   "id": "R15_miao_2025_mi_claim_gen",
+   "before": "verified (PubMed by DOI)",
+   "after": "unresolved",
+   "changed": true,
+   "strict_rule_reason": "title not stated in registry"
+  },
+  {
+   "id": "R16_physionet_2025_llm_guidance",
+   "before": "unresolved",
+   "after": "unresolved",
+   "changed": false,
+   "strict_rule_reason": "—"
+  },
+  {
+   "id": "R17_vong_2025_incidental_steatosis_llm",
+   "before": "verified (PubMed by author+year+journal (unique candidate; lower confidence))",
+   "after": "unresolved",
+   "changed": true,
+   "strict_rule_reason": "title not stated in registry"
+  },
+  {
+   "id": "R18_john_2025_masld_nlp_valid",
+   "before": "verified (PubMed by author+year+journal (unique candidate; lower confidence))",
+   "after": "unresolved",
+   "changed": true,
+   "strict_rule_reason": "title not stated in registry"
+  },
+  {
+   "id": "R19_van_vleck_2019_nlp_nafld",
+   "before": "verified (PubMed by author+year+journal (unique candidate; lower confidence))",
+   "after": "unresolved",
+   "changed": true,
+   "strict_rule_reason": "title not stated in registry"
+  },
+  {
+   "id": "R20_wiest_2024_privacy_preserving_llm",
+   "before": "verified (PubMed by author+year+journal (unique candidate; lower confidence))",
+   "after": "unresolved",
+   "changed": true,
+   "strict_rule_reason": "title not stated in registry"
+  },
+  {
+   "id": "R21_mukherjee_2023_vicuna_radiology",
+   "before": "verified (PubMed by author+year+journal (unique candidate; lower confidence))",
+   "after": "unresolved",
+   "changed": true,
+   "strict_rule_reason": "title not stated in registry"
+  },
+  {
+   "id": "R22_sclar_2024_prompt_formatting",
+   "before": "unresolved",
+   "after": "unresolved",
+   "changed": false,
+   "strict_rule_reason": "—"
+  },
+  {
+   "id": "R23_egami_2023_imperfect_surrogates",
+   "before": "verified (Crossref by author+year+keywords (unique candidate; lower confidence))",
+   "after": "unresolved",
+   "changed": true,
+   "strict_rule_reason": "journal not stated in registry; title not stated in registry"
+  },
+  {
+   "id": "R24_chen_2026_rule_based_notes_structured",
+   "before": "unresolved in run (b) Phase 9",
+   "after": "unresolved",
+   "changed": false,
+   "strict_rule_reason": "—"
+  },
+  {
+   "id": "R25_suenghataiphorn_2026_llm_mimic_iv_discharge",
+   "before": "verified in run (b) Phase 9 (Crossref by author+year+keywords (unique candidate; lower confidence)); registry status unverified",
+   "after": "unresolved",
+   "changed": true,
+   "strict_rule_reason": "title not stated in registry"
+  },
+  {
+   "id": "R26_yardeni_2026_deep_learning_ct",
+   "before": "verified in run (b) Phase 9 (PubMed by author+year+journal (unique candidate; lower confidence)); registry status unverified",
+   "after": "unresolved",
+   "changed": true,
+   "strict_rule_reason": "title not stated in registry"
+  },
+  {
+   "id": "R27_priya_2026_mayo_subtypes",
+   "before": "verified in run (b) Phase 9 (Crossref by author+year+keywords (unique candidate; lower confidence)); registry status unverified",
+   "after": "unresolved",
+   "changed": true,
+   "strict_rule_reason": "title not stated in registry"
+  },
+  {
+   "id": "R28_chung_2013_variance_prior",
+   "before": "not in registry",
+   "after": "unresolved",
+   "changed": true,
+   "strict_rule_reason": "journal not stated in registry; title not stated in registry"
+  }
+ ],
+ "draft_lines": [
+  {
+   "id": "R01_hagstrom_2021",
+   "file": "docs/manuscript_methods_draft.md",
+   "line": 67,
+   "term": "Hagström"
+  },
+  {
+   "id": "R01_hagstrom_2021",
+   "file": "docs/manuscript_methods_draft.md",
+   "line": 381,
+   "term": "Hagström"
+  },
+  {
+   "id": "R06_quan_2005",
+   "file": "docs/manuscript_methods_draft.md",
+   "line": 186,
+   "term": "Quan"
+  },
+  {
+   "id": "R06_quan_2005",
+   "file": "docs/manuscript_methods_draft.md",
+   "line": 381,
+   "term": "Quan"
+  },
+  {
+   "id": "R07_charlson_1987",
+   "file": "docs/manuscript_methods_draft.md",
+   "line": 186,
+   "term": "Charlson et al"
+  },
+  {
+   "id": "R07_charlson_1987",
+   "file": "docs/manuscript_methods_draft.md",
+   "line": 381,
+   "term": "Charlson et al"
+  },
+  {
+   "id": "R08_vacs_steatosis_nlp_2024",
+   "file": "docs/manuscript_methods_draft.md",
+   "line": 75,
+   "term": "VACS"
+  },
+  {
+   "id": "R08_vacs_steatosis_nlp_2024",
+   "file": "docs/manuscript_methods_draft.md",
+   "line": 381,
+   "term": "VACS"
+  },
+  {
+   "id": "R09_alsentzer_2019_bio_clinicalbert",
+   "file": "docs/manuscript_methods_draft.md",
+   "line": 231,
+   "term": "Bio_ClinicalBERT"
+  },
+  {
+   "id": "R09_alsentzer_2019_bio_clinicalbert",
+   "file": "docs/manuscript_methods_draft.md",
+   "line": 279,
+   "term": "Bio_ClinicalBERT"
+  },
+  {
+   "id": "R09_alsentzer_2019_bio_clinicalbert",
+   "file": "docs/manuscript_methods_draft.md",
+   "line": 281,
+   "term": "Bio_ClinicalBERT"
+  },
+  {
+   "id": "R09_alsentzer_2019_bio_clinicalbert",
+   "file": "docs/manuscript_methods_draft.md",
+   "line": 334,
+   "term": "Bio_ClinicalBERT"
+  },
+  {
+   "id": "R09_alsentzer_2019_bio_clinicalbert",
+   "file": "docs/manuscript_methods_draft.md",
+   "line": 335,
+   "term": "Bio_ClinicalBERT"
+  },
+  {
+   "id": "R09_alsentzer_2019_bio_clinicalbert",
+   "file": "docs/manuscript_methods_draft.md",
+   "line": 381,
+   "term": "Bio_ClinicalBERT"
+  },
+  {
+   "id": "R09_alsentzer_2019_bio_clinicalbert",
+   "file": "docs/manuscript_results_skeleton.md",
+   "line": 283,
+   "term": "Bio_ClinicalBERT"
+  },
+  {
+   "id": "R10_li_2022_clinical_longformer",
+   "file": "docs/manuscript_methods_draft.md",
+   "line": 279,
+   "term": "Longformer"
+  },
+  {
+   "id": "R10_li_2022_clinical_longformer",
+   "file": "docs/manuscript_methods_draft.md",
+   "line": 381,
+   "term": "Longformer"
+  },
+  {
+   "id": "R11_johnson_2023_mimic_iv",
+   "file": "docs/manuscript_methods_draft.md",
+   "line": 11,
+   "term": "Johnson"
+  },
+  {
+   "id": "R11_johnson_2023_mimic_iv",
+   "file": "docs/manuscript_methods_draft.md",
+   "line": 381,
+   "term": "Johnson"
+  },
+  {
+   "id": "R12_johnson_mimic_iv_note",
+   "file": "docs/manuscript_methods_draft.md",
+   "line": 11,
+   "term": "Johnson"
+  },
+  {
+   "id": "R12_johnson_mimic_iv_note",
+   "file": "docs/manuscript_methods_draft.md",
+   "line": 381,
+   "term": "Johnson"
+  },
+  {
+   "id": "R13_collins_2024_tripod_ai",
+   "file": "docs/manuscript_methods_draft.md",
+   "line": 381,
+   "term": "TRIPOD\\+AI"
+  },
+  {
+   "id": "R28_chung_2013_variance_prior",
+   "file": "docs/run_2026-12-18b/methods_p_q_DRAFT.md",
+   "line": 53,
+   "term": "Chung"
+  },
+  {
+   "id": "R28_chung_2013_variance_prior",
+   "file": "docs/run_2026-12-18b/methods_p_q_DRAFT.md",
+   "line": 77,
+   "term": "Chung"
+  },
+  {
+   "id": "R28_chung_2013_variance_prior",
+   "file": "docs/run_2026-12-18b/methods_p_q_DRAFT.md",
+   "line": 110,
+   "term": "Chung"
+  }
+ ],
+ "changed": [
+  "R01_hagstrom_2021",
+  "R06_quan_2005",
+  "R07_charlson_1987",
+  "R08_vacs_steatosis_nlp_2024",
+  "R09_alsentzer_2019_bio_clinicalbert",
+  "R10_li_2022_clinical_longformer",
+  "R11_johnson_2023_mimic_iv",
+  "R13_collins_2024_tripod_ai",
+  "R14_gallifant_2025_tripod_llm",
+  "R15_miao_2025_mi_claim_gen",
+  "R17_vong_2025_incidental_steatosis_llm",
+  "R18_john_2025_masld_nlp_valid",
+  "R19_van_vleck_2019_nlp_nafld",
+  "R20_wiest_2024_privacy_preserving_llm",
+  "R21_mukherjee_2023_vicuna_radiology",
+  "R23_egami_2023_imperfect_surrogates",
+  "R25_suenghataiphorn_2026_llm_mimic_iv_discharge",
+  "R26_yardeni_2026_deep_learning_ct",
+  "R27_priya_2026_mayo_subtypes",
+  "R28_chung_2013_variance_prior"
+ ],
+ "verified_after": [
+  "R02_rinella_2023",
+  "R03_kahn_2016",
+  "R04_chapman_2001",
+  "R05_harkema_2009"
+ ]
+}

@@ -1,0 +1,320 @@
+{
+ "changes": [
+  {
+   "file": "docs/run_2026-12-18/phase6_tripod_reconciliation.md",
+   "line": 93,
+   "flag": "c_identifiers",
+   "old_described": "| 52 | M-12 | \"20% TEST / 80% DEV (five folds)\" | `splits_v1` is unchanged (R-DRAFT:52). A validation set of 10% of subjects is added inside the training folds, seed ⟨eight-digit draft seed⟩ (R-DRAFT:54). |",
+   "new": "| 52 | M-12 | \"20% TEST / 80% DEV (five folds)\" | `splits_v1` is unchanged (R-DRAFT:52). A validation set of 10% of subjects is added inside the training folds, a seed of its own (R-DRAFT:54). |"
+  },
+  {
+   "file": "docs/run_2026-12-18/phase6_tripod_reconciliation.md",
+   "line": 101,
+   "flag": "c_identifiers",
+   "old_described": "| 71 | O-7 | \"All seeds fixed and recorded\" | Seed ⟨eight-digit draft seed⟩ (R-DRAFT:54, 64). Full precision on Apple MPS, hardware recorded with every run (R-DRAFT:66–67). Run logs in untracked `runs/<name>/` (R-DRAFT:70). |",
+   "new": "| 71 | O-7 | \"All seeds fixed and recorded\" | A seed of its own (R-DRAFT:54, 64). Full precision on Apple MPS, hardware recorded with every run (R-DRAFT:66–67). Run logs in untracked `runs/<name>/` (R-DRAFT:70). |"
+  },
+  {
+   "file": "docs/run_2026-12-18/phase6_tripod_reconciliation.md",
+   "line": 161,
+   "flag": "e_small_counts (7 rows below this header)",
+   "old_described": "| | Count |",
+   "new": "| | Checklist rows or statements |"
+  },
+  {
+   "file": "docs/run_2026-12-18/aim1a_results_draft.md",
+   "line": 90,
+   "flag": "d1_deid_marks",
+   "old_described": "| 1 | ⟦ADJ⟧ Of the 400 sampled charts, ⟨underscore blank⟩ were adjudicated; ⟨underscore blank⟩ were resolved after disagreement and ⟨underscore blank⟩ remained unresolved. | No |",
+   "new": "| 1 | ⟦ADJ⟧ Of the 400 sampled charts, […] were adjudicated; […] were resolved after disagreement and […] remained unresolved. | No |"
+  },
+  {
+   "file": "docs/run_2026-12-18/aim1a_results_draft.md",
+   "line": 91,
+   "flag": "d1_deid_marks",
+   "old_described": "| 2 | ⟦ADJ⟧ Reviewers judged steatosis definite or probable in ⟨underscore blank⟩ of 80, ⟨underscore blank⟩ of 150, ⟨underscore blank⟩ of 70 and ⟨underscore blank⟩ of 100 charts in the four cells. | Yes, the cell a chart is reported in. The counts per chart do not change |",
+   "new": "| 2 | ⟦ADJ⟧ Reviewers judged steatosis definite or probable in […] of 80, […] of 150, […] of 70 and […] of 100 charts in the four cells. | Yes, the cell a chart is reported in. The counts per chart do not change |"
+  },
+  {
+   "file": "docs/run_2026-12-18/aim1a_results_draft.md",
+   "line": 92,
+   "flag": "d1_deid_marks",
+   "old_described": "| 3 | ⟦ADJ⟧ **Headline.** Among admissions adjudicated as having documented steatosis, the population-weighted share with no diagnosis code was ⟨underscore blank⟩% (95% CI ⟨underscore blank⟩ to ⟨underscore blank⟩). | Yes. Drop is higher than keep by at most 0.23 to 0.46 points with this sample |",
+   "new": "| 3 | ⟦ADJ⟧ **Headline.** Among admissions adjudicated as having documented steatosis, the population-weighted share with no diagnosis code was […]% (95% CI […] to […]). | Yes. Drop is higher than keep by at most 0.23 to 0.46 points with this sample |"
+  },
+  {
+   "file": "docs/run_2026-12-18/aim1a_results_draft.md",
+   "line": 93,
+   "flag": "d1_deid_marks",
+   "old_described": "| 4 | ⟦ADJ⟧ The note rule's positive predictive value was ⟨underscore blank⟩% (⟨underscore blank⟩ to ⟨underscore blank⟩). | No. It does not involve the code axis |",
+   "new": "| 4 | ⟦ADJ⟧ The note rule's positive predictive value was […]% ([…] to […]). | No. It does not involve the code axis |"
+  },
+  {
+   "file": "docs/run_2026-12-18/aim1a_results_draft.md",
+   "line": 94,
+   "flag": "d1_deid_marks",
+   "old_described": "| 5 | ⟦ADJ⟧ The note rule's sensitivity was ⟨underscore blank⟩% (⟨underscore blank⟩ to ⟨underscore blank⟩). | No, for the same reason |",
+   "new": "| 5 | ⟦ADJ⟧ The note rule's sensitivity was […]% ([…] to […]). | No, for the same reason |"
+  },
+  {
+   "file": "docs/run_2026-12-18/aim1a_results_draft.md",
+   "line": 95,
+   "flag": "d1_deid_marks",
+   "old_described": "| 6 | ⟦ADJ⟧ The diagnosis codes' positive predictive value was ⟨underscore blank⟩% (⟨underscore blank⟩ to ⟨underscore blank⟩). | Yes |",
+   "new": "| 6 | ⟦ADJ⟧ The diagnosis codes' positive predictive value was […]% ([…] to […]). | Yes |"
+  },
+  {
+   "file": "docs/run_2026-12-18/aim1a_results_draft.md",
+   "line": 96,
+   "flag": "d1_deid_marks",
+   "old_described": "| 7 | ⟦ADJ⟧ ⟨underscore blank⟩ code−/note− charts were adjudicated positive; the cell's prevalence is at most ⟨underscore blank⟩% with 95% confidence. | Yes, slightly: with drop the reporting cell also holds the reclassified charts, at their own weight |",
+   "new": "| 7 | ⟦ADJ⟧ […] code−/note− charts were adjudicated positive; the cell's prevalence is at most […]% with 95% confidence. | Yes, slightly: with drop the reporting cell also holds the reclassified charts, at their own weight |"
+  },
+  {
+   "file": "docs/run_2026-12-18/aim1a_results_draft.md",
+   "line": 97,
+   "flag": "d1_deid_marks",
+   "old_described": "| 8 | ⟦ADJ⟧ Results with \"insufficient information\" excluded and counted negative were ⟨underscore blank⟩% and ⟨underscore blank⟩%. | Yes, as the headline |",
+   "new": "| 8 | ⟦ADJ⟧ Results with \"insufficient information\" excluded and counted negative were […]% and […]%. | Yes, as the headline |"
+  },
+  {
+   "file": "docs/run_2026-12-18/aim1a_results_draft.md",
+   "line": 98,
+   "flag": "d1_deid_marks",
+   "old_described": "| 9 | ⟦ADJ⟧ Agreement between reviewers on the 100 double-reviewed charts: kappa ⟨underscore blank⟩ (binary), ⟨underscore blank⟩ (four levels, weighted). | No |",
+   "new": "| 9 | ⟦ADJ⟧ Agreement between reviewers on the 100 double-reviewed charts: kappa […] (binary), […] (four levels, weighted). | No |"
+  },
+  {
+   "file": "docs/run_2026-12-18/aim1a_results_draft.md",
+   "line": 99,
+   "flag": "d1_deid_marks",
+   "old_described": "| 10 | ⟦ADJ⟧ Reviewers spent a median of ⟨underscore blank⟩ minutes per chart. | No |",
+   "new": "| 10 | ⟦ADJ⟧ Reviewers spent a median of […] minutes per chart. | No |"
+  },
+  {
+   "file": "docs/run_2026-12-18/aim1a_results_draft.md",
+   "line": 100,
+   "flag": "d1_deid_marks",
+   "old_described": "| 11 | ⟦ADJ⟧ By subgroup, the adjudicated share with no code was ⟨underscore blank⟩ (each stratum with at least 11 adjudicated charts). | Yes, as the headline |",
+   "new": "| 11 | ⟦ADJ⟧ By subgroup, the adjudicated share with no code was […] (each stratum with at least 11 adjudicated charts). | Yes, as the headline |"
+  },
+  {
+   "file": "docs/run_2026-12-18/aim1a_results_draft.md",
+   "line": 101,
+   "flag": "d1_deid_marks",
+   "old_described": "| 12 | ⟦ADJ⟧ Under the steatotic liver disease subclassification, ⟨underscore blank⟩ of adjudicated-positive charts met ⟨underscore blank⟩. | No |",
+   "new": "| 12 | ⟦ADJ⟧ Under the steatotic liver disease subclassification, […] of adjudicated-positive charts met […]. | No |"
+  },
+  {
+   "file": "docs/run_2026-12-18/scripts/phase5_render.py",
+   "line": 160,
+   "flag": "d1_deid_marks",
+   "old_described": "    (\"Of the 400 sampled charts, ⟨underscore blank⟩ were adjudicated; ⟨underscore blank⟩ were resolved after disagreement and ⟨underscore blank⟩ remained unresolved.\", \"No\"),",
+   "new": "    (\"Of the 400 sampled charts, […] were adjudicated; […] were resolved after disagreement and […] remained unresolved.\", \"No\"),"
+  },
+  {
+   "file": "docs/run_2026-12-18/scripts/phase5_render.py",
+   "line": 161,
+   "flag": "d1_deid_marks",
+   "old_described": "    (\"Reviewers judged steatosis definite or probable in ⟨underscore blank⟩ of 80, ⟨underscore blank⟩ of 150, ⟨underscore blank⟩ of 70 and ⟨underscore blank⟩ of 100 charts in the four cells.\", \"Yes, the cell a chart is reported in. The counts per chart do not change\"),",
+   "new": "    (\"Reviewers judged steatosis definite or probable in […] of 80, […] of 150, […] of 70 and […] of 100 charts in the four cells.\", \"Yes, the cell a chart is reported in. The counts per chart do not change\"),"
+  },
+  {
+   "file": "docs/run_2026-12-18/scripts/phase5_render.py",
+   "line": 162,
+   "flag": "d1_deid_marks",
+   "old_described": "    (\"**Headline.** Among admissions adjudicated as having documented steatosis, the population-weighted share with no diagnosis code was ⟨underscore blank⟩% (95% CI ⟨underscore blank⟩ to ⟨underscore blank⟩).\",",
+   "new": "    (\"**Headline.** Among admissions adjudicated as having documented steatosis, the population-weighted share with no diagnosis code was […]% (95% CI […] to […]).\","
+  },
+  {
+   "file": "docs/run_2026-12-18/scripts/phase5_render.py",
+   "line": 164,
+   "flag": "d1_deid_marks",
+   "old_described": "    (\"The note rule's positive predictive value was ⟨underscore blank⟩% (⟨underscore blank⟩ to ⟨underscore blank⟩).\", \"No. It does not involve the code axis\"),",
+   "new": "    (\"The note rule's positive predictive value was […]% ([…] to […]).\", \"No. It does not involve the code axis\"),"
+  },
+  {
+   "file": "docs/run_2026-12-18/scripts/phase5_render.py",
+   "line": 165,
+   "flag": "d1_deid_marks",
+   "old_described": "    (\"The note rule's sensitivity was ⟨underscore blank⟩% (⟨underscore blank⟩ to ⟨underscore blank⟩).\", \"No, for the same reason\"),",
+   "new": "    (\"The note rule's sensitivity was […]% ([…] to […]).\", \"No, for the same reason\"),"
+  },
+  {
+   "file": "docs/run_2026-12-18/scripts/phase5_render.py",
+   "line": 166,
+   "flag": "d1_deid_marks",
+   "old_described": "    (\"The diagnosis codes' positive predictive value was ⟨underscore blank⟩% (⟨underscore blank⟩ to ⟨underscore blank⟩).\", \"Yes\"),",
+   "new": "    (\"The diagnosis codes' positive predictive value was […]% ([…] to […]).\", \"Yes\"),"
+  },
+  {
+   "file": "docs/run_2026-12-18/scripts/phase5_render.py",
+   "line": 167,
+   "flag": "d1_deid_marks",
+   "old_described": "    (\"⟨underscore blank⟩ code−/note− charts were adjudicated positive; the cell's prevalence is at most ⟨underscore blank⟩% with 95% confidence.\", \"Yes, slightly: with drop the reporting cell also holds the reclassified charts, at their own weight\"),",
+   "new": "    (\"[…] code−/note− charts were adjudicated positive; the cell's prevalence is at most […]% with 95% confidence.\", \"Yes, slightly: with drop the reporting cell also holds the reclassified charts, at their own weight\"),"
+  },
+  {
+   "file": "docs/run_2026-12-18/scripts/phase5_render.py",
+   "line": 168,
+   "flag": "d1_deid_marks",
+   "old_described": "    (\"Results with \\\"insufficient information\\\" excluded and counted negative were ⟨underscore blank⟩% and ⟨underscore blank⟩%.\", \"Yes, as the headline\"),",
+   "new": "    (\"Results with \\\"insufficient information\\\" excluded and counted negative were […]% and […]%.\", \"Yes, as the headline\"),"
+  },
+  {
+   "file": "docs/run_2026-12-18/scripts/phase5_render.py",
+   "line": 169,
+   "flag": "d1_deid_marks",
+   "old_described": "    (\"Agreement between reviewers on the 100 double-reviewed charts: kappa ⟨underscore blank⟩ (binary), ⟨underscore blank⟩ (four levels, weighted).\", \"No\"),",
+   "new": "    (\"Agreement between reviewers on the 100 double-reviewed charts: kappa […] (binary), […] (four levels, weighted).\", \"No\"),"
+  },
+  {
+   "file": "docs/run_2026-12-18/scripts/phase5_render.py",
+   "line": 170,
+   "flag": "d1_deid_marks",
+   "old_described": "    (\"Reviewers spent a median of ⟨underscore blank⟩ minutes per chart.\", \"No\"),",
+   "new": "    (\"Reviewers spent a median of […] minutes per chart.\", \"No\"),"
+  },
+  {
+   "file": "docs/run_2026-12-18/scripts/phase5_render.py",
+   "line": 171,
+   "flag": "d1_deid_marks",
+   "old_described": "    (\"By subgroup, the adjudicated share with no code was ⟨underscore blank⟩ (each stratum with at least 11 adjudicated charts).\", \"Yes, as the headline\"),",
+   "new": "    (\"By subgroup, the adjudicated share with no code was […] (each stratum with at least 11 adjudicated charts).\", \"Yes, as the headline\"),"
+  },
+  {
+   "file": "docs/run_2026-12-18/scripts/phase5_render.py",
+   "line": 172,
+   "flag": "d1_deid_marks",
+   "old_described": "    (\"Under the steatotic liver disease subclassification, ⟨underscore blank⟩ of adjudicated-positive charts met ⟨underscore blank⟩.\", \"No\"),",
+   "new": "    (\"Under the steatotic liver disease subclassification, […] of adjudicated-positive charts met […].\", \"No\"),"
+  },
+  {
+   "file": "docs/run_2026-12-18/phase7_reviewer_machinery.md",
+   "line": 34,
+   "flag": "d1_deid_marks",
+   "old_described": "- Offered or not: ⟨underscore blank⟩",
+   "new": "- Offered or not: [to fill]"
+  },
+  {
+   "file": "docs/run_2026-12-18/phase7_reviewer_machinery.md",
+   "line": 35,
+   "flag": "d1_deid_marks",
+   "old_described": "- On which paper or papers: ⟨underscore blank⟩",
+   "new": "- On which paper or papers: [to fill]"
+  },
+  {
+   "file": "docs/run_2026-12-18/phase7_reviewer_machinery.md",
+   "line": 36,
+   "flag": "d1_deid_marks",
+   "old_described": "- Conditions (what a reviewer must do to qualify): ⟨underscore blank⟩",
+   "new": "- Conditions (what a reviewer must do to qualify): [to fill]"
+  },
+  {
+   "file": "docs/run_2026-12-18/phase7_reviewer_machinery.md",
+   "line": 37,
+   "flag": "d1_deid_marks",
+   "old_described": "- Position or order, if stated in advance: ⟨underscore blank⟩",
+   "new": "- Position or order, if stated in advance: [to fill]"
+  },
+  {
+   "file": "docs/run_2026-12-18/phase7_reviewer_machinery.md",
+   "line": 38,
+   "flag": "d1_deid_marks",
+   "old_described": "- What happens if a reviewer stops part-way: ⟨underscore blank⟩",
+   "new": "- What happens if a reviewer stops part-way: [to fill]"
+  },
+  {
+   "file": "docs/run_2026-12-18/phase7_reviewer_machinery.md",
+   "line": 41,
+   "flag": "d1_deid_marks",
+   "old_described": "- Hours asked of each reviewer (the page currently estimates these; confirm or replace): ⟨underscore blank⟩",
+   "new": "- Hours asked of each reviewer (the page currently estimates these; confirm or replace): [to fill]"
+  },
+  {
+   "file": "docs/run_2026-12-18/phase7_reviewer_machinery.md",
+   "line": 42,
+   "flag": "d1_deid_marks",
+   "old_described": "- Calendar window, start and end: ⟨underscore blank⟩",
+   "new": "- Calendar window, start and end: [to fill]"
+  },
+  {
+   "file": "docs/run_2026-12-18/phase7_reviewer_machinery.md",
+   "line": 43,
+   "flag": "d1_deid_marks",
+   "old_described": "- Practice set and calibration meeting, when: ⟨underscore blank⟩",
+   "new": "- Practice set and calibration meeting, when: [to fill]"
+  },
+  {
+   "file": "docs/run_2026-12-18/phase7_reviewer_machinery.md",
+   "line": 44,
+   "flag": "d1_deid_marks",
+   "old_described": "- Consensus or third-reader time for disagreements, if any: ⟨underscore blank⟩",
+   "new": "- Consensus or third-reader time for disagreements, if any: [to fill]"
+  },
+  {
+   "file": "docs/run_2026-12-18/phase7_reviewer_machinery.md",
+   "line": 47,
+   "flag": "d1_deid_marks",
+   "old_described": "- Who arranges and pays for credentialing and training: ⟨underscore blank⟩",
+   "new": "- Who arranges and pays for credentialing and training: [to fill]"
+  },
+  {
+   "file": "docs/run_2026-12-18/phase7_reviewer_machinery.md",
+   "line": 48,
+   "flag": "d1_deid_marks",
+   "old_described": "- How packets reach the reviewer and where they may be kept: ⟨underscore blank⟩",
+   "new": "- How packets reach the reviewer and where they may be kept: [to fill]"
+  },
+  {
+   "file": "docs/run_2026-12-18/phase7_reviewer_machinery.md",
+   "line": 49,
+   "flag": "d1_deid_marks",
+   "old_described": "- What the reviewer must do with packets and forms afterwards: ⟨underscore blank⟩",
+   "new": "- What the reviewer must do with packets and forms afterwards: [to fill]"
+  },
+  {
+   "file": "docs/run_2026-12-18/phase7_reviewer_machinery.md",
+   "line": 50,
+   "flag": "d1_deid_marks",
+   "old_described": "- Who the reviewer contacts about access problems: ⟨underscore blank⟩",
+   "new": "- Who the reviewer contacts about access problems: [to fill]"
+  },
+  {
+   "file": "docs/run_2026-12-18/phase7_reviewer_machinery.md",
+   "line": 53,
+   "flag": "d1_deid_marks",
+   "old_described": "- How a reviewer who is not an author is acknowledged: ⟨underscore blank⟩",
+   "new": "- How a reviewer who is not an author is acknowledged: [to fill]"
+  },
+  {
+   "file": "docs/run_2026-12-18/phase7_reviewer_machinery.md",
+   "line": 54,
+   "flag": "d1_deid_marks",
+   "old_described": "- Whether a reviewer may decline to be named: ⟨underscore blank⟩",
+   "new": "- Whether a reviewer may decline to be named: [to fill]"
+  },
+  {
+   "file": "docs/run_2026-12-18/phase7_reviewer_machinery.md",
+   "line": 56,
+   "flag": "d1_deid_marks",
+   "old_described": "**Anything offered that is none of the four** (left for you to add or strike): ⟨underscore blank⟩",
+   "new": "**Anything offered that is none of the four** (left for you to add or strike): [to fill]"
+  },
+  {
+   "file": "docs/run_2026-12-18/phase6_references_literature_scope.md",
+   "line": 82,
+   "flag": "d3_sentence_windows",
+   "old_described": "- What it leaves as a limitation: patients seen ⟨five words matching an extractor sentence⟩ are not represented, and admissions that arrived through it are present only as hospital admissions.",
+   "new": "- What it leaves as a limitation: patients whom the emergency department sends home without admission are not represented, and admissions that arrived through it are present only as hospital admissions."
+  }
+ ],
+ "files": [
+  "docs/run_2026-12-18/aim1a_results_draft.md",
+  "docs/run_2026-12-18/phase6_references_literature_scope.md",
+  "docs/run_2026-12-18/phase6_tripod_reconciliation.md",
+  "docs/run_2026-12-18/phase7_reviewer_machinery.md",
+  "docs/run_2026-12-18/scripts/phase5_render.py"
+ ],
+ "lines_changed": 44
+}

@@ -1,0 +1,304 @@
+{
+ "generated_utc": "2026-12-19T01:30:38+00:00",
+ "registry_size": 28,
+ "verified": 4,
+ "verified_by_source": {
+  "PubMed by PMID": 1,
+  "PubMed by DOI": 1,
+  "PubMed by title": 2
+ },
+ "unresolved": 24,
+ "unresolved_ids": [
+  "R01_hagstrom_2021",
+  "R06_quan_2005",
+  "R07_charlson_1987",
+  "R08_vacs_steatosis_nlp_2024",
+  "R09_alsentzer_2019_bio_clinicalbert",
+  "R10_li_2022_clinical_longformer",
+  "R11_johnson_2023_mimic_iv",
+  "R12_johnson_mimic_iv_note",
+  "R13_collins_2024_tripod_ai",
+  "R14_gallifant_2025_tripod_llm",
+  "R15_miao_2025_mi_claim_gen",
+  "R16_physionet_2025_llm_guidance",
+  "R17_vong_2025_incidental_steatosis_llm",
+  "R18_john_2025_masld_nlp_valid",
+  "R19_van_vleck_2019_nlp_nafld",
+  "R20_wiest_2024_privacy_preserving_llm",
+  "R21_mukherjee_2023_vicuna_radiology",
+  "R22_sclar_2024_prompt_formatting",
+  "R23_egami_2023_imperfect_surrogates",
+  "R24_chen_2026_rule_based_notes_structured",
+  "R25_suenghataiphorn_2026_llm_mimic_iv_discharge",
+  "R26_yardeni_2026_deep_learning_ct",
+  "R27_priya_2026_mayo_subtypes",
+  "R28_chung_2013_variance_prior"
+ ],
+ "rule": "strict: first author, year, journal and title agree",
+ "candidate_doi_records": {
+  "R24_chen_2026_rule_based_notes_structured": [
+   {
+    "service": "PubMed",
+    "note": "1 result(s), 1 with that DOI",
+    "record": {
+     "source_db": "PubMed",
+     "pmid": "42856372",
+     "title": "Improving MASLD Identification in Patients with T2D: A Computable Phenotype Framework Integrating Structured Data and Clinical Notes",
+     "journal": "medRxiv : the preprint server for health sciences",
+     "journal_abbrev": "medRxiv",
+     "journal_medline": "medRxiv",
+     "volume": null,
+     "issue": null,
+     "year": "2026",
+     "pages": null,
+     "doi": "10.64898/2026.09.26.26364078",
+     "authors": [
+      "Chen Y",
+      "Sharma A",
+      "Yang Q",
+      "Chen Y",
+      "Yin R"
+     ]
+    }
+   },
+   {
+    "service": "Crossref",
+    "note": "resolves",
+    "record": {
+     "source_db": "Crossref",
+     "doi": "10.64898/2026.09.26.26364078",
+     "title": "Improving MASLD Identification in Patients with T2D: A Computable Phenotype Framework Integrating Structured Data and Clinical Notes",
+     "journal": null,
+     "journal_short_list": [],
+     "journal_abbrev": null,
+     "volume": null,
+     "issue": null,
+     "pages": null,
+     "year": "2026",
+     "type": "posted-content",
+     "publisher": "openRxiv",
+     "event": null,
+     "authors": [
+      "Chen Yuanhan",
+      "Sharma Anu",
+      "Yang Qiang",
+      "Chen Yuyao",
+      "Yin Rui"
+     ],
+     "date_parts": {
+      "posted": [
+       2026,
+       10,
+       2
+      ],
+      "issued": [
+       2026,
+       10,
+       2
+      ]
+     },
+     "pmid": null
+    }
+   }
+  ],
+  "R27_priya_2026_mayo_subtypes": [
+   {
+    "service": "PubMed",
+    "note": "1 result(s), 1 with that DOI",
+    "record": {
+     "source_db": "PubMed",
+     "pmid": "42823416",
+     "title": "Subtyping metabolic dysfunction-associated steatotic liver disease using electronic health record-linked genomic cohorts reveals diverse etiologies and progression",
+     "journal": "Nature communications",
+     "journal_abbrev": "Nat Commun",
+     "journal_medline": "Nat Commun",
+     "volume": "17",
+     "issue": "1",
+     "year": "2026",
+     "pages": null,
+     "doi": "10.1038/s41467-026-77410-6",
+     "authors": [
+      "Priya TS",
+      "Yan H",
+      "Wangensteen KJ",
+      "Wu S",
+      "Luehrs AC",
+      "Pinto E Vairo F",
+      "Leng F",
+      "Acosta AJ",
+      "Vierkant RA",
+      "Allen AM",
+      "Lazaridis KN",
+      "Klee EW",
+      "Yao DD",
+      "Tian S"
+     ]
+    }
+   },
+   {
+    "service": "Crossref",
+    "note": "resolves",
+    "record": {
+     "source_db": "Crossref",
+     "doi": "10.1038/s41467-026-77410-6",
+     "title": "Subtyping metabolic dysfunction-associated steatotic liver disease using electronic health record-linked genomic cohorts reveals diverse etiologies and progression",
+     "journal": "Nature Communications",
+     "journal_short_list": [
+      "Nat Commun"
+     ],
+     "journal_abbrev": "Nat Commun",
+     "volume": "17",
+     "issue": "1",
+     "pages": null,
+     "year": "2026",
+     "type": "journal-article",
+     "publisher": "Springer Science and Business Media LLC",
+     "event": null,
+     "authors": [
+      "Priya Tahmina Sultana",
+      "Yan Huihuang",
+      "Wangensteen Kirk J.",
+      "Wu Stephen",
+      "Luehrs Anthony C.",
+      "Pinto e Vairo Filippo",
+      "Leng Fan",
+      "Acosta Andres J.",
+      "Vierkant Robert A.",
+      "Allen Alina M.",
+      "Lazaridis Konstantinos N.",
+      "Klee Eric W.",
+      "Yao Danfeng Daphne",
+      "Tian Shulan"
+     ],
+     "date_parts": {
+      "published-online": [
+       2026,
+       9,
+       2
+      ],
+      "issued": [
+       2026,
+       9,
+       2
+      ]
+     },
+     "pmid": null
+    }
+   }
+  ]
+ },
+ "strict_rejections": {
+  "R01_hagstrom_2021": [
+   "STRICT RULE: record found by 'PubMed by PMID' rejected — title not stated in registry"
+  ],
+  "R06_quan_2005": [
+   "STRICT RULE: record found by 'PubMed by author+year+journal (unique candidate; lower confidence)' rejected — title not stated in registry"
+  ],
+  "R07_charlson_1987": [
+   "STRICT RULE: record found by 'PubMed by author+year+keywords (unique candidate; lower confidence)' rejected — journal not stated in registry; title not stated in registry"
+  ],
+  "R08_vacs_steatosis_nlp_2024": [
+   "STRICT RULE: record found by 'PubMed by PMID' rejected — title not stated in registry"
+  ],
+  "R09_alsentzer_2019_bio_clinicalbert": [
+   "STRICT RULE: record found by 'Crossref by DOI' rejected — journal not stated in registry; title not stated in registry"
+  ],
+  "R10_li_2022_clinical_longformer": [
+   "STRICT RULE: record found by 'Crossref by DOI' rejected — journal not stated in registry; title not stated in registry"
+  ],
+  "R11_johnson_2023_mimic_iv": [
+   "STRICT RULE: record found by 'PubMed by author+year+journal (unique candidate; lower confidence)' rejected — title not stated in registry"
+  ],
+  "R13_collins_2024_tripod_ai": [
+   "STRICT RULE: record found by 'PubMed by author+year+journal (unique candidate; lower confidence)' rejected — title not stated in registry"
+  ],
+  "R14_gallifant_2025_tripod_llm": [
+   "STRICT RULE: record found by 'PubMed by DOI' rejected — title not stated in registry"
+  ],
+  "R15_miao_2025_mi_claim_gen": [
+   "STRICT RULE: record found by 'PubMed by DOI' rejected — title not stated in registry"
+  ],
+  "R17_vong_2025_incidental_steatosis_llm": [
+   "STRICT RULE: record found by 'PubMed by author+year+journal (unique candidate; lower confidence)' rejected — title not stated in registry"
+  ],
+  "R18_john_2025_masld_nlp_valid": [
+   "STRICT RULE: record found by 'PubMed by author+year+journal (unique candidate; lower confidence)' rejected — title not stated in registry"
+  ],
+  "R19_van_vleck_2019_nlp_nafld": [
+   "STRICT RULE: record found by 'PubMed by author+year+journal (unique candidate; lower confidence)' rejected — title not stated in registry"
+  ],
+  "R20_wiest_2024_privacy_preserving_llm": [
+   "STRICT RULE: record found by 'PubMed by author+year+journal (unique candidate; lower confidence)' rejected — title not stated in registry"
+  ],
+  "R21_mukherjee_2023_vicuna_radiology": [
+   "STRICT RULE: record found by 'PubMed by author+year+journal (unique candidate; lower confidence)' rejected — title not stated in registry"
+  ],
+  "R23_egami_2023_imperfect_surrogates": [
+   "STRICT RULE: record found by 'Crossref by author+year+keywords (unique candidate; lower confidence)' rejected — journal not stated in registry; title not stated in registry"
+  ],
+  "R25_suenghataiphorn_2026_llm_mimic_iv_discharge": [
+   "STRICT RULE: record found by 'Crossref by author+year+keywords (unique candidate; lower confidence)' rejected — title not stated in registry"
+  ],
+  "R26_yardeni_2026_deep_learning_ct": [
+   "STRICT RULE: record found by 'PubMed by author+year+journal (unique candidate; lower confidence)' rejected — title not stated in registry"
+  ],
+  "R27_priya_2026_mayo_subtypes": [
+   "STRICT RULE: record found by 'Crossref by author+year+keywords (unique candidate; lower confidence)' rejected — title not stated in registry"
+  ],
+  "R28_chung_2013_variance_prior": [
+   "STRICT RULE: record found by 'Crossref by author+year+keywords (unique candidate; lower confidence)' rejected — journal not stated in registry; title not stated in registry"
+  ]
+ },
+ "verified_ids": {
+  "R02_rinella_2023": {
+   "confirmed_by": "PubMed by PMID",
+   "doi": "10.1016/j.jhep.2023.06.003",
+   "pmid": "37364790"
+  },
+  "R03_kahn_2016": {
+   "confirmed_by": "PubMed by DOI",
+   "doi": "10.13063/2327-9214.1244",
+   "pmid": "27713905"
+  },
+  "R04_chapman_2001": {
+   "confirmed_by": "PubMed by title",
+   "doi": "10.1006/jbin.2001.1029",
+   "pmid": "12123149"
+  },
+  "R05_harkema_2009": {
+   "confirmed_by": "PubMed by title",
+   "doi": "10.1016/j.jbi.2009.05.002",
+   "pmid": "19435614"
+  }
+ },
+ "search_basis": {
+  "R01_hagstrom_2021": "repo",
+  "R02_rinella_2023": "repo",
+  "R03_kahn_2016": "repo",
+  "R04_chapman_2001": "repo",
+  "R05_harkema_2009": "repo",
+  "R06_quan_2005": "repo",
+  "R07_charlson_1987": "repo",
+  "R08_vacs_steatosis_nlp_2024": "repo",
+  "R09_alsentzer_2019_bio_clinicalbert": "brief",
+  "R10_li_2022_clinical_longformer": "brief",
+  "R11_johnson_2023_mimic_iv": "brief",
+  "R12_johnson_mimic_iv_note": "brief",
+  "R13_collins_2024_tripod_ai": "brief",
+  "R14_gallifant_2025_tripod_llm": "repo",
+  "R15_miao_2025_mi_claim_gen": "repo",
+  "R16_physionet_2025_llm_guidance": "repo",
+  "R17_vong_2025_incidental_steatosis_llm": "repo",
+  "R18_john_2025_masld_nlp_valid": "repo",
+  "R19_van_vleck_2019_nlp_nafld": "repo",
+  "R20_wiest_2024_privacy_preserving_llm": "repo",
+  "R21_mukherjee_2023_vicuna_radiology": "repo",
+  "R22_sclar_2024_prompt_formatting": "repo",
+  "R23_egami_2023_imperfect_surrogates": "repo",
+  "R24_chen_2026_rule_based_notes_structured": "brief",
+  "R25_suenghataiphorn_2026_llm_mimic_iv_discharge": "brief",
+  "R26_yardeni_2026_deep_learning_ct": "brief",
+  "R27_priya_2026_mayo_subtypes": "brief",
+  "R28_chung_2013_variance_prior": "repo"
+ }
+}

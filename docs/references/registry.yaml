@@ -350,3 +350,98 @@ entries:
     keywords: [surrogates]
     search_fields: [author_year_keywords]
     note: "Conference paper cited by arXiv identifier; same limitation as R22."
+
+# Added 2026-12-18 (run_2026-12-18 Phase 6.2): four papers named in Kyle's prompt of that date. UNVERIFIED.
+#   * Every value below is copied from the prompt (`brief_string`). Nothing was looked up, nothing was
+#     written from memory, and the verifier has not been run on these entries. `title`, `doi` and `pmid`
+#     are null because the prompt gives none.
+#   * `first_author`, `year` and `journal` are search inputs taken from the prompt, not confirmed fields.
+#     An entry counts as verified only when scripts/verify_citations.py accepts it by its existing rule.
+#   * `verification_route` says what the verifier can try and what a person has to supply first.
+#   * None of the four is cited in any tracked document yet (`repo_files` is empty).
+  - id: R24_chen_2026_rule_based_notes_structured
+    status: unverified
+    repo_string: null
+    repo_files: []
+    search_basis: brief
+    brief_string: "Chen et al. (medRxiv, 2 Oct 2026, rule-based notes-plus-structured phenotype, 240 charts reviewed)"
+    doi: null
+    pmid: null
+    candidate_doi: "10.64898/2026.09.26.26364078"
+    candidate_doi_source: "secondary source, named in Kyle's prompt of 2026-12-18 (c); a candidate, not a claim, until the publisher's record confirms author, title and date"
+    title: null
+    first_author: "Chen"
+    year: 2026
+    journal: null
+    keywords: []
+    search_fields: []
+    verification_route: "Preprint. PubMed does not index medRxiv; Crossref does register medRxiv DOIs. An author-and-year query on this surname will not return exactly one candidate, so the verifier's author rule cannot accept it. A person copies the DOI from the preprint page into `doi` and sets `search_fields: [doi]`; the verifier then confirms through Crossref /works/<doi> and writes the title, authors and date from the API record. If the preprint has since been published in a journal, the journal record is a separate entry."
+    flag: "Closest comparator. Both a positioning problem (a rule-based phenotype combining notes and structured data, validated by chart review) and a precedent for the size of a chart-review sample (240 charts against this study's 400). Flagged by Kyle in the prompt of 2026-12-18; the description is his and has not been checked against the paper."
+    note: "medRxiv is recorded in `brief_string` only: a Crossref preprint record has no journal title, so a `journal` value would make the verifier's journal check fail."
+
+  - id: R25_suenghataiphorn_2026_llm_mimic_iv_discharge
+    status: unverified
+    repo_string: null
+    repo_files: []
+    search_basis: brief
+    brief_string: "Suenghataiphorn et al. (Int J Obesity, 8 Jul 2026, LLM on 350 MIMIC-IV discharge summaries)"
+    doi: null
+    pmid: null
+    title: null
+    first_author: "Suenghataiphorn"
+    year: 2026
+    journal: "Int J Obesity"
+    keywords: []
+    search_fields: [author_year_journal]
+    verification_route: "Journal article. The verifier tries PubMed by first author, year and journal, then Crossref by the same. It accepts only if exactly one candidate comes back and surname, year and journal agree. The journal string is as written in the prompt; if the index uses a different abbreviation the entry comes back unresolved with candidates, and a person settles it by adding the PMID or DOI."
+    note: "The 8 July 2026 date may be online-first; the verifier compares the year only."
+
+  - id: R26_yardeni_2026_deep_learning_ct
+    status: unverified
+    repo_string: null
+    repo_files: []
+    search_basis: brief
+    brief_string: "Yardeni et al. (Clin Gastroenterol Hepatol, 21 Jul 2026, deep learning on 3,646 CT scans)"
+    doi: null
+    pmid: null
+    title: null
+    first_author: "Yardeni"
+    year: 2026
+    journal: "Clin Gastroenterol Hepatol"
+    keywords: []
+    search_fields: [author_year_journal]
+    verification_route: "Journal article. Same route as R25: PubMed, then Crossref, by first author, year and journal; accepted only on exactly one agreeing candidate; otherwise a person adds the PMID or DOI."
+    note: "The 21 July 2026 date may be online-first; the verifier compares the year only."
+
+  - id: R27_priya_2026_mayo_subtypes
+    status: unverified
+    repo_string: null
+    repo_files: []
+    search_basis: brief
+    brief_string: "Priya et al. (Nat Commun, 2 Sep 2026, Mayo Clinic subtypes)"
+    doi: null
+    pmid: null
+    candidate_doi: "10.1038/s41467-026-77410-6"
+    candidate_doi_source: "secondary source, named in Kyle's prompt of 2026-12-18 (c); a candidate, not a claim, until the publisher's record confirms author, title and date"
+    title: null
+    first_author: "Priya"
+    year: 2026
+    journal: "Nat Commun"
+    keywords: []
+    search_fields: [author_year_journal]
+    verification_route: "Journal article. Same route as R25. This journal publishes several thousand papers a year and the surname is not rare, so more than one candidate may come back; the verifier then rejects all of them and lists them for a person to choose from. Adding the DOI or PMID makes it a direct lookup."
+
+  - id: R28_chung_2013_variance_prior
+    status: unverified
+    repo_string: "Chung et al. 2013"
+    repo_files: ["docs/analysis_plan_prespecified.md"]
+    search_basis: repo
+    doi: null
+    pmid: null
+    title: null
+    first_author: "Chung"
+    year: 2013
+    journal: null
+    keywords: [prior]
+    search_fields: [author_year_keywords]
+    verification_route: "Added 2026-12-18 (run_2026-12-18c, Phase 4.4). Cited at docs/analysis_plan_prespecified.md:158 (amendment (q)) for the Gamma(2, rate 2) prior on the between-stratum scale, and by docs/run_2026-12-18b/methods_p_q_DRAFT.md. The plan gives surname and year only; the keyword is the one word of the citing sentence that names what the paper is cited for. Under the strict rule the entry cannot be verified until a person adds the title and journal from the paper itself."

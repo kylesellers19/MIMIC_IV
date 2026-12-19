@@ -13,6 +13,21 @@ A match is accepted ONLY when
     author + year (+ journal / keywords) query, and its first-author surname, year and (if the
     registry gives one) journal all match. These are labelled as lower-confidence.
 Every bibliographic field written out comes from the API response, never from this script.
+
+STRICT RULE (run_2026-12-18c Phase 4). Whatever route finds a record, it is accepted only when the record's first
+author, year, journal and title all agree with what the registry states; a field the registry does not state cannot
+agree, so an entry without a title or a journal is never verified, only listed with its candidates. Why: R27 was
+"verified" in run_2026-12-18b against an unrelated paper. Its registry entry had surname, year and journal and no
+title, DOI or keywords; the Crossref author route returned five relevance-ranked rows, exactly one of which had that
+surname, year and journal, and "one of the top five" was taken for "the only one" (PubMed returned two for the same
+query). A unique row in a truncated page is not a unique paper.
+
+CANDIDATE DOIs. A registry `candidate_doi` (a DOI from a secondary source, not yet a claim) is looked up in PubMed and
+Crossref and the record found is reported beside the entry (`candidate_doi_records` in the JSON); it never makes the
+entry verified. Moving it to `doi` is a person's decision once the record is checked.
+
+    --out-dir DIR   write verified_references.md, unresolved.md and citations.json to DIR (the tracked defaults are
+                    not touched); --raw-dir DIR for the raw responses (must be under the repository, git-ignored).
 Raw responses are saved under data/processed/run_2026-09-19_scratch/citations/ (no patient data).
 Rate limit: >= 0.34 s between requests. Only citation strings leave the machine.
 
@@ -202,10 +217,55 @@ def parse_crossref_item(it):
             "year": str(date[0]) if date and date[0] else None,
             "type": it.get("type"), "publisher": it.get("publisher"), "event": (it.get("event") or {}).get("name"),
             "authors": [f"{a.get('family','')} {a.get('given','')}".strip() for a in it.get("author", [])],
+            "date_parts": {k: (it.get(k) or {}).get("date-parts", [[None]])[0] for k in ("posted", "published-online", "published-print", "issued") if it.get(k)},
             "pmid": None}
 
 
 # ----------------------------------------------------------------------------- strategies
+def strict_failures(entry, rec):
+    """Fields that do not agree under the strict rule. A field the registry does not state is a failure."""
+    fails = []
+    if not entry.get("first_author"):
+        fails.append("first author not stated in registry")
+    elif not first_author_ok(entry, rec):
+        fails.append(f"first author differs ({(rec.get('authors') or ['?'])[0]})")
+    if entry.get("year") is None:
+        fails.append("year not stated in registry")
+    elif not year_ok(entry, rec):
+        fails.append(f"year differs ({rec.get('year')})")
+    if not entry.get("journal"):
+        fails.append("journal not stated in registry")
+    elif not journal_match(entry["journal"], rec):
+        fails.append(f"journal differs ({rec.get('journal') or rec.get('journal_abbrev')})")
+    if not entry.get("title"):
+        fails.append("title not stated in registry")
+    elif norm_title(entry["title"]) != norm_title(rec.get("title")):
+        fails.append("title differs")
+    return fails
+
+
+def lookup_candidate_doi(entry):
+    """Look a secondary-source DOI up in PubMed and Crossref. Returns [(service, record or None, note)]."""
+    doi = entry.get("candidate_doi")
+    if not doi:
+        return []
+    out = []
+    s, err = pubmed_search(f'"{doi}"[AID] OR "{doi}"[LID] OR "{doi}"', f"{entry['id']}_cand_pubmed_doi_esearch.json")
+    if err or s["count"] == 0:
+        out.append(("PubMed", None, err or "0 results"))
+    else:
+        recs, err = pubmed_fetch(s["ids"][:5], f"{entry['id']}_cand_pubmed_doi_efetch.xml")
+        hits = [r for r in (recs or []) if (r.get("doi") or "").lower() == doi.lower()]
+        out.append(("PubMed", hits[0] if len(hits) == 1 else None, err or f"{s['count']} result(s), {len(hits)} with that DOI"))
+    d, err = crossref(f"{entry['id']}_cand_crossref_doi.json", path="/" + urllib.parse.quote(doi, safe=""))
+    if err or not d or d.get("status") != "ok":
+        out.append(("Crossref", None, err or "no record"))
+    else:
+        rec = parse_crossref_item(d["message"])
+        out.append(("Crossref", rec if (rec["doi"] or "").lower() == doi.lower() else None, "resolves"))
+    return out
+
+
 def first_author_ok(entry, rec):
     if not entry.get("first_author") or not rec["authors"]:
         return False
@@ -444,6 +504,14 @@ RUN_LABEL = "run_2026-09-19 Phase 10.4"
 
 def main():
     global OUT_JSON, RAW_DIR, RUN_LABEL
+    global OUT_VERIFIED, OUT_UNRESOLVED
+    if "--out-dir" in sys.argv:      # run_2026-12-18c: write all three outputs elsewhere; tracked files untouched
+        od = Path(sys.argv[sys.argv.index("--out-dir") + 1]).resolve()
+        od.mkdir(parents=True, exist_ok=True)
+        OUT_VERIFIED, OUT_UNRESOLVED, OUT_JSON = od / "verified_references.md", od / "unresolved.md", od / "citations.json"
+        RUN_LABEL = "run_2026-12-18c Phase 4 (strict rule)"
+    if "--raw-dir" in sys.argv:
+        RAW_DIR = Path(sys.argv[sys.argv.index("--raw-dir") + 1]).resolve()
     if "--run1110" in sys.argv:      # run_2026-11-10 Phase 8: same rule, this run's results folder and label
         OUT_JSON = ROOT / "docs/run_2026-11-10/results/citations.json"
         RAW_DIR = ROOT / "data/processed/run_2026-11-10_scratch/citations"
@@ -463,6 +531,14 @@ def main():
                 result = None
             if result:
                 break
+        cand_doi = [(svc, r, note) for svc, r, note in lookup_candidate_doi(e)]
+        if result:
+            fails = strict_failures(e, result[0])
+            if fails:
+                r0 = result[0]
+                log.append(f"STRICT RULE: record found by '{result[1]}' rejected — " + "; ".join(fails))
+                note_cands(f"Found by {result[1]}, rejected by the strict rule", [r0], limit=1)
+                result = None
         if result:
             rec, src = result
             if rec["source_db"] == "Crossref" and rec.get("doi") and not rec.get("pmid"):
@@ -482,7 +558,9 @@ def main():
         else:
             unresolved.append({"id": e["id"], "attempts": log, "repo_string": e.get("repo_string"), "brief_string": e.get("brief_string"),
                                "repo_files": e.get("repo_files"), "search_basis": e.get("search_basis"), "note": e.get("note"),
-                               "candidates": list(dict.fromkeys(_cands))})
+                               "candidates": list(dict.fromkeys(_cands)),
+                               "candidate_doi": e.get("candidate_doi"),
+                               "candidate_doi_records": [{"service": svc, "note": note, "record": r} for svc, r, note in cand_doi]})
         print(f"{e['id']}: {'VERIFIED via ' + result[1] if result else 'UNRESOLVED'}")
 
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -513,6 +591,13 @@ def main():
             U.append(f"- **Registry note:** {u['note']}")
         U.append("- **Tried:**")
         U.extend(f"  {i}. {a}" for i, a in enumerate(u["attempts"], 1))
+        if u.get("candidate_doi"):
+            U.append(f"- **Candidate DOI (secondary source, not a claim):** {u['candidate_doi']}")
+            for c in u["candidate_doi_records"]:
+                r = c["record"]
+                U.append(f"  - {c['service']}: " + (f"{', '.join(r['authors'][:3])}{' et al.' if len(r['authors']) > 3 else ''} | "
+                                                     f"'{r['title']}' | {r.get('journal') or r.get('publisher') or '?'} | {r.get('year')} | "
+                                                     f"dates {r.get('date_parts', {})} | type {r.get('type')}" if r else f"not resolved ({c['note']})"))
         if u["candidates"]:
             U.append("- **Candidates returned by the APIs (NOT accepted — human review only; fields copied from the API response):**")
             U.extend(f"  - {c}" for c in u["candidates"])
@@ -523,7 +608,9 @@ def main():
     for v in verified:
         by_src[v["confirmed_by"]] = by_src.get(v["confirmed_by"], 0) + 1
     out = {"generated_utc": now, "registry_size": len(reg), "verified": len(verified), "verified_by_source": by_src,
-           "unresolved": len(unresolved), "unresolved_ids": [u["id"] for u in unresolved],
+           "unresolved": len(unresolved), "unresolved_ids": [u["id"] for u in unresolved], "rule": "strict: first author, year, journal and title agree",
+           "candidate_doi_records": {u["id"]: u["candidate_doi_records"] for u in unresolved if u.get("candidate_doi")},
+           "strict_rejections": {u["id"]: [a for a in u["attempts"] if a.startswith("STRICT RULE")] for u in unresolved if any(a.startswith("STRICT RULE") for a in u["attempts"])},
            "verified_ids": {v["id"]: {"confirmed_by": v["confirmed_by"], "doi": v["record"].get("doi"), "pmid": v["record"].get("pmid")} for v in verified},
            "search_basis": {e["id"]: e.get("search_basis") for e in reg}}
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)

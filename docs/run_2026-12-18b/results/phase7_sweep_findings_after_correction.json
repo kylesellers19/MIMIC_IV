@@ -1,0 +1,260 @@
+{
+ "overlay": "docs/run_2026-12-18b/suppression_corrected",
+ "files_scanned": 147,
+ "n_findings": 28,
+ "by_pattern_detector_status": [
+  [
+   "a|before_after|review",
+   2
+  ],
+  [
+   "a|linked_crosstabs|recoverable",
+   3
+  ],
+  [
+   "a|prose_k_of_n|review",
+   8
+  ],
+  [
+   "c|json_count_key|review",
+   4
+  ],
+  [
+   "c|prose_k_of_n|review",
+   1
+  ],
+  [
+   "c|prose_small_count|review",
+   10
+  ]
+ ],
+ "findings": [
+  {
+   "file": "docs/aim1a_crosstab.md",
+   "loc": "line 176",
+   "pattern": "c",
+   "detector": "prose_small_count",
+   "status": "review",
+   "how": "'stays' preceded by a number 1-10 in prose"
+  },
+  {
+   "file": "docs/aim1a_loose_ends.md",
+   "loc": "line 85",
+   "pattern": "c",
+   "detector": "prose_small_count",
+   "status": "review",
+   "how": "'admissions' preceded by a number 1-10 in prose"
+  },
+  {
+   "file": "docs/aim1b_splits.md",
+   "loc": "line 5",
+   "pattern": "c",
+   "detector": "prose_small_count",
+   "status": "review",
+   "how": "'subject' preceded by a number 1-10 in prose"
+  },
+  {
+   "file": "docs/manuscript_methods_draft.md",
+   "loc": "line 233",
+   "pattern": "a",
+   "detector": "prose_k_of_n",
+   "status": "review",
+   "how": "'k of N' in prose where k or N minus k is 1-10 (check the unit)"
+  },
+  {
+   "file": "docs/manuscript_methods_draft.md",
+   "loc": "line 291",
+   "pattern": "a",
+   "detector": "prose_k_of_n",
+   "status": "review",
+   "how": "'k of N' in prose where k or N minus k is 1-10 (check the unit)"
+  },
+  {
+   "file": "docs/manuscript_methods_draft.md",
+   "loc": "line 373",
+   "pattern": "a",
+   "detector": "prose_k_of_n",
+   "status": "review",
+   "how": "'k of N' in prose where k or N minus k is 1-10 (check the unit)"
+  },
+  {
+   "file": "docs/manuscript_results_skeleton.md",
+   "loc": "line 154",
+   "pattern": "a",
+   "detector": "prose_k_of_n",
+   "status": "review",
+   "how": "'k of N' in prose where k or N minus k is 1-10 (check the unit)"
+  },
+  {
+   "file": "docs/manuscript_results_skeleton.md",
+   "loc": "line 291",
+   "pattern": "a",
+   "detector": "prose_k_of_n",
+   "status": "review",
+   "how": "'k of N' in prose where k or N minus k is 1-10 (check the unit)"
+  },
+  {
+   "file": "docs/predefinition_descriptives.md",
+   "loc": "line 338",
+   "pattern": "c",
+   "detector": "prose_small_count",
+   "status": "review",
+   "how": "'admissions' preceded by a number 1-10 in prose"
+  },
+  {
+   "file": "docs/predefinition_descriptives.md",
+   "loc": "line 378",
+   "pattern": "c",
+   "detector": "prose_small_count",
+   "status": "review",
+   "how": "'admissions' preceded by a number 1-10 in prose"
+  },
+  {
+   "file": "docs/predefinition_descriptives.md",
+   "loc": "line 551",
+   "pattern": "c",
+   "detector": "prose_small_count",
+   "status": "review",
+   "how": "'admission' preceded by a number 1-10 in prose"
+  },
+  {
+   "file": "docs/run_2026-09-19/DECISIONS_FOR_KYLE.md",
+   "loc": "line 167",
+   "pattern": "c",
+   "detector": "prose_k_of_n",
+   "status": "review",
+   "how": "'k of N' in prose where k or N minus k is 1-10 (check the unit)"
+  },
+  {
+   "file": "docs/run_2026-09-19/RUN_LOG.md",
+   "loc": "line 103",
+   "pattern": "a",
+   "detector": "prose_k_of_n",
+   "status": "review",
+   "how": "'k of N' in prose where k or N minus k is 1-10 (check the unit)"
+  },
+  {
+   "file": "docs/run_2026-09-19/RUN_LOG.md",
+   "loc": "line 236",
+   "pattern": "a",
+   "detector": "prose_k_of_n",
+   "status": "review",
+   "how": "'k of N' in prose where k or N minus k is 1-10 (check the unit)"
+  },
+  {
+   "file": "docs/run_2026-09-19/RUN_LOG.md",
+   "loc": "line 84",
+   "pattern": "c",
+   "detector": "prose_small_count",
+   "status": "review",
+   "how": "'charts' preceded by a number 1-10 in prose"
+  },
+  {
+   "file": "docs/run_2026-09-19/phase10_drafts_notes.md",
+   "loc": "line 157",
+   "pattern": "a",
+   "detector": "prose_k_of_n",
+   "status": "review",
+   "how": "'k of N' in prose where k or N minus k is 1-10 (check the unit)"
+  },
+  {
+   "file": "docs/run_2026-09-19/phase6_blockers.md",
+   "loc": "line 3",
+   "pattern": "c",
+   "detector": "prose_small_count",
+   "status": "review",
+   "how": "'case' preceded by a number 1-10 in prose"
+  },
+  {
+   "file": "docs/run_2026-09-19/results/aim1a_precision_forecast.json",
+   "loc": "unit_test_targets/x/D",
+   "pattern": "c",
+   "detector": "json_count_key",
+   "status": "review",
+   "how": "integer 1-10 under count-like key 'D'"
+  },
+  {
+   "file": "docs/run_2026-11-10/results/pilot_packets.json",
+   "loc": "allocation_design/A",
+   "pattern": "c",
+   "detector": "json_count_key",
+   "status": "review",
+   "how": "integer 1-10 under count-like key 'A'"
+  },
+  {
+   "file": "docs/run_2026-11-10/results/pilot_packets.json",
+   "loc": "allocation_design/C",
+   "pattern": "c",
+   "detector": "json_count_key",
+   "status": "review",
+   "how": "integer 1-10 under count-like key 'C'"
+  },
+  {
+   "file": "docs/run_2026-11-10/results/pilot_packets.json",
+   "loc": "allocation_design/D",
+   "pattern": "c",
+   "detector": "json_count_key",
+   "status": "review",
+   "how": "integer 1-10 under count-like key 'D'"
+  },
+  {
+   "file": "docs/tables/clean/table1.md",
+   "loc": "line 120",
+   "pattern": "c",
+   "detector": "prose_small_count",
+   "status": "review",
+   "how": "'admission' preceded by a number 1-10 in prose"
+  },
+  {
+   "file": "docs/tables/table1.md",
+   "loc": "line 120",
+   "pattern": "c",
+   "detector": "prose_small_count",
+   "status": "review",
+   "how": "'admission' preceded by a number 1-10 in prose"
+  },
+  {
+   "file": "docs/run_2026-09-19/results/sens_5719.json",
+   "loc": "sample/revised_weights_if_dropped/code+/note+",
+   "pattern": "a",
+   "detector": "before_after",
+   "status": "review",
+   "how": "the 571.9-removed cell total divided by the revised weight gives the revised n"
+  },
+  {
+   "file": "docs/run_2026-09-19/results/sens_5719.json",
+   "loc": "sample/revised_weights_if_dropped/code-/note+",
+   "pattern": "a",
+   "detector": "before_after",
+   "status": "review",
+   "how": "the 571.9-removed cell total divided by the revised weight gives the revised n"
+  },
+  {
+   "file": "docs/run_2026-11-10/results/diag_unclear_audit.json",
+   "loc": "tables/gemma old prompt (rows) vs new prompt (columns)/NO/All",
+   "pattern": "a",
+   "detector": "linked_crosstabs",
+   "status": "recoverable",
+   "small_cell": false,
+   "how": "the tables in this file share their answer margins (old-prompt totals, new-prompt totals); solving the row and column sums of all tables together fixes this cell"
+  },
+  {
+   "file": "docs/run_2026-11-10/results/diag_unclear_audit.json",
+   "loc": "tables/gemma old prompt (rows) vs new prompt (columns)/NO/NO",
+   "pattern": "a",
+   "detector": "linked_crosstabs",
+   "status": "recoverable",
+   "small_cell": false,
+   "how": "the tables in this file share their answer margins (old-prompt totals, new-prompt totals); solving the row and column sums of all tables together fixes this cell"
+  },
+  {
+   "file": "docs/run_2026-11-10/results/diag_unclear_audit.json",
+   "loc": "tables/gemma old prompt (rows) vs new prompt (columns)/YES/All",
+   "pattern": "a",
+   "detector": "linked_crosstabs",
+   "status": "recoverable",
+   "small_cell": false,
+   "how": "the tables in this file share their answer margins (old-prompt totals, new-prompt totals); solving the row and column sums of all tables together fixes this cell"
+  }
+ ]
+}

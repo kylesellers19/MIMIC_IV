@@ -1,0 +1,96 @@
+{
+ "population_admissions": 373992,
+ "checks": {
+  "frame_n_diagnoses_equals_recomputed": true,
+  "feature_file_n_diagnoses_equals_recomputed_where_present": true,
+  "feature_file_rows_matched": 373992,
+  "code_negative_have_no_phenotype_rows": true,
+  "code_positive_have_at_least_one": true
+ },
+ "by_code_status": {
+  "code_positive": {
+   "admissions": 5740,
+   "pct_changed": 100.0,
+   "change_distribution": {
+    "1": 5729,
+    "2": 11,
+    "3_or_more": 0
+   },
+   "mean_change": 1.002,
+   "n_diagnoses_median_iqr": [
+    15.0,
+    10.0,
+    20.0
+   ],
+   "phenotype_free_median_iqr": [
+    14.0,
+    9.0,
+    19.0
+   ],
+   "median_relative_reduction_pct": 6.7
+  },
+  "code_negative": {
+   "admissions": 368252,
+   "pct_changed": 0.0,
+   "change_distribution": {
+    "0": 368252
+   },
+   "mean_change": 0.0,
+   "n_diagnoses_median_iqr": [
+    11.0,
+    6.0,
+    16.0
+   ],
+   "phenotype_free_median_iqr": [
+    11.0,
+    6.0,
+    16.0
+   ],
+   "median_relative_reduction_pct": 0.0
+  }
+ },
+ "association_with_code_axis_population": {
+  "smd_code_pos_vs_neg": {
+   "n_diagnoses": 0.545,
+   "phenotype_free": 0.411
+  },
+  "auroc_single_feature_for_code_positive": {
+   "n_diagnoses": 0.6609,
+   "phenotype_free": 0.6223
+  }
+ },
+ "association_with_note_label_b": {
+  "DEV": {
+   "admissions": 296003,
+   "auroc_single_feature_for_note_b": {
+    "n_diagnoses": 0.584,
+    "phenotype_free": 0.5773
+   },
+   "auroc_within_code_positive": {
+    "n_diagnoses": 0.5044,
+    "phenotype_free": 0.5045
+   },
+   "auroc_within_code_negative_unchanged": 0.5664,
+   "rank_changes": {
+    "pct_admissions_whose_value_changes": 1.43
+   }
+  },
+  "TEST": {
+   "admissions": 75124,
+   "auroc_single_feature_for_note_b": {
+    "n_diagnoses": 0.576,
+    "phenotype_free": 0.5696
+   },
+   "auroc_within_code_positive": {
+    "n_diagnoses": 0.508,
+    "phenotype_free": 0.508
+   },
+   "auroc_within_code_negative_unchanged": 0.5631,
+   "rank_changes": {
+    "pct_admissions_whose_value_changes": 1.35
+   }
+  }
+ },
+ "note": "AUROC of the raw feature alone is a rank statistic, not a model. The model-level effect needs a refit (amendment (s) draft) that this run does not perform.",
+ "runtime_s": 1.3
+}

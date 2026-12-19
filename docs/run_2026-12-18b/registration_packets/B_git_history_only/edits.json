@@ -1,0 +1,63 @@
+{
+ "option": "B_git_history_only",
+ "applies_to_sha256": {
+  "docs/manuscript_methods_draft.md": "e1fcc43c14670516c2365cf28939c5f4a464afba6d024b13040055301d99fb46",
+  "docs/reference_standard.md": "28ce290835ffac73ee46dc805b9456564f26f9698a206141e111ded3f2656941",
+  "README.md": "80f5b49bbd17640e661904c307d71a7e5646b10a846a2a02f07443e6fd735c27",
+  "docs/tripod_ai_checklist.md": "e32d7d852062ba55da8d075adc603f8af193d2ba84c2621886857d817a1ee0ec"
+ },
+ "shared_if_tags_not_pushed": [
+  {
+   "file": "docs/manuscript_methods_draft.md",
+   "line": 5,
+   "old": "frozen and git-tagged (`note-phenotype-v1.0.0`, `note-phenotype-v1.1.0`)",
+   "new": "frozen in commits `b8855f0` and `97954e0` (tagged `note-phenotype-v1.0.0` and `note-phenotype-v1.1.0` on the analysis machine only; the tags are not in the public repository)"
+  },
+  {
+   "file": "docs/manuscript_methods_draft.md",
+   "line": 79,
+   "old": "Both versions are git-tagged (`note-phenotype-v1.0.0`, `note-phenotype-v1.1.0`).",
+   "new": "Both versions are committed (`b8855f0`, `97954e0`) and tagged on the analysis machine only (`note-phenotype-v1.0.0`, `note-phenotype-v1.1.0`); the tags are not in the public repository."
+  },
+  {
+   "file": "docs/manuscript_methods_draft.md",
+   "line": 81,
+   "old": "were frozen and tagged **before** the cross-tabulation",
+   "new": "were frozen and committed **before** the cross-tabulation"
+  },
+  {
+   "file": "docs/tripod_ai_checklist.md",
+   "line": 65,
+   "old": "the note rule frozen and git-tagged (`note-phenotype-v1.0.0`, `note-phenotype-v1.1.0`) before",
+   "new": "the note rule frozen in commits `b8855f0` and `97954e0` (tagged on the analysis machine only) before"
+  }
+ ],
+ "shared_always": [
+  {
+   "file": "docs/manuscript_methods_draft.md",
+   "line": 5,
+   "old": "field `phase1_commit`).",
+   "new": "field `phase1_commit`). That commit reached the public repository on 2026-09-22 in the same push as the September results, so this order rests on the commit dates, not on GitHub's record."
+  },
+  {
+   "file": "docs/manuscript_methods_draft.md",
+   "line": 176,
+   "old": "commit `e2a4e1e5b2bade9f7f8cb07a7d546a23e57b1b9b`): GOLD_HOLDOUT",
+   "new": "commit `e2a4e1e5b2bade9f7f8cb07a7d546a23e57b1b9b`, published together with the first model results on 2026-09-22): GOLD_HOLDOUT"
+  }
+ ],
+ "option_edits": [
+  {
+   "file": "docs/manuscript_methods_draft.md",
+   "line": 339,
+   "old": "Its timing claims rest on the repository's git history: frozen, tagged rules before the cross-tabulation was built, and a pre-specification commit before any model was trained. Reviewers can verify that history only by inspecting the repository.",
+   "new": "Its timing claims rest on the repository's public git history. GitHub's own record begins on 22 September 2026: the rule freeze, the pre-specification and the September results reached it in one push, as did amendments (h)–(j) with the results of 27 October and amendment (q) with its results, so for those the order rests on commit dates. Amendments (k)–(o) and (p) reached GitHub before the analyses they govern, and both prediction locks were on GitHub before any chart was adjudicated."
+  },
+  {
+   "file": "README.md",
+   "line": 26,
+   "old": "The study is not registered.",
+   "new": "The study is not registered; its timing claims rest on the public git history, and the methods (item 15) say which orderings GitHub's own record can show."
+  }
+ ]
+}

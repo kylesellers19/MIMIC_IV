@@ -1,0 +1,144 @@
+{
+ "what": "phase1_domain_5719.json reproduced through scripts/aim1a_estimator.py (domain path); aggregates only",
+ "original": "docs/run_2026-12-18/results/phase1_domain_5719.json",
+ "tolerance_abs_pct_points": 1e-09,
+ "census": {
+  "published_cell_counts_compared": 20,
+  "agree": 20,
+  "solely_5719_admissions_agree": true,
+  "code_positive_no5719_agree": true
+ },
+ "sample": {
+  "weights_sum_through_estimator": 373992.0,
+  "weights_sum_agree": true,
+  "design_weights_agree": true,
+  "estimates": {
+   "a": {
+    "current": {
+     "recovery_share": {
+      "estimate_pct": "withheld (as in the original)",
+      "agrees_with_original_formula": true,
+      "abs_difference": 1.4210854715202004e-14
+     },
+     "corroboration_share": {
+      "estimate_pct": "withheld (as in the original)",
+      "agrees_with_original_formula": true,
+      "abs_difference": 0.0
+     }
+    },
+    "no5719": {
+     "recovery_share": {
+      "estimate_pct": "withheld (as in the original)",
+      "agrees_with_original_formula": true,
+      "abs_difference": 1.4210854715202004e-14
+     },
+     "corroboration_share": {
+      "estimate_pct": "withheld (as in the original)",
+      "agrees_with_original_formula": true,
+      "abs_difference": 0.0
+     }
+    }
+   },
+   "b": {
+    "current": {
+     "recovery_share": {
+      "estimate_pct": 81.93,
+      "original": 81.93,
+      "agrees": true,
+      "abs_difference_unrounded_vs_original_formula": 1.4210854715202004e-14
+     },
+     "corroboration_share": {
+      "estimate_pct": 87.58,
+      "original": 87.58,
+      "agrees": true,
+      "abs_difference_unrounded_vs_original_formula": 1.4210854715202004e-14
+     }
+    },
+    "no5719": {
+     "recovery_share": {
+      "estimate_pct": 81.93,
+      "original": 81.93,
+      "agrees": true,
+      "abs_difference_unrounded_vs_original_formula": 1.4210854715202004e-14
+     },
+     "corroboration_share": {
+      "estimate_pct": "withheld (as in the original)",
+      "agrees_with_original_formula": true,
+      "abs_difference": 0.0
+     }
+    }
+   },
+   "c": {
+    "current": {
+     "recovery_share": {
+      "estimate_pct": "withheld (as in the original)",
+      "agrees_with_original_formula": true,
+      "abs_difference": 0.0
+     },
+     "corroboration_share": {
+      "estimate_pct": "withheld (as in the original)",
+      "agrees_with_original_formula": true,
+      "abs_difference": 0.0
+     }
+    },
+    "no5719": {
+     "recovery_share": {
+      "estimate_pct": "withheld (as in the original)",
+      "agrees_with_original_formula": true,
+      "abs_difference": 0.0
+     },
+     "corroboration_share": {
+      "estimate_pct": "withheld (as in the original)",
+      "agrees_with_original_formula": true,
+      "abs_difference": 0.0
+     }
+    }
+   },
+   "d": {
+    "current": {
+     "recovery_share": {
+      "estimate_pct": "withheld (as in the original)",
+      "agrees_with_original_formula": true,
+      "abs_difference": 0.0
+     },
+     "corroboration_share": {
+      "estimate_pct": "withheld (as in the original)",
+      "agrees_with_original_formula": true,
+      "abs_difference": 0.0
+     }
+    },
+    "no5719": {
+     "recovery_share": {
+      "estimate_pct": "withheld (as in the original)",
+      "agrees_with_original_formula": true,
+      "abs_difference": 0.0
+     },
+     "corroboration_share": {
+      "estimate_pct": "withheld (as in the original)",
+      "agrees_with_original_formula": true,
+      "abs_difference": 1.4210854715202004e-14
+     }
+    }
+   }
+  },
+  "written_compared": 3,
+  "withheld_compared_in_memory": 13,
+  "agree": 16,
+  "bootstrap_note": "Intervals are not compared. The original used a subject-cluster bootstrap and withheld every sample interval; the estimator's bootstrap resamples charts within design strata. With these pseudo-outcomes the outcome is constant within each stratum under definition (b) with the current code set, so the estimator's interval there is a single point; elsewhere its spread comes from the charts that change cell, a count below 11. Not written, for the same reason as the original."
+ },
+ "bounds": {
+  "one_reclassified_positive_chart_shifts_under_capture_by_wC_over_T": true,
+  "scenarios_checked": 15,
+  "per_chart_shift_pp_range_from_original_totals": [
+   0.0231,
+   0.0458
+  ],
+  "original_per_chart_shift_pp_range": [
+   0.0231,
+   0.0458
+  ],
+  "agree": true
+ },
+ "differences": [],
+ "all_agree": true
+}

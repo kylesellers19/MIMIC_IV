@@ -1,0 +1,651 @@
+generated: 2026-12-18 by run_2026-12-18b Phase 10
+how_to_use: Fill `choice:` with one option key (or several, comma-separated, where an option says 'combinable'). scripts/apply_decisions.py then
+  stages the pre-drafted text for each filled choice into a staging folder; it edits no repository file.
+decided_by_legend:
+  kyle: Kyle alone
+  clinician: the clinician reviewer(s), not Kyle
+  kyle_with_clinician: Kyle, after the clinician's view
+order: 'adjudication blockers first (blocks_adjudication: true), then the rest; option order carries no preference'
+decisions:
+- id: N-08
+  title: What prospective reviewers are offered
+  question: What are clinician reviewers offered (authorship, time, data access, acknowledgement)?
+  decided_by: kyle
+  blocks_adjudication: true
+  blocks: sending the one-pager; engaging any clinician; criteria sign-off; all chart review
+  options:
+    write_offer:
+      means: Kyle writes the offer; no options were drafted (the run file left it blank)
+      changes_or_blocks: unblocks sending the one-pager, hence engaging any clinician, hence D1–D8 and sign-off
+  memo: docs/run_2026-11-10/DECISIONS_FOR_KYLE.md (N-08); docs/run_2026-12-18/phase7_reviewer_machinery.md §2
+  apply_decisions_stages: a dated entry in DECISION_RECORD.md quoting the option; the memo holds the drafted wording
+  choice: ''
+- id: CRIT-D1-D8
+  title: Adjudication criteria D1–D8, C2 and clinician sign-off
+  question: Settle the eight open criteria items and sign off the criteria so they can be frozen.
+  decided_by: clinician
+  blocks_adjudication: true
+  blocks: the freeze of the criteria; the training round; all chart review
+  options:
+    signed_off:
+      means: criteria settled and signed off by the clinician(s)
+      changes_or_blocks: unblocks the freeze, the training round and chart review; under registration C, the filing
+    not_yet:
+      means: still open
+      changes_or_blocks: chart review cannot start
+  memo: docs/adjudication_criteria.md; docs/run_2026-12-18/phase7_reviewer_machinery.md §4
+  apply_decisions_stages: a dated entry in DECISION_RECORD.md quoting the option; the memo holds the drafted wording
+  choice: ''
+- id: N-06
+  title: Chart criteria against the locked language-model prompt
+  question: Are the chart criteria written independently of the locked prompt, or aligned to its construct?
+  decided_by: kyle_with_clinician
+  blocks_adjudication: true
+  blocks: the criteria text put to the clinician; through it, the start of adjudication
+  options:
+    independent:
+      means: criteria from the clinical definition; crosswalk frozen as known construct differences
+      changes_or_blocks: agreement with the LLM arm read against an independent standard
+    aligned:
+      means: rows marked 'differs'/'prompt only' written in the prompt's direction
+      changes_or_blocks: agreement on those rows partly by construction; the manuscript must list them
+  memo: docs/run_2026-11-10/DECISIONS_FOR_KYLE.md (N-06)
+  apply_decisions_stages: a dated entry in DECISION_RECORD.md quoting the option; the memo holds the drafted wording
+  choice: ''
+- id: P6-06
+  title: Which positive levels collapse to 'positive' (criteria D1)
+  question: Does 'positive' mean Definite+Probable (draft) or also Possible?
+  decided_by: clinician
+  blocks_adjudication: true
+  blocks: the estimator's primary label rule; part of the criteria sign-off
+  options:
+    definite_probable:
+      means: estimator default
+      changes_or_blocks: primary labels as drafted; Possible as a sensitivity analysis
+    definite_probable_possible:
+      means: Possible counted positive
+      changes_or_blocks: a different primary label rule; the estimator flag changes
+  memo: docs/run_2026-09-19/DECISIONS_FOR_KYLE.md (P6-06)
+  apply_decisions_stages: a dated entry in DECISION_RECORD.md quoting the option; the memo holds the drafted wording
+  choice: ''
+- id: P6-04
+  title: Alcohol question 6b option labels (criteria D6)
+  question: Keep MetALD g/week bands or switch to a qualitative scale?
+  decided_by: clinician
+  blocks_adjudication: true
+  blocks: the forms must be regenerated before the training round if the scale changes
+  options:
+    gweek_bands:
+      means: as generated
+      changes_or_blocks: MetALD band analysis possible; most charts expected 'not documented'
+    qualitative:
+      means: none / social / heavy / not documented
+      changes_or_blocks: one-line form change and regeneration of forms before training; MetALD band analysis not possible
+  memo: docs/run_2026-09-19/DECISIONS_FOR_KYLE.md (P6-04)
+  apply_decisions_stages: a dated entry in DECISION_RECORD.md quoting the option; the memo holds the drafted wording
+  choice: ''
+- id: P6-02
+  title: Final label for double-reviewed charts that disagree (criteria D8)
+  question: Third adjudicator, consensus discussion, or no resolution?
+  decided_by: kyle_with_clinician
+  blocks_adjudication: true
+  blocks: nothing until the first disagreement; part of the criteria sign-off
+  options:
+    third_adjudicator:
+      means: a third credentialed clinician labels each disagreement
+      changes_or_blocks: needs a third reviewer
+    consensus:
+      means: agreed label written to the resolution file
+      changes_or_blocks: kappa stays pre-consensus
+    no_resolution:
+      means: disagreeing charts excluded and counted
+      changes_or_blocks: weights no longer sum to the population
+  memo: docs/run_2026-09-19/DECISIONS_FOR_KYLE.md (P6-02)
+  apply_decisions_stages: a dated entry in DECISION_RECORD.md quoting the option; the memo holds the drafted wording
+  choice: ''
+- id: P6-05
+  title: Precision at low prevalence in cell D
+  question: Accept the design with a stated rule for x_D ≤ 1, enlarge cell D, or reallocate within 400?
+  decided_by: kyle
+  blocks_adjudication: true
+  blocks: the two design options must happen before any chart is adjudicated; otherwise the precision claim
+  options:
+    accept_with_rule:
+      means: pre-specify a one-sided upper bound when x_D ≤ 1
+      changes_or_blocks: write-up only
+    enlarge_D:
+      means: draw more D charts before review
+      changes_or_blocks: changes allocation, weights, master key; must precede any adjudication
+    reallocate:
+      means: move charts from B or C to D
+      changes_or_blocks: same consequences as enlarge_D
+  memo: docs/run_2026-09-19/DECISIONS_FOR_KYLE.md (P6-05); docs/aim1a_precision_forecast.md
+  apply_decisions_stages: a dated entry in DECISION_RECORD.md quoting the option; the memo holds the drafted wording
+  choice: ''
+- id: N-03
+  title: Sample admissions with no kept sentence
+  question: Report extractor misses separately, or pool them into the language-model arm's error?
+  decided_by: kyle
+  blocks_adjudication: true
+  blocks: must be fixed before adjudication results are seen
+  options:
+    separate:
+      means: separate row; sensitivity given twice
+      changes_or_blocks: error table layout
+    pooled:
+      means: no kept sentence = negative prediction
+      changes_or_blocks: one pipeline sensitivity
+  memo: docs/run_2026-11-10/DECISIONS_FOR_KYLE.md (N-03)
+  apply_decisions_stages: a dated entry in DECISION_RECORD.md quoting the option; the memo holds the drafted wording
+  choice: ''
+- id: registration
+  title: Registration (D-04 / N-07)
+  question: Register now, rely on git history only, or register the unrun part?
+  decided_by: kyle
+  blocks_adjudication: true
+  blocks: methods :5, :273, :339, :365; reference standard :94, :126, :128; README :26; checklist :65; under C, the start of adjudication
+  options:
+    A_register_now:
+      means: register the plan, rule, sample and both lock hashes now, disclosed as post-dating the computable stage
+      changes_or_blocks: its 'precedes' paragraph is true only if filed before the first adjudication
+    B_git_history_only:
+      means: no registration; timing rests on the public history, with what GitHub's record can and cannot show
+      changes_or_blocks: nothing waits
+    C_register_unrun_part:
+      means: register criteria, reviewer procedure, estimator and gold comparison before review
+      changes_or_blocks: adjudication waits for filing, which waits for criteria sign-off and D-01
+  memo: docs/run_2026-12-18b/registration_packets/ (A, B, C); docs/run_2026-12-18/phase2_registration.md; docs/run_2026-12-18b/audit_trail_record.md
+  apply_decisions_stages: the chosen packet's manuscript edits applied to copies of the four files in the staging folder, plus its REGISTRATION.md
+  choice: ''
+- id: D-01
+  title: Keep or drop ICD-9 571.9 in the primary code set
+  question: Is 571.9 in the primary code set, dropped, or left open during review?
+  decided_by: kyle
+  blocks_adjudication: false
+  blocks: which estimate is primary; registration C; no longer the weights, the sample or the start of adjudication
+  options:
+    keep:
+      means: the pre-specified four codes stay primary
+      changes_or_blocks: the drop values become a sensitivity analysis
+    drop:
+      means: 571.9 removed from the primary set
+      changes_or_blocks: a plan amendment; the domain estimator (Phase 1) for adjudicated estimates; methods :56
+    decide_later:
+      means: both computed through review, primary named later
+      changes_or_blocks: the manuscript cannot call either primary 'in advance'
+  memo: docs/run_2026-12-18/D-01_decision_memo.md; docs/run_2026-12-18b/aim1a_results_draft.md (both values); docs/run_2026-12-18b/phase1_domain_estimator.md
+  apply_decisions_stages: the Aim 1a draft rendered with only the chosen values (keep or drop) in place of every ⟦D-01 · keep … · drop …⟧
+  choice: ''
+- id: rule_tag_push
+  title: Push the two local rule tags, or narrow the 'git-tagged' sentences
+  question: Push note-phenotype-v1.0.0 and v1.1.0 through the gate, or reword the sentences that call the rule git-tagged?
+  decided_by: kyle
+  blocks_adjudication: false
+  blocks: methods :5, :79, :81, :339; checklist :65
+  options:
+    push:
+      means: run scripts/push_rule_tags.sh --yes (written, never run)
+      changes_or_blocks: publishes the tag objects with their 2026-08-17 tagger dates; GitHub records the push date
+    do_not_push:
+      means: narrow methods :5, :79, :81 and checklist :65 to commits
+      changes_or_blocks: four one-line edits
+  memo: docs/run_2026-12-18b/audit_trail_record.md §3; scripts/push_rule_tags.sh; docs/run_2026-12-18b/registration_packets/*/MANUSCRIPT_EDITS.md
+    §0a
+  apply_decisions_stages: 'do_not_push: the four §0a edits on copies in staging; push: a command file naming the script (not run)'
+  choice: ''
+- id: retag_v1_1_1
+  title: Re-tag the rule file as v1.1.1 or not
+  question: The rule file has a two-line post-tag change (an import path). Re-tag it as v1.1.1?
+  decided_by: kyle
+  blocks_adjudication: false
+  blocks: which rule identifier a registration cites
+  options:
+    retag:
+      means: a new tag v1.1.1
+      changes_or_blocks: which rule identifier a registration cites; methods :81 marker resolved
+    leave:
+      means: no new tag; methods :81 says why
+      changes_or_blocks: the [PENDING] marker replaced by that statement
+  memo: docs/manuscript_methods_draft.md :81; docs/run_2026-09-19/RUN_LOG.md Phase 0.2
+  apply_decisions_stages: a dated entry in DECISION_RECORD.md quoting the option; the memo holds the drafted wording
+  choice: ''
+- id: rewrite_disclosure
+  title: Whether and where the 27 November history rewrite is disclosed
+  question: Keep, shorten or drop the sentence on the 27 Nov local rewrite in the registration/methods text?
+  decided_by: kyle
+  blocks_adjudication: false
+  blocks: the registration and methods timing text
+  options:
+    keep:
+      means: the packets' sentence as drafted
+      changes_or_blocks: one sentence in the chosen text
+    shorten:
+      means: a shorter statement
+      changes_or_blocks: Kyle's wording
+    omit:
+      means: not mentioned
+      changes_or_blocks: the record stays in audit_trail_record.md only
+  memo: docs/run_2026-12-18b/audit_trail_record.md §1
+  apply_decisions_stages: a dated entry in DECISION_RECORD.md quoting the option; the memo holds the drafted wording
+  choice: ''
+- id: D-05
+  title: What remains of the 'pre-registered' correction
+  question: The external draft outside the repository and any reuse of its sentence; checklist and methods lines are now current.
+  decided_by: kyle
+  blocks_adjudication: false
+  blocks: closing D-05 (cannot fully close before registration)
+  options:
+    correct_external:
+      means: Kyle corrects the external draft and any reuse
+      changes_or_blocks: closes D-05 once registration is decided
+    leave:
+      means: no change outside the repository
+      changes_or_blocks: D-05 stays partly open
+  memo: docs/run_2026-09-19/DECISIONS_FOR_KYLE.md (D-05); docs/run_2026-12-18/phase2_registration.md §4.3
+  apply_decisions_stages: a dated entry in DECISION_RECORD.md quoting the option; the memo holds the drafted wording
+  choice: ''
+- id: timing_sentences
+  title: Timing sentences unsupported under every registration option
+  question: Reword, support, or leave methods :116, :144, :242, :277, :279, :285, :347 and reference standard :61, :86, :108, :110, :118–120,
+    :128?
+  decided_by: kyle
+  blocks_adjudication: false
+  blocks: the manuscript's pre-specification claims outside item 15
+  options:
+    reword:
+      means: reword each to what the history shows
+      changes_or_blocks: one editing pass
+    leave:
+      means: unchanged
+      changes_or_blocks: claims stay as written
+  memo: docs/run_2026-12-18/phase2_candidate_lines.md; docs/run_2026-12-18b/phase3_timing_claims.md
+  apply_decisions_stages: a dated entry in DECISION_RECORD.md quoting the option; the memo holds the drafted wording
+  choice: ''
+- id: D-02
+  title: Chunked Bio_ClinicalBERT instead of Clinical-Longformer
+  question: Keep chunked BERT, re-run with Longformer later, or drop the transformer arm?
+  decided_by: kyle
+  blocks_adjudication: false
+  blocks: the manuscript's model description
+  options:
+    keep_chunked:
+      means: describe chunked BERT as the transformer arm
+      changes_or_blocks: limitations sentence
+    rerun_longformer:
+      means: Longformer on other hardware
+      changes_or_blocks: a second embedding run; see amendment (r) decision 2
+    drop_transformer:
+      means: TF-IDF only
+      changes_or_blocks: removes the embedding notes model
+  memo: docs/run_2026-09-19/DECISIONS_FOR_KYLE.md (D-02); docs/run_2026-12-18/amendment_r_decision_sheet.md
+  apply_decisions_stages: a dated entry in DECISION_RECORD.md quoting the option; the memo holds the drafted wording
+  choice: ''
+- id: D-03
+  title: License and timing of the public code release
+  question: Which license (permissive, copyleft, none) and when is the code released?
+  decided_by: kyle
+  blocks_adjudication: false
+  blocks: data-availability statement; the repository is already public without a license
+  options:
+    permissive:
+      means: MIT / BSD-3 / Apache-2.0
+      changes_or_blocks: maximum reuse
+    copyleft:
+      means: GPL-3.0
+      changes_or_blocks: derivatives must be open
+    none:
+      means: no license
+      changes_or_blocks: no legal reuse
+  memo: docs/run_2026-09-19/DECISIONS_FOR_KYLE.md (D-03)
+  apply_decisions_stages: a dated entry in DECISION_RECORD.md quoting the option; the memo holds the drafted wording
+  choice: ''
+- id: D-06
+  title: What the manuscript may claim from transformer vs TF-IDF
+  question: Face value, narrowly, re-run encoding to completion, or drop the transformer arm?
+  decided_by: kyle
+  blocks_adjudication: false
+  blocks: methods §10.5, limitation §13 item 11, results Table 4c
+  options:
+    face_value:
+      means: a negative claim with caveats
+      changes_or_blocks: stronger than the design supports
+    narrow:
+      means: what happened, declining the general claim
+      changes_or_blocks: as methods §13 item 11 now says
+    rerun_encoding:
+      means: complete shards and re-report
+      changes_or_blocks: supersedes locked-prediction hashes
+    drop:
+      means: no transformer claim
+      changes_or_blocks: see D-02
+  memo: docs/run_2026-09-19/DECISIONS_FOR_KYLE.md (D-06)
+  apply_decisions_stages: a dated entry in DECISION_RECORD.md quoting the option; the memo holds the drafted wording
+  choice: ''
+- id: D-07
+  title: How the notes arm is ultimately trained
+  question: Variant S, variant M, gold cross-validation, or S for development plus gold CV for the estimate?
+  decided_by: kyle
+  blocks_adjudication: false
+  blocks: which number the paper reports for the notes arm
+  options:
+    variant_S:
+      means: sentence-deleted text
+      changes_or_blocks: indirect leakage remains
+    variant_M:
+      means: masked text
+      changes_or_blocks: refuted by the run's own numbers
+    gold_cv:
+      means: CV within the 400 adjudicated charts
+      changes_or_blocks: waits for adjudication
+    S_plus_gold_cv:
+      means: both
+      changes_or_blocks: most work
+  memo: docs/run_2026-09-19/DECISIONS_FOR_KYLE.md (D-07)
+  apply_decisions_stages: a dated entry in DECISION_RECORD.md quoting the option; the memo holds the drafted wording
+  choice: ''
+- id: P6-01
+  title: '''Insufficient information'' in the headline estimate'
+  question: Excluded (reweighted within cell) or counted negative as primary? Both are computed.
+  decided_by: kyle
+  blocks_adjudication: false
+  blocks: which of the two is primary
+  options:
+    excluded:
+      means: x/(n−ins)
+      changes_or_blocks: primary number
+    counted_negative:
+      means: x/n
+      changes_or_blocks: primary number
+  memo: docs/run_2026-09-19/DECISIONS_FOR_KYLE.md (P6-01)
+  apply_decisions_stages: a dated entry in DECISION_RECORD.md quoting the option; the memo holds the drafted wording
+  choice: ''
+- id: P6-03
+  title: Weighting of the four-level kappa
+  question: Linear or quadratic weights? Both are computed.
+  decided_by: kyle
+  blocks_adjudication: false
+  blocks: nothing
+  options:
+    linear:
+      means: linear weights
+      changes_or_blocks: reported statistic
+    quadratic:
+      means: quadratic weights
+      changes_or_blocks: reported statistic
+  memo: docs/run_2026-09-19/DECISIONS_FOR_KYLE.md (P6-03)
+  apply_decisions_stages: a dated entry in DECISION_RECORD.md quoting the option; the memo holds the drafted wording
+  choice: ''
+- id: N-02
+  title: Prompt-version difference between dev/test and GOLD_HOLDOUT
+  question: Re-ask carried-over NO units with v4, keep and report the merged labels, and/or keep LLM output out of model training?
+  decided_by: kyle
+  blocks_adjudication: false
+  blocks: methods wording on merged labels; whether the LLM phenotype may be a model input
+  options:
+    reask:
+      means: about 84,072 units, 22–46 hours
+      changes_or_blocks: labels replaced
+    keep_and_report:
+      means: report the carry-over bounds
+      changes_or_blocks: nothing recomputed
+    not_a_model_input:
+      means: combinable with either
+      changes_or_blocks: the LLM phenotype is never a model input
+  memo: docs/run_2026-11-10/DECISIONS_FOR_KYLE.md (N-02)
+  apply_decisions_stages: a dated entry in DECISION_RECORD.md quoting the option; the memo holds the drafted wording
+  choice: ''
+- id: N-04
+  title: Note axis for Aim 1a
+  question: The frozen rule, the language model, or both?
+  decided_by: kyle
+  blocks_adjudication: false
+  blocks: framing of the Aim 1a result
+  options:
+    frozen_rule:
+      means: as sampled
+      changes_or_blocks: nothing changes
+    language_model:
+      means: rebuild on the LLM axis
+      changes_or_blocks: weights do not match its cells
+    both:
+      means: rule primary, LLM secondary
+      changes_or_blocks: two axes reported
+  memo: docs/run_2026-11-10/DECISIONS_FOR_KYLE.md (N-04)
+  apply_decisions_stages: a dated entry in DECISION_RECORD.md quoting the option; the memo holds the drafted wording
+  choice: ''
+- id: N-05
+  title: The alternative section-closing rule
+  question: Drop it, or run it as a dev/test-only sensitivity analysis?
+  decided_by: kyle
+  blocks_adjudication: false
+  blocks: nothing
+  options:
+    drop:
+      means: not part of any analysis
+      changes_or_blocks: nothing
+    sensitivity:
+      means: dev/test-only rerun
+      changes_or_blocks: a further registry row
+  memo: docs/run_2026-11-10/DECISIONS_FOR_KYLE.md (N-05)
+  apply_decisions_stages: a dated entry in DECISION_RECORD.md quoting the option; the memo holds the drafted wording
+  choice: ''
+- id: D-04
+  title: Public registration versus the git audit trail
+  question: Recorded under `registration` (N-07 updated it); kept so every D item is listed.
+  decided_by: kyle
+  blocks_adjudication: false
+  blocks: see `registration` (which blocks adjudication under option C)
+  options:
+    see_registration:
+      means: decided under `registration`
+      changes_or_blocks: —
+  memo: docs/run_2026-09-19/DECISIONS_FOR_KYLE.md (D-04)
+  apply_decisions_stages: nothing of its own
+  choice: ''
+- id: N-07
+  title: Registration (updates D-04)
+  question: Recorded under `registration`; kept here so every N item is listed.
+  decided_by: kyle
+  blocks_adjudication: false
+  blocks: see `registration` (which blocks adjudication under option C)
+  options:
+    see_registration:
+      means: decided under `registration`
+      changes_or_blocks: —
+  memo: docs/run_2026-11-10/DECISIONS_FOR_KYLE.md (N-07)
+  apply_decisions_stages: nothing of its own
+  choice: ''
+- id: N-09
+  title: Material the push gate flags (held-back files, public lines)
+  question: Review and replace, accept short overlaps by a stated criterion, keep local, or reword?
+  decided_by: kyle
+  blocks_adjudication: false
+  blocks: the two held-back files; possible clean-up of public documents
+  options:
+    review_replace:
+      means: someone entitled to read notes checks each line
+      changes_or_blocks: new commit; history keeps old text
+    accept_overlaps:
+      means: relax the gate by a stated criterion
+      changes_or_blocks: a gate change
+    keep_local:
+      means: nothing changes
+      changes_or_blocks: two files stay untracked
+    reword:
+      means: reword until the gate passes
+      changes_or_blocks: probe set changes
+  memo: docs/run_2026-11-10/DECISIONS_FOR_KYLE.md (N-09)
+  apply_decisions_stages: a dated entry in DECISION_RECORD.md quoting the option; the memo holds the drafted wording
+  choice: ''
+- id: amendment_r_2
+  title: Amendment (r), decision 2 — Clinical-Longformer (S25)
+  question: Do not run now, cloud GPU under an approved plan, or this Mac with fewer fits?
+  decided_by: kyle
+  blocks_adjudication: false
+  blocks: committing (r)
+  options:
+    not_now:
+      means: (i)
+      changes_or_blocks: D-02 stays open
+    cloud_gpu:
+      means: (ii)
+      changes_or_blocks: a data-use plan for rented hardware; weights download
+    this_mac_fewer_fits:
+      means: (iii) 5 fits, ≤2 epochs, about 10.5 days
+      changes_or_blocks: like-for-like caveats
+  memo: docs/run_2026-12-18/amendment_r_decision_sheet.md; docs/run_2026-11-29/AMENDMENT_r_DRAFT.md
+  apply_decisions_stages: the (r) draft copied to staging with the decision written into its bracket (only when all of 2–5 are filled)
+  choice: ''
+- id: amendment_r_3
+  title: Amendment (r), decision 3 — class imbalance
+  question: Unweighted, positive-class weight with prior correction, or negative down-sampling with prior correction?
+  decided_by: kyle
+  blocks_adjudication: false
+  blocks: committing (r); which variants enter fusion
+  options:
+    unweighted:
+      means: (i) as drafted
+      changes_or_blocks: same input type as tfidf|S|unweighted
+    class_weight:
+      means: (ii)
+      changes_or_blocks: epochs to stopping may differ
+    downsample:
+      means: (iii)
+      changes_or_blocks: about 45% less per epoch
+  memo: docs/run_2026-12-18/amendment_r_decision_sheet.md
+  apply_decisions_stages: as amendment_r_2
+  choice: ''
+- id: amendment_r_4
+  title: Amendment (r), decision 4 — hypothesis
+  question: Record a hypothesis before the run, or state that none is made?
+  decided_by: kyle
+  blocks_adjudication: false
+  blocks: committing (r)
+  options:
+    none:
+      means: the amendment says no hypothesis, as (q) did
+      changes_or_blocks: —
+    write_one:
+      means: Kyle writes it before any S24 metric exists
+      changes_or_blocks: must precede the run
+  memo: docs/run_2026-12-18/amendment_r_decision_sheet.md
+  apply_decisions_stages: as amendment_r_2
+  choice: ''
+- id: amendment_r_5
+  title: Amendment (r), decision 5 — departures from Prompt 2
+  question: Accept or change each of the five listed departures.
+  decided_by: kyle
+  blocks_adjudication: false
+  blocks: committing (r); nothing under S24 runs until committed
+  options:
+    accept_all:
+      means: all five accepted
+      changes_or_blocks: —
+    change_some:
+      means: Kyle marks which
+      changes_or_blocks: costs per row in the sheet
+  memo: docs/run_2026-12-18/amendment_r_decision_sheet.md
+  apply_decisions_stages: as amendment_r_2
+  choice: ''
+- id: amendment_s
+  title: Amendment (s) — phenotype-code-free n_diagnoses and a sensitivity refit
+  question: Adopt the draft (with its 8 sub-decisions), adopt with changes, or not adopt?
+  decided_by: kyle
+  blocks_adjudication: false
+  blocks: the refit; how FS-A, FS-AVAIL, S23 and the FS-A fusion sensitivity are described
+  options:
+    sign_as_drafted:
+      means: append as drafted, sub-decisions filled
+      changes_or_blocks: permits scripts/run1218_ndx_sensitivity.py --real after commit
+    sign_with_changes:
+      means: Kyle edits first
+      changes_or_blocks: as above
+    not_adopted:
+      means: no refit
+      changes_or_blocks: FS-A/FS-AVAIL described with the leak stated
+  memo: docs/run_2026-12-18b/amendment_s_DRAFT.md; docs/run_2026-12-18b/phase4_ndx_leakage.md
+  apply_decisions_stages: the proposed text of the draft, copied to staging as text to append to the plan (the plan itself is not edited)
+  choice: ''
+- id: amendment_t
+  title: Amendment (t) — the Aim 1b metric list
+  question: Adopt the draft (with its 18 sub-decisions), adopt with changes, or not adopt?
+  decided_by: kyle
+  blocks_adjudication: false
+  blocks: how Table 4 is labelled with respect to pre-specification; Table 4f
+  options:
+    sign_as_drafted:
+      means: append as drafted
+      changes_or_blocks: '188 of 308 rows are already computed: a listing made after the results'
+    sign_with_changes:
+      means: Kyle edits first
+      changes_or_blocks: as above
+    not_adopted:
+      means: no metric list
+      changes_or_blocks: Table 4 labelled as not pre-specified
+  memo: docs/run_2026-12-18b/amendment_t_DRAFT.md; docs/run_2026-12-18b/phase5_metric_check.md
+  apply_decisions_stages: as amendment_s
+  choice: ''
+- id: suppression_cleanup
+  title: Already-public files with recoverable small counts (F-01, F-02 and the sweep)
+  question: What, if anything, is done about the 28 public files, and is check (h) adopted?
+  decided_by: kyle
+  blocks_adjudication: false
+  blocks: nothing computational
+  options:
+    P-1_leave:
+      means: record the finding only
+      changes_or_blocks: nothing
+    P-2_replace_files:
+      means: commit the corrected copies through the gate
+      changes_or_blocks: history keeps old values
+    P-3_rewrite_history:
+      means: rewrite and force-push
+      changes_or_blocks: every hash changes; the remote audit trail is lost
+    P-4_private:
+      means: make the repository private
+      changes_or_blocks: existing clones unaffected
+    P-5_ask_physionet:
+      means: Kyle asks PhysioNet
+      changes_or_blocks: a message by Kyle
+    P-6_future_only:
+      means: adopt check (h) and the sweep before pushes
+      changes_or_blocks: stops new instances
+  memo: docs/run_2026-12-18b/phase7_gate_and_public_versions.md §3; docs/run_2026-12-18b/phase7_suppression_sweep.md; docs/run_2026-12-18/BLOCKERS.md
+    (F-01, F-02)
+  apply_decisions_stages: 'P-2: the corrected copies listed in a staging manifest with their target paths (copied, not applied)'
+  choice: ''
+- id: references
+  title: R24–R27
+  question: R24 unresolved; R25, R26 verified at lower confidence; R27 matched a wrong record. Supply DOIs, confirm, or drop?
+  decided_by: kyle
+  blocks_adjudication: false
+  blocks: the introduction and discussion
+  options:
+    supply_identifiers:
+      means: Kyle supplies DOIs/PMIDs and the verifier is re-run
+      changes_or_blocks: R24, R27
+    cite_R25_R26:
+      means: cite the two confirmed papers
+      changes_or_blocks: introduction
+    drop:
+      means: cite none
+      changes_or_blocks: —
+  memo: docs/run_2026-12-18b/phase9_citations_r24_r27.md
+  apply_decisions_stages: a dated entry in DECISION_RECORD.md quoting the option; the memo holds the drafted wording
+  choice: ''
+- id: commit_this_run
+  title: Whether this run's working-tree changes are committed
+  question: Commit (and later push through the gate) any of this run's changes to tracked files and new files?
+  decided_by: kyle
+  blocks_adjudication: false
+  blocks: nothing computational
+  options:
+    commit_selected:
+      means: Kyle chooses files
+      changes_or_blocks: the gate must pass for any push; yesterday's flagged lines need rewording first
+    leave_uncommitted:
+      means: nothing committed
+      changes_or_blocks: —
+  memo: docs/run_2026-12-18b/FINAL_REPORT.md §2, §4
+  apply_decisions_stages: a dated entry in DECISION_RECORD.md quoting the option; the memo holds the drafted wording
+  choice: ''

@@ -1,0 +1,451 @@
+{
+ "staged": [
+  "docs/aim1b_fusion.md",
+  "docs/aim1b_hier_fusion.md",
+  "docs/aim1b_hier_fusion_S23.md",
+  "docs/aim1b_notes.md",
+  "docs/aim1b_structured.md",
+  "docs/manuscript_methods_draft.md",
+  "docs/manuscript_results_skeleton.md",
+  "docs/predefinition_descriptives.md",
+  "docs/references/registry.yaml",
+  "docs/run_2026-12-18/BLOCKERS.md",
+  "docs/run_2026-12-18/D-01_decision_memo.md",
+  "docs/run_2026-12-18/FINAL_REPORT.md",
+  "docs/run_2026-12-18/RUN_LOG.md",
+  "docs/run_2026-12-18/aim1a_results_draft.md",
+  "docs/run_2026-12-18/amendment_r_decision_sheet.md",
+  "docs/run_2026-12-18/phase2_candidate_lines.md",
+  "docs/run_2026-12-18/phase2_inventory.md",
+  "docs/run_2026-12-18/phase2_registration.md",
+  "docs/run_2026-12-18/phase4_aim1b_prespec_audit.md",
+  "docs/run_2026-12-18/phase6_references_literature_scope.md",
+  "docs/run_2026-12-18/phase6_tripod_reconciliation.md",
+  "docs/run_2026-12-18/phase7_reviewer_machinery.md",
+  "docs/run_2026-12-18/results/packet_dryrun_2026-12-18.json",
+  "docs/run_2026-12-18/results/phase1_domain_5719.json",
+  "docs/run_2026-12-18/scripts/phase1_domain_estimate.py",
+  "docs/run_2026-12-18/scripts/phase1_render.py",
+  "docs/run_2026-12-18/scripts/phase5_render.py",
+  "docs/run_2026-12-18b/RUN_LOG.md",
+  "docs/run_2026-12-18b/aim1a_results_draft.md",
+  "docs/run_2026-12-18b/amendment_s_DRAFT.md",
+  "docs/run_2026-12-18b/amendment_t_DRAFT.md",
+  "docs/run_2026-12-18b/audit_trail_record.md",
+  "docs/run_2026-12-18b/methods_p_q_DRAFT.md",
+  "docs/run_2026-12-18b/phase1_domain_estimator.md",
+  "docs/run_2026-12-18b/phase3_timing_claims.md",
+  "docs/run_2026-12-18b/phase4_ndx_leakage.md",
+  "docs/run_2026-12-18b/phase5_metric_check.md",
+  "docs/run_2026-12-18b/phase7_suppression_sweep.md",
+  "docs/run_2026-12-18b/phase8_triage.md",
+  "docs/run_2026-12-18b/phase8_tripod_changes.md",
+  "docs/run_2026-12-18b/results/phase1_reproduce_5719.json",
+  "docs/run_2026-12-18b/results/phase2_d01_both_ways.json",
+  "docs/run_2026-12-18b/results/phase4_ndx_leakage.json",
+  "docs/run_2026-12-18b/results/phase7_sweep_findings.json",
+  "docs/run_2026-12-18b/results/phase7_sweep_findings_after_correction.json",
+  "docs/run_2026-12-18b/results/run1218_ndx_sensitivity_SIMULATED.json",
+  "docs/run_2026-12-18b/scripts/phase1_reproduce_5719.py",
+  "docs/run_2026-12-18b/scripts/phase2_d01_both_ways.py",
+  "docs/run_2026-12-18b/scripts/phase2_render.py",
+  "docs/run_2026-12-18b/scripts/phase4_ndx_leakage.py",
+  "docs/run_2026-12-18b/scripts/phase7_make_corrected.py",
+  "docs/run_2026-12-18b/scripts/phase7_suppression_sweep.py",
+  "docs/run_2026-12-18b/suppression_corrected/MANIFEST.md",
+  "docs/run_2026-12-18b/suppression_corrected/docs/adjudication/packet_specification.md",
+  "docs/run_2026-12-18b/suppression_corrected/docs/aim1a_crosstab.md",
+  "docs/run_2026-12-18b/suppression_corrected/docs/aim1a_loose_ends.md",
+  "docs/run_2026-12-18b/suppression_corrected/docs/aim1c_level1.md",
+  "docs/run_2026-12-18b/suppression_corrected/docs/fatty_trigger_diagnostic.md",
+  "docs/run_2026-12-18b/suppression_corrected/docs/llm_review_preliminary.md",
+  "docs/run_2026-12-18b/suppression_corrected/docs/manuscript_methods_draft.md",
+  "docs/run_2026-12-18b/suppression_corrected/docs/manuscript_results_skeleton.md",
+  "docs/run_2026-12-18b/suppression_corrected/docs/predefinition_descriptives.md",
+  "docs/run_2026-12-18b/suppression_corrected/docs/run_2026-09-19/RUN_LOG.md",
+  "docs/run_2026-12-18b/suppression_corrected/docs/run_2026-09-19/phase10_drafts_notes.md",
+  "docs/run_2026-12-18b/suppression_corrected/docs/run_2026-09-19/results/aim1c_level1.json",
+  "docs/run_2026-12-18b/suppression_corrected/docs/run_2026-09-19/results/avail_windows.json",
+  "docs/run_2026-12-18b/suppression_corrected/docs/run_2026-09-19/results/cohort_flow.json",
+  "docs/run_2026-12-18b/suppression_corrected/docs/run_2026-09-19/results/packet_dryrun.json",
+  "docs/run_2026-12-18b/suppression_corrected/docs/run_2026-09-19/results/packet_feasibility.json",
+  "docs/run_2026-12-18b/suppression_corrected/docs/run_2026-09-19/results/sens_5719.json",
+  "docs/run_2026-12-18b/suppression_corrected/docs/run_2026-10-27/results/llm_review_preliminary.json",
+  "docs/run_2026-12-18b/suppression_corrected/docs/run_2026-11-10/results/diag_cap_sweep.json",
+  "docs/run_2026-12-18b/suppression_corrected/docs/run_2026-11-10/results/diag_unclear_audit.json",
+  "docs/run_2026-12-18b/suppression_corrected/docs/run_2026-11-10/results/fib4_by_cell.json",
+  "docs/run_2026-12-18b/suppression_corrected/docs/sensitivity_5719.md",
+  "docs/run_2026-12-18b/suppression_corrected/docs/sld_subclassification.md",
+  "docs/run_2026-12-18b/suppression_corrected/docs/tables/aim1c_level1_insurance.md",
+  "docs/run_2026-12-18b/suppression_corrected/docs/tables/aim1c_level1_language.md",
+  "docs/run_2026-12-18b/suppression_corrected/docs/tables/aim1c_level1_race.md",
+  "docs/run_2026-12-18b/suppression_corrected/docs/tables/clean/table1.md",
+  "docs/run_2026-12-18b/suppression_corrected/docs/tables/table1.md",
+  "docs/sensitivity_5719_v2.md",
+  "docs/tripod_ai_checklist.md",
+  "scripts/aim1a_estimator.py",
+  "scripts/push_rule_tags.sh",
+  "scripts/run1110_push_gate.py",
+  "scripts/run1218_ndx_sensitivity.py",
+  "tests/test_aim1a_domain.py",
+  "tests/test_run1110_push_gate_recovery.py"
+ ],
+ "files_staged_in_temp_index": 89,
+ "all_pass": false,
+ "checks": {
+  "a_forbidden_paths": {
+   "pass": true,
+   "findings": [],
+   "findings_total": 0
+  },
+  "b_tabular_or_binary": {
+   "pass": true,
+   "findings": [],
+   "findings_total": 0
+  },
+  "c_identifiers": {
+   "pass": false,
+   "findings": [
+    {
+     "file": "staged::docs/run_2026-12-18/phase6_tripod_reconciliation.md",
+     "line": 93
+    },
+    {
+     "file": "staged::docs/run_2026-12-18/phase6_tripod_reconciliation.md",
+     "line": 101
+    }
+   ],
+   "findings_total": 2
+  },
+  "d_note_text": {
+   "pass": false,
+   "findings": [
+    {
+     "file": "staged::docs/run_2026-12-18/aim1a_results_draft.md",
+     "line": 90,
+     "kind": "d1_deid_marks"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18/aim1a_results_draft.md",
+     "line": 91,
+     "kind": "d1_deid_marks"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18/aim1a_results_draft.md",
+     "line": 92,
+     "kind": "d1_deid_marks"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18/aim1a_results_draft.md",
+     "line": 93,
+     "kind": "d1_deid_marks"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18/aim1a_results_draft.md",
+     "line": 94,
+     "kind": "d1_deid_marks"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18/aim1a_results_draft.md",
+     "line": 95,
+     "kind": "d1_deid_marks"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18/aim1a_results_draft.md",
+     "line": 96,
+     "kind": "d1_deid_marks"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18/aim1a_results_draft.md",
+     "line": 97,
+     "kind": "d1_deid_marks"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18/aim1a_results_draft.md",
+     "line": 98,
+     "kind": "d1_deid_marks"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18/aim1a_results_draft.md",
+     "line": 99,
+     "kind": "d1_deid_marks"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18/aim1a_results_draft.md",
+     "line": 100,
+     "kind": "d1_deid_marks"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18/aim1a_results_draft.md",
+     "line": 101,
+     "kind": "d1_deid_marks"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18/phase7_reviewer_machinery.md",
+     "line": 34,
+     "kind": "d1_deid_marks"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18/phase7_reviewer_machinery.md",
+     "line": 35,
+     "kind": "d1_deid_marks"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18/phase7_reviewer_machinery.md",
+     "line": 36,
+     "kind": "d1_deid_marks"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18/phase7_reviewer_machinery.md",
+     "line": 37,
+     "kind": "d1_deid_marks"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18/phase7_reviewer_machinery.md",
+     "line": 38,
+     "kind": "d1_deid_marks"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18/phase7_reviewer_machinery.md",
+     "line": 41,
+     "kind": "d1_deid_marks"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18/phase7_reviewer_machinery.md",
+     "line": 42,
+     "kind": "d1_deid_marks"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18/phase7_reviewer_machinery.md",
+     "line": 43,
+     "kind": "d1_deid_marks"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18/phase7_reviewer_machinery.md",
+     "line": 44,
+     "kind": "d1_deid_marks"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18/phase7_reviewer_machinery.md",
+     "line": 47,
+     "kind": "d1_deid_marks"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18/phase7_reviewer_machinery.md",
+     "line": 48,
+     "kind": "d1_deid_marks"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18/phase7_reviewer_machinery.md",
+     "line": 49,
+     "kind": "d1_deid_marks"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18/phase7_reviewer_machinery.md",
+     "line": 50,
+     "kind": "d1_deid_marks"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18/phase7_reviewer_machinery.md",
+     "line": 53,
+     "kind": "d1_deid_marks"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18/phase7_reviewer_machinery.md",
+     "line": 54,
+     "kind": "d1_deid_marks"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18/phase7_reviewer_machinery.md",
+     "line": 56,
+     "kind": "d1_deid_marks"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18/scripts/phase5_render.py",
+     "line": 160,
+     "kind": "d1_deid_marks"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18/scripts/phase5_render.py",
+     "line": 161,
+     "kind": "d1_deid_marks"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18/scripts/phase5_render.py",
+     "line": 162,
+     "kind": "d1_deid_marks"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18/scripts/phase5_render.py",
+     "line": 164,
+     "kind": "d1_deid_marks"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18/scripts/phase5_render.py",
+     "line": 165,
+     "kind": "d1_deid_marks"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18/scripts/phase5_render.py",
+     "line": 166,
+     "kind": "d1_deid_marks"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18/scripts/phase5_render.py",
+     "line": 167,
+     "kind": "d1_deid_marks"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18/scripts/phase5_render.py",
+     "line": 168,
+     "kind": "d1_deid_marks"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18/scripts/phase5_render.py",
+     "line": 169,
+     "kind": "d1_deid_marks"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18/scripts/phase5_render.py",
+     "line": 170,
+     "kind": "d1_deid_marks"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18/scripts/phase5_render.py",
+     "line": 171,
+     "kind": "d1_deid_marks"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18/scripts/phase5_render.py",
+     "line": 172,
+     "kind": "d1_deid_marks"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18/phase6_references_literature_scope.md",
+     "line": 82,
+     "kind": "d3_sentence_windows"
+    }
+   ],
+   "findings_total": 41
+  },
+  "e_small_counts": {
+   "pass": false,
+   "findings": [
+    {
+     "file": "staged::docs/run_2026-12-18/phase6_tripod_reconciliation.md",
+     "line": 165,
+     "column": "count"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18/phase6_tripod_reconciliation.md",
+     "line": 167,
+     "column": "count"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18/phase6_tripod_reconciliation.md",
+     "line": 171,
+     "column": "count"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18/phase6_tripod_reconciliation.md",
+     "line": 172,
+     "column": "count"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18/phase6_tripod_reconciliation.md",
+     "line": 173,
+     "column": "count"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18/phase6_tripod_reconciliation.md",
+     "line": 174,
+     "column": "count"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18/phase6_tripod_reconciliation.md",
+     "line": 176,
+     "column": "count"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18b/results/phase7_sweep_findings.json",
+     "line": 14,
+     "key": "a|prose_k_of_n|review"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18b/results/phase7_sweep_findings.json",
+     "line": 23,
+     "key": "c|json_count_key|review"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18b/results/phase7_sweep_findings.json",
+     "line": 24,
+     "key": "c|md_count_column|review"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18b/results/phase7_sweep_findings.json",
+     "line": 25,
+     "key": "c|prose_k_of_n|review"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18b/results/phase7_sweep_findings.json",
+     "line": 26,
+     "key": "c|prose_label_count|review"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18b/results/phase7_sweep_findings.json",
+     "line": 27,
+     "key": "c|prose_small_count|review"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18b/results/phase7_sweep_findings_after_correction.json",
+     "line": 8,
+     "key": "a|prose_k_of_n|review"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18b/results/phase7_sweep_findings_after_correction.json",
+     "line": 9,
+     "key": "c|json_count_key|review"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18b/results/phase7_sweep_findings_after_correction.json",
+     "line": 10,
+     "key": "c|prose_k_of_n|review"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18b/results/phase7_sweep_findings_after_correction.json",
+     "line": 11,
+     "key": "c|prose_small_count|review"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18b/suppression_corrected/docs/predefinition_descriptives.md",
+     "line": 543,
+     "column": "admissions"
+    },
+    {
+     "file": "staged::docs/run_2026-12-18b/suppression_corrected/docs/predefinition_descriptives.md",
+     "line": 544,
+     "column": "admissions"
+    }
+   ],
+   "findings_total": 19
+  },
+  "f_config_append_only": {
+   "pass": true,
+   "findings": [],
+   "findings_total": 0
+  },
+  "h_recoverable_small_counts": {
+   "pass": true,
+   "findings": [],
+   "findings_total": 0
+  },
+  "g_frozen_hashes": {
+   "pass": true,
+   "findings": [],
+   "findings_total": 0
+  }
+ },
+ "note": "locked (GOLD_HOLDOUT) artifacts were not hashed: check (g) covered the frozen group only",
+ "how": "scripts/run1110_push_gate.run_gate on a temporary copy of the index (GIT_INDEX_FILE), with every new and changed file of run_2026-12-18 and run_2026-12-18b added to that copy; the real index was not changed. Locked (GOLD_HOLDOUT) artifacts were not hashed.",
+ "checked": "2026-12-18"
+}

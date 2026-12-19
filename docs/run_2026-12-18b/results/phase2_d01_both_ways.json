@@ -1,0 +1,1210 @@
+{
+ "what": "D-01-dependent numbers, keep and drop; aggregates only; counts 1-10 never written",
+ "script": "docs/run_2026-12-18b/scripts/phase2_d01_both_ways.py",
+ "checks": [
+  {
+   "where": "G1 code_positive_pre_note_restriction",
+   "keep_matches_published": true
+  },
+  {
+   "where": "G1 locked_code_positive",
+   "keep_matches_published": true
+  },
+  {
+   "where": "G1 discharge_only code_positive",
+   "keep_matches_published": true
+  },
+  {
+   "where": "G2 patient cells keep",
+   "keep_matches_published": true
+  },
+  {
+   "where": "G3 discharge_only B",
+   "keep_matches_published": true
+  },
+  {
+   "where": "G3 tierC B",
+   "keep_matches_published": true
+  },
+  {
+   "where": "G3 liver imaging admissions",
+   "keep_matches_published": true
+  },
+  {
+   "where": "G3 liver imaging B",
+   "keep_matches_published": true
+  },
+  {
+   "where": "G3 excluding_alcohol_codes B",
+   "keep_matches_published": true
+  },
+  {
+   "where": "G3 at_least_one_cardiometabolic_criterion B",
+   "keep_matches_published": true
+  },
+  {
+   "where": "G3 excluding_all_competing_causes B",
+   "keep_matches_published": true
+  },
+  {
+   "where": "G4 age SMD keep",
+   "keep_matches_published": true
+  },
+  {
+   "where": "G4 diagnoses SMD keep",
+   "keep_matches_published": true
+  },
+  {
+   "where": "G4 male pct keep",
+   "keep_matches_published": true
+  },
+  {
+   "where": "G4 code+/note- n keep",
+   "keep_matches_published": true
+  },
+  {
+   "where": "G4 has_dc keep",
+   "keep_matches_published": true
+  },
+  {
+   "where": "G4 seq median keep",
+   "keep_matches_published": true
+  },
+  {
+   "where": "G6 GOLD_HOLDOUT code-positive keep",
+   "keep_matches_published": true
+  },
+  {
+   "where": "G6 TEST code-positive keep",
+   "keep_matches_published": true
+  },
+  {
+   "where": "G6 DEV code-positive keep",
+   "keep_matches_published": true
+  },
+  {
+   "where": "G6 gold cells keep",
+   "keep_matches_published": true
+  }
+ ],
+ "G1": {
+  "keep": {
+   "code_positive_pre_note_restriction": 9143,
+   "locked_code_positive": 5740,
+   "fall_code_positive_pct": 37.2,
+   "fall_overall_pct": 31.4,
+   "discharge_only_code_positive": 5552
+  },
+  "drop": {
+   "code_positive_pre_note_restriction": "withheld",
+   "code_positive_pre_note_restriction_range_from_public_numbers": [
+    9093,
+    9102
+   ],
+   "locked_code_positive": 5700,
+   "fall_code_positive_pct": "withheld",
+   "fall_code_positive_pct_range_from_public_numbers": [
+    37.3,
+    37.4
+   ],
+   "fall_overall_pct": 31.4,
+   "discharge_only_code_positive": 5512
+  },
+  "solely_5719": {
+   "pre_note_restriction": "withheld",
+   "removed_by_note_restriction": "<11",
+   "locked": 40,
+   "locked_with_discharge_summary": 40
+  },
+  "suppression_checked": [
+   "solely-571.9 before restriction",
+   "solely-571.9 in discharge-only population",
+   "their differences from the public 40"
+  ]
+ },
+ "G2": {
+  "label": "subjects, definition (b): any admission code+/note+",
+  "keep": {
+   "A": 3292,
+   "B": 11709,
+   "C": 383,
+   "D": 145735,
+   "recovery_share_pct": 78.05,
+   "corroboration_share_pct": 89.58
+  },
+  "drop": {
+   "A": "withheld",
+   "B": "withheld",
+   "C": "withheld",
+   "D": "withheld",
+   "recovery_share_pct": "withheld",
+   "corroboration_share_pct": "withheld"
+  },
+  "movers": {
+   "A_to_B": "<11",
+   "C_to_D": "withheld"
+  },
+  "drop_range_from_public_numbers": {
+   "recovery_share_pct": [
+    78.05,
+    78.13
+   ],
+   "corroboration_share_pct": [
+    89.54,
+    90.27
+   ]
+  },
+  "drop_range_basis": "a subject moves only if every code-positive admission of theirs is solely-571.9: at most 12 and 28",
+  "subjects": 161119
+ },
+ "G3": {
+  "discharge_only_b": {
+   "label": "discharge-summary-only population, definition (b)",
+   "keep": {
+    "A": 4938,
+    "B": 21134,
+    "C": 614,
+    "D": 304918,
+    "recovery_share_pct": 81.06,
+    "corroboration_share_pct": 88.94
+   },
+   "drop": {
+    "A": 4926,
+    "B": 21146,
+    "C": 586,
+    "D": 304946,
+    "recovery_share_pct": 81.11,
+    "corroboration_share_pct": 89.37
+   },
+   "movers": {
+    "A_to_B": 12,
+    "C_to_D": 28
+   }
+  },
+  "tierC_counted_positive_b": {
+   "label": "hedged (Tier C) mentions counted positive, definition (b)",
+   "keep": {
+    "A": 5048,
+    "B": 23353,
+    "C": 692,
+    "D": 344899,
+    "recovery_share_pct": 82.23,
+    "corroboration_share_pct": 87.94
+   },
+   "drop": {
+    "A": "withheld",
+    "B": "withheld",
+    "C": "withheld",
+    "D": "withheld",
+    "recovery_share_pct": "withheld",
+    "corroboration_share_pct": "withheld"
+   },
+   "movers": {
+    "A_to_B": "withheld",
+    "C_to_D": "withheld"
+   },
+   "why": "its mover counts differ from the primary table's by 1-10",
+   "drop_range_from_public_numbers": {
+    "recovery_share_pct": [
+     82.27,
+     82.37
+    ],
+    "corroboration_share_pct": [
+     87.86,
+     88.35
+    ]
+   }
+  },
+  "liver_imaging_b": {
+   "label": "admissions with liver-inclusive imaging (-365/+30), definition (b)",
+   "keep": {
+    "A": 3739,
+    "B": 19248,
+    "C": 335,
+    "D": 115281,
+    "recovery_share_pct": 83.73,
+    "corroboration_share_pct": 91.78
+   },
+   "drop": {
+    "A": "withheld",
+    "B": "withheld",
+    "C": "withheld",
+    "D": "withheld",
+    "recovery_share_pct": "withheld",
+    "corroboration_share_pct": "withheld"
+   },
+   "movers": {
+    "A_to_B": "<11",
+    "C_to_D": "withheld"
+   },
+   "drop_range_from_public_numbers": {
+    "recovery_share_pct": [
+     83.73,
+     83.79
+    ],
+    "corroboration_share_pct": [
+     91.75,
+     92.41
+    ],
+    "basis": "a subset of the population: at most the primary table's 12 and 28 movers"
+   },
+   "admissions": 138603
+  },
+  "excluding_alcohol_codes": {
+   "label": "recovery share, note-positive admissions excluding alcohol codes",
+   "keep": {
+    "A": 4395,
+    "B": 18673,
+    "C": 644,
+    "D": 321215,
+    "recovery_share_pct": 80.95,
+    "corroboration_share_pct": 87.22
+   },
+   "drop": {
+    "A": "withheld",
+    "B": "withheld",
+    "C": "withheld",
+    "D": "withheld",
+    "recovery_share_pct": "withheld",
+    "corroboration_share_pct": "withheld"
+   },
+   "movers": {
+    "A_to_B": "<11",
+    "C_to_D": "withheld"
+   },
+   "drop_range_from_public_numbers": {
+    "recovery_share_pct": [
+     80.95,
+     81.0
+    ],
+    "corroboration_share_pct": [
+     87.19,
+     87.71
+    ],
+    "basis": "a subset of the population: at most the primary table's 12 and 28 movers"
+   }
+  },
+  "at_least_one_cardiometabolic_criterion": {
+   "label": "recovery share, note-positive admissions at least one cardiometabolic criterion",
+   "keep": {
+    "A": 4924,
+    "B": 21593,
+    "C": 692,
+    "D": 308663,
+    "recovery_share_pct": 81.43,
+    "corroboration_share_pct": 87.68
+   },
+   "drop": {
+    "A": "withheld",
+    "B": "withheld",
+    "C": "withheld",
+    "D": "withheld",
+    "recovery_share_pct": "withheld",
+    "corroboration_share_pct": "withheld"
+   },
+   "movers": {
+    "A_to_B": "withheld",
+    "C_to_D": "withheld"
+   },
+   "why": "its mover counts differ from the primary table's by 1-10",
+   "drop_range_from_public_numbers": {
+    "recovery_share_pct": [
+     81.43,
+     81.48
+    ],
+    "corroboration_share_pct": [
+     87.65,
+     88.12
+    ]
+   }
+  },
+  "excluding_all_competing_causes": {
+   "label": "recovery share, note-positive admissions excluding all competing causes",
+   "keep": {
+    "A": 3103,
+    "B": 15646,
+    "C": 540,
+    "D": 303222,
+    "recovery_share_pct": 83.45,
+    "corroboration_share_pct": 85.18
+   },
+   "drop": {
+    "A": "withheld",
+    "B": "withheld",
+    "C": "withheld",
+    "D": "withheld",
+    "recovery_share_pct": "withheld",
+    "corroboration_share_pct": "withheld"
+   },
+   "movers": {
+    "A_to_B": "<11",
+    "C_to_D": "withheld"
+   },
+   "drop_range_from_public_numbers": {
+    "recovery_share_pct": [
+     83.45,
+     83.51
+    ],
+    "corroboration_share_pct": [
+     85.13,
+     85.84
+    ],
+    "basis": "a subset of the population: at most the primary table's 12 and 28 movers"
+   }
+  }
+ },
+ "G4": {
+  "age": {
+   "keep": {
+    "code_neg_note_pos": [
+     58.0,
+     48.0,
+     67.0
+    ],
+    "code_pos_note_pos": [
+     59.0,
+     49.0,
+     68.0
+    ],
+    "smd": -0.009
+   },
+   "drop": {
+    "code_neg_note_pos": [
+     58.0,
+     48.0,
+     67.0
+    ],
+    "code_pos_note_pos": [
+     59.0,
+     49.0,
+     68.0
+    ],
+    "smd": -0.01
+   }
+  },
+  "los_days": {
+   "keep": {
+    "code_neg_note_pos": [
+     3.7,
+     1.8,
+     6.9
+    ],
+    "code_pos_note_pos": [
+     3.6,
+     2.0,
+     6.7
+    ],
+    "smd": 0.047
+   },
+   "drop": {
+    "code_neg_note_pos": [
+     3.7,
+     1.8,
+     6.9
+    ],
+    "code_pos_note_pos": [
+     3.6,
+     2.0,
+     6.7
+    ],
+    "smd": 0.046
+   }
+  },
+  "n_diagnoses": {
+   "keep": {
+    "code_neg_note_pos": [
+     12.0,
+     8.0,
+     18.0
+    ],
+    "code_pos_note_pos": [
+     15.0,
+     10.0,
+     20.0
+    ],
+    "smd": -0.334
+   },
+   "drop": {
+    "code_neg_note_pos": [
+     12.0,
+     8.0,
+     18.0
+    ],
+    "code_pos_note_pos": [
+     15.0,
+     10.0,
+     20.0
+    ],
+    "smd": -0.335
+   }
+  },
+  "race": {
+   "keep": {
+    "smd_multinomial": 0.214
+   },
+   "drop": {
+    "smd_multinomial": 0.215
+   }
+  },
+  "insurance": {
+   "keep": {
+    "smd_multinomial": 0.108
+   },
+   "drop": {
+    "smd_multinomial": 0.108
+   }
+  },
+  "language": {
+   "keep": {
+    "smd_multinomial": 0.134
+   },
+   "drop": {
+    "smd_multinomial": 0.134
+   }
+  },
+  "admission_type": {
+   "keep": {
+    "smd_multinomial": 0.268
+   },
+   "drop": {
+    "smd_multinomial": 0.269
+   }
+  },
+  "male": {
+   "keep": {
+    "code_neg_note_pos_pct": 53.0,
+    "code_pos_note_pos_pct": 50.4,
+    "smd": 0.052
+   },
+   "drop": "withheld"
+  },
+  "lab_available_ALT": {
+   "keep": {
+    "code_neg_note_pos_pct": 62.0,
+    "code_pos_note_pos_pct": 64.8,
+    "smd": -0.058
+   },
+   "drop": "withheld"
+  },
+  "lab_available_AST": {
+   "keep": {
+    "code_neg_note_pos_pct": 62.0,
+    "code_pos_note_pos_pct": 64.8,
+    "smd": -0.058
+   },
+   "drop": "withheld"
+  },
+  "lab_available_Platelets": {
+   "keep": {
+    "code_neg_note_pos_pct": 89.5,
+    "code_pos_note_pos_pct": 88.3,
+    "smd": 0.039
+   },
+   "drop": "withheld"
+  },
+  "lab_available_Triglycerides": {
+   "keep": {
+    "code_neg_note_pos_pct": 10.5,
+    "code_pos_note_pos_pct": 9.7,
+    "smd": 0.026
+   },
+   "drop": "withheld"
+  },
+  "lab_available_HDL": {
+   "keep": {
+    "code_neg_note_pos_pct": 4.7,
+    "code_pos_note_pos_pct": 5.2,
+    "smd": -0.023
+   },
+   "drop": "withheld"
+  },
+  "lab_available_HbA1c": {
+   "keep": {
+    "code_neg_note_pos_pct": 7.3,
+    "code_pos_note_pos_pct": 9.4,
+    "smd": -0.079
+   },
+   "drop": {
+    "code_neg_note_pos_pct": 7.3,
+    "code_pos_note_pos_pct": 9.5,
+    "smd": -0.08
+   }
+  },
+  "lab_available_Glucose": {
+   "keep": {
+    "code_neg_note_pos_pct": 89.1,
+    "code_pos_note_pos_pct": 88.1,
+    "smd": 0.032
+   },
+   "drop": {
+    "code_neg_note_pos_pct": 89.1,
+    "code_pos_note_pos_pct": 88.1,
+    "smd": 0.033
+   }
+  },
+  "lab_available_Albumin": {
+   "keep": {
+    "code_neg_note_pos_pct": 44.5,
+    "code_pos_note_pos_pct": 47.5,
+    "smd": -0.062
+   },
+   "drop": "withheld"
+  },
+  "lab_available_Bilirubin_total": {
+   "keep": {
+    "code_neg_note_pos_pct": 61.4,
+    "code_pos_note_pos_pct": 64.3,
+    "smd": -0.061
+   },
+   "drop": "withheld"
+  },
+  "lab_available_Alkaline_phosphatase": {
+   "keep": {
+    "code_neg_note_pos_pct": 61.4,
+    "code_pos_note_pos_pct": 64.3,
+    "smd": -0.061
+   },
+   "drop": "withheld"
+  },
+  "movers_code_pos_note_pos_to_code_neg_note_pos": 12,
+  "code_pos_note_neg": {
+   "n": {
+    "keep": 713,
+    "drop": 685
+   },
+   "has_discharge_summary": {
+    "keep_pct": 86.1,
+    "drop_pct": 85.5
+   },
+   "has_radiology": {
+    "keep_pct": 78.5,
+    "drop_pct": "withheld"
+   },
+   "principal_diagnosis": {
+    "keep_pct": 0.0,
+    "drop_pct": 0.0
+   },
+   "phenotype_code_position_median_iqr": {
+    "keep": [
+     8.0,
+     4.0,
+     13.0
+    ],
+    "drop": [
+     7.0,
+     4.0,
+     13.0
+    ]
+   },
+   "los_days_median_iqr": {
+    "keep": [
+     3.2,
+     1.5,
+     6.1
+    ],
+    "drop": [
+     3.1,
+     1.5,
+     6.1
+    ]
+   }
+  }
+ },
+ "G6": {
+  "code_positive_by_partition": {
+   "GOLD_HOLDOUT": {
+    "keep": 479,
+    "drop": "withheld"
+   },
+   "TEST": {
+    "keep": 1015,
+    "drop": "withheld"
+   },
+   "DEV": {
+    "keep": 4246,
+    "drop": 4217
+   }
+  },
+  "suppression": "a partition's drop count is withheld when its solely-571.9 count is 1-10; if only one were, a second is withheld so it cannot follow from the public total",
+  "gold_holdout_by_sampling_cell_b": {
+   "label": "GOLD_HOLDOUT admissions by sampling cell, definition (b)",
+   "keep": {
+    "A": 387,
+    "B": 774,
+    "C": 92,
+    "D": 1612,
+    "recovery_share_pct": 66.67,
+    "corroboration_share_pct": 80.79
+   },
+   "drop": {
+    "A": "withheld",
+    "B": "withheld",
+    "C": "withheld",
+    "D": "withheld",
+    "recovery_share_pct": "withheld",
+    "corroboration_share_pct": "withheld"
+   },
+   "movers": {
+    "A_to_B": "<11",
+    "C_to_D": "<11"
+   },
+   "drop_range_from_public_numbers": {
+    "recovery_share_pct": [
+     66.75,
+     67.53
+    ],
+    "corroboration_share_pct": [
+     80.56,
+     82.48
+    ]
+   }
+  }
+ },
+ "G5": {
+  "method": "vectorized domain estimator on the drawn design (80/150/70/100, design weights kept); k C charts carry the code-/note- domain; 2,000 simulated adjudications x 500 bootstrap replicates per scenario and k; seed 20261218",
+  "k_note": "k = 0 is the keep definition. Drop figures are given as the range over k = 1..10 (the realised k is <11).",
+  "ppv_and_sensitivity": "do not involve the code axis; identical under keep and drop",
+  "scenarios": [
+   {
+    "ppv_B": 0.95,
+    "D_per_100": 0,
+    "true_under_capture_keep_pct": 80.84,
+    "true_under_capture_drop_pct": 80.94,
+    "keep_this_simulation": {
+     "sim_mean_pct": 80.84,
+     "boot_mean_width_pct": 1.88,
+     "boot_coverage_pct": 92.95,
+     "shift_one_more_D_positive_pp": 2.19
+    },
+    "drop_range_over_k_1_to_10": {
+     "sim_mean_pct": [
+      80.86,
+      81.03
+     ],
+     "boot_mean_width_pct": [
+      1.86,
+      1.89
+     ],
+     "boot_coverage_pct": [
+      92.0,
+      94.5
+     ],
+     "shift_one_more_D_positive_pp": [
+      2.17,
+      2.19
+     ]
+    }
+   },
+   {
+    "ppv_B": 0.95,
+    "D_per_100": 1,
+    "true_under_capture_keep_pct": 83.03,
+    "true_under_capture_drop_pct": 83.12,
+    "keep_this_simulation": {
+     "sim_mean_pct": 82.89,
+     "boot_mean_width_pct": 5.34,
+     "boot_coverage_pct": 65.1,
+     "shift_one_more_D_positive_pp": 1.74
+    },
+    "drop_range_over_k_1_to_10": {
+     "sim_mean_pct": [
+      82.85,
+      83.07
+     ],
+     "boot_mean_width_pct": [
+      5.2,
+      5.37
+     ],
+     "boot_coverage_pct": [
+      63.6,
+      66.35
+     ],
+     "shift_one_more_D_positive_pp": [
+      1.72,
+      1.74
+     ]
+    }
+   },
+   {
+    "ppv_B": 0.95,
+    "D_per_100": 2,
+    "true_under_capture_keep_pct": 84.77,
+    "true_under_capture_drop_pct": 84.85,
+    "keep_this_simulation": {
+     "sim_mean_pct": 84.51,
+     "boot_mean_width_pct": 6.98,
+     "boot_coverage_pct": 85.85,
+     "shift_one_more_D_positive_pp": 1.42
+    },
+    "drop_range_over_k_1_to_10": {
+     "sim_mean_pct": [
+      84.43,
+      84.61
+     ],
+     "boot_mean_width_pct": [
+      6.87,
+      7.02
+     ],
+     "boot_coverage_pct": [
+      84.9,
+      86.5
+     ],
+     "shift_one_more_D_positive_pp": [
+      1.4,
+      1.41
+     ]
+    }
+   },
+   {
+    "ppv_B": 0.95,
+    "D_per_100": 3,
+    "true_under_capture_keep_pct": 86.19,
+    "true_under_capture_drop_pct": 86.26,
+    "keep_this_simulation": {
+     "sim_mean_pct": 85.84,
+     "boot_mean_width_pct": 7.75,
+     "boot_coverage_pct": 92.45,
+     "shift_one_more_D_positive_pp": 1.18
+    },
+    "drop_range_over_k_1_to_10": {
+     "sim_mean_pct": [
+      85.8,
+      86.04
+     ],
+     "boot_mean_width_pct": [
+      7.63,
+      7.71
+     ],
+     "boot_coverage_pct": [
+      90.45,
+      93.2
+     ],
+     "shift_one_more_D_positive_pp": [
+      1.16,
+      1.17
+     ]
+    }
+   },
+   {
+    "ppv_B": 0.95,
+    "D_per_100": 5,
+    "true_under_capture_keep_pct": 88.35,
+    "true_under_capture_drop_pct": 88.41,
+    "keep_this_simulation": {
+     "sim_mean_pct": 88.02,
+     "boot_mean_width_pct": 7.77,
+     "boot_coverage_pct": 92.5,
+     "shift_one_more_D_positive_pp": 0.85
+    },
+    "drop_range_over_k_1_to_10": {
+     "sim_mean_pct": [
+      88.02,
+      88.15
+     ],
+     "boot_mean_width_pct": [
+      7.69,
+      7.76
+     ],
+     "boot_coverage_pct": [
+      91.45,
+      92.95
+     ],
+     "shift_one_more_D_positive_pp": [
+      0.84,
+      0.85
+     ]
+    }
+   },
+   {
+    "ppv_B": 0.85,
+    "D_per_100": 0,
+    "true_under_capture_keep_pct": 79.06,
+    "true_under_capture_drop_pct": 79.17,
+    "keep_this_simulation": {
+     "sim_mean_pct": 79.04,
+     "boot_mean_width_pct": 2.77,
+     "boot_coverage_pct": 94.45,
+     "shift_one_more_D_positive_pp": 2.59
+    },
+    "drop_range_over_k_1_to_10": {
+     "sim_mean_pct": [
+      79.05,
+      79.28
+     ],
+     "boot_mean_width_pct": [
+      2.74,
+      2.77
+     ],
+     "boot_coverage_pct": [
+      92.7,
+      95.1
+     ],
+     "shift_one_more_D_positive_pp": [
+      2.56,
+      2.58
+     ]
+    }
+   },
+   {
+    "ppv_B": 0.85,
+    "D_per_100": 1,
+    "true_under_capture_keep_pct": 81.65,
+    "true_under_capture_drop_pct": 81.74,
+    "keep_this_simulation": {
+     "sim_mean_pct": 81.35,
+     "boot_mean_width_pct": 6.4,
+     "boot_coverage_pct": 63.7,
+     "shift_one_more_D_positive_pp": 2.02
+    },
+    "drop_range_over_k_1_to_10": {
+     "sim_mean_pct": [
+      81.36,
+      81.59
+     ],
+     "boot_mean_width_pct": [
+      6.31,
+      6.49
+     ],
+     "boot_coverage_pct": [
+      62.65,
+      66.0
+     ],
+     "shift_one_more_D_positive_pp": [
+      2.0,
+      2.02
+     ]
+    }
+   },
+   {
+    "ppv_B": 0.85,
+    "D_per_100": 2,
+    "true_under_capture_keep_pct": 83.67,
+    "true_under_capture_drop_pct": 83.75,
+    "keep_this_simulation": {
+     "sim_mean_pct": 83.17,
+     "boot_mean_width_pct": 8.17,
+     "boot_coverage_pct": 85.45,
+     "shift_one_more_D_positive_pp": 1.62
+    },
+    "drop_range_over_k_1_to_10": {
+     "sim_mean_pct": [
+      83.29,
+      83.54
+     ],
+     "boot_mean_width_pct": [
+      8.12,
+      8.24
+     ],
+     "boot_coverage_pct": [
+      85.05,
+      86.9
+     ],
+     "shift_one_more_D_positive_pp": [
+      1.6,
+      1.62
+     ]
+    }
+   },
+   {
+    "ppv_B": 0.85,
+    "D_per_100": 3,
+    "true_under_capture_keep_pct": 85.28,
+    "true_under_capture_drop_pct": 85.36,
+    "keep_this_simulation": {
+     "sim_mean_pct": 84.9,
+     "boot_mean_width_pct": 8.92,
+     "boot_coverage_pct": 92.05,
+     "shift_one_more_D_positive_pp": 1.33
+    },
+    "drop_range_over_k_1_to_10": {
+     "sim_mean_pct": [
+      84.82,
+      85.07
+     ],
+     "boot_mean_width_pct": [
+      8.77,
+      8.91
+     ],
+     "boot_coverage_pct": [
+      90.65,
+      92.55
+     ],
+     "shift_one_more_D_positive_pp": [
+      1.31,
+      1.32
+     ]
+    }
+   },
+   {
+    "ppv_B": 0.85,
+    "D_per_100": 5,
+    "true_under_capture_keep_pct": 87.72,
+    "true_under_capture_drop_pct": 87.78,
+    "keep_this_simulation": {
+     "sim_mean_pct": 87.29,
+     "boot_mean_width_pct": 8.79,
+     "boot_coverage_pct": 92.4,
+     "shift_one_more_D_positive_pp": 0.94
+    },
+    "drop_range_over_k_1_to_10": {
+     "sim_mean_pct": [
+      87.22,
+      87.52
+     ],
+     "boot_mean_width_pct": [
+      8.68,
+      8.78
+     ],
+     "boot_coverage_pct": [
+      91.35,
+      93.4
+     ],
+     "shift_one_more_D_positive_pp": [
+      0.93,
+      0.94
+     ]
+    }
+   },
+   {
+    "ppv_B": 0.75,
+    "D_per_100": 0,
+    "true_under_capture_keep_pct": 76.91,
+    "true_under_capture_drop_pct": 77.03,
+    "keep_this_simulation": {
+     "sim_mean_pct": 76.87,
+     "boot_mean_width_pct": 3.73,
+     "boot_coverage_pct": 94.0,
+     "shift_one_more_D_positive_pp": 3.1
+    },
+    "drop_range_over_k_1_to_10": {
+     "sim_mean_pct": [
+      76.95,
+      77.12
+     ],
+     "boot_mean_width_pct": [
+      3.69,
+      3.72
+     ],
+     "boot_coverage_pct": [
+      93.1,
+      94.75
+     ],
+     "shift_one_more_D_positive_pp": [
+      3.07,
+      3.1
+     ]
+    }
+   },
+   {
+    "ppv_B": 0.75,
+    "D_per_100": 1,
+    "true_under_capture_keep_pct": 80.02,
+    "true_under_capture_drop_pct": 80.12,
+    "keep_this_simulation": {
+     "sim_mean_pct": 79.55,
+     "boot_mean_width_pct": 7.69,
+     "boot_coverage_pct": 64.1,
+     "shift_one_more_D_positive_pp": 2.37
+    },
+    "drop_range_over_k_1_to_10": {
+     "sim_mean_pct": [
+      79.69,
+      79.93
+     ],
+     "boot_mean_width_pct": [
+      7.66,
+      7.91
+     ],
+     "boot_coverage_pct": [
+      63.75,
+      67.4
+     ],
+     "shift_one_more_D_positive_pp": [
+      2.35,
+      2.37
+     ]
+    }
+   },
+   {
+    "ppv_B": 0.75,
+    "D_per_100": 2,
+    "true_under_capture_keep_pct": 82.39,
+    "true_under_capture_drop_pct": 82.48,
+    "keep_this_simulation": {
+     "sim_mean_pct": 81.94,
+     "boot_mean_width_pct": 9.71,
+     "boot_coverage_pct": 85.95,
+     "shift_one_more_D_positive_pp": 1.87
+    },
+    "drop_range_over_k_1_to_10": {
+     "sim_mean_pct": [
+      81.85,
+      82.1
+     ],
+     "boot_mean_width_pct": [
+      9.54,
+      9.72
+     ],
+     "boot_coverage_pct": [
+      84.4,
+      87.15
+     ],
+     "shift_one_more_D_positive_pp": [
+      1.85,
+      1.86
+     ]
+    }
+   },
+   {
+    "ppv_B": 0.75,
+    "D_per_100": 3,
+    "true_under_capture_keep_pct": 84.25,
+    "true_under_capture_drop_pct": 84.33,
+    "keep_this_simulation": {
+     "sim_mean_pct": 83.86,
+     "boot_mean_width_pct": 10.45,
+     "boot_coverage_pct": 92.65,
+     "shift_one_more_D_positive_pp": 1.51
+    },
+    "drop_range_over_k_1_to_10": {
+     "sim_mean_pct": [
+      83.68,
+      83.94
+     ],
+     "boot_mean_width_pct": [
+      10.26,
+      10.37
+     ],
+     "boot_coverage_pct": [
+      90.5,
+      93.5
+     ],
+     "shift_one_more_D_positive_pp": [
+      1.49,
+      1.51
+     ]
+    }
+   },
+   {
+    "ppv_B": 0.75,
+    "D_per_100": 5,
+    "true_under_capture_keep_pct": 87.01,
+    "true_under_capture_drop_pct": 87.07,
+    "keep_this_simulation": {
+     "sim_mean_pct": 86.55,
+     "boot_mean_width_pct": 10.02,
+     "boot_coverage_pct": 93.15,
+     "shift_one_more_D_positive_pp": 1.04
+    },
+    "drop_range_over_k_1_to_10": {
+     "sim_mean_pct": [
+      86.49,
+      86.69
+     ],
+     "boot_mean_width_pct": [
+      9.9,
+      10.02
+     ],
+     "boot_coverage_pct": [
+      91.7,
+      93.4
+     ],
+     "shift_one_more_D_positive_pp": [
+      1.03,
+      1.04
+     ]
+    }
+   }
+  ],
+  "summary": {
+   "true_under_capture_range_pct": {
+    "keep": [
+     76.91,
+     88.35
+    ],
+    "drop": [
+     77.03,
+     88.41
+    ]
+   },
+   "boot_width_D0_pct": {
+    "keep": [
+     1.88,
+     3.73
+    ],
+    "drop": [
+     1.86,
+     3.72
+    ]
+   },
+   "boot_width_D1to5_pct": {
+    "keep": [
+     5.34,
+     10.45
+    ],
+    "drop": [
+     5.2,
+     10.37
+    ]
+   },
+   "shift_one_more_D_positive_pp": {
+    "keep": [
+     0.85,
+     3.1
+    ],
+    "drop": [
+     0.84,
+     3.1
+    ]
+   },
+   "coverage_D1_pct": {
+    "keep": [
+     63.7,
+     65.1
+    ],
+    "drop": [
+     62.65,
+     67.4
+    ]
+   },
+   "coverage_D3plus_pct": {
+    "keep": [
+     92.05,
+     93.15
+    ],
+    "drop": [
+     90.45,
+     93.5
+    ]
+   }
+  },
+  "published_keep_for_reference": {
+   "source": "docs/run_2026-09-19/results/aim1a_precision_forecast.json (seed 20260924; different random draws)",
+   "true_under_capture_range_pct": [
+    76.91,
+    88.35
+   ],
+   "boot_width_D0_pct": [
+    1.88,
+    3.74
+   ],
+   "boot_width_D1to5_pct": [
+    5.24,
+    10.41
+   ],
+   "shift_one_more_D_positive_pp": [
+    0.85,
+    3.1
+   ],
+   "coverage_D1_pct": [
+    63.2,
+    65.1
+   ],
+   "coverage_D3plus_pct": [
+    91.5,
+    92.8
+   ]
+  }
+ },
+ "all_keep_checks_pass": true
+}

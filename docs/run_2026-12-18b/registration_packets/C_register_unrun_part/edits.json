@@ -1,0 +1,111 @@
+{
+ "option": "C_register_unrun_part",
+ "applies_to_sha256": {
+  "docs/manuscript_methods_draft.md": "e1fcc43c14670516c2365cf28939c5f4a464afba6d024b13040055301d99fb46",
+  "docs/reference_standard.md": "28ce290835ffac73ee46dc805b9456564f26f9698a206141e111ded3f2656941",
+  "README.md": "80f5b49bbd17640e661904c307d71a7e5646b10a846a2a02f07443e6fd735c27",
+  "docs/tripod_ai_checklist.md": "e32d7d852062ba55da8d075adc603f8af193d2ba84c2621886857d817a1ee0ec"
+ },
+ "shared_if_tags_not_pushed": [
+  {
+   "file": "docs/manuscript_methods_draft.md",
+   "line": 5,
+   "old": "frozen and git-tagged (`note-phenotype-v1.0.0`, `note-phenotype-v1.1.0`)",
+   "new": "frozen in commits `b8855f0` and `97954e0` (tagged `note-phenotype-v1.0.0` and `note-phenotype-v1.1.0` on the analysis machine only; the tags are not in the public repository)"
+  },
+  {
+   "file": "docs/manuscript_methods_draft.md",
+   "line": 79,
+   "old": "Both versions are git-tagged (`note-phenotype-v1.0.0`, `note-phenotype-v1.1.0`).",
+   "new": "Both versions are committed (`b8855f0`, `97954e0`) and tagged on the analysis machine only (`note-phenotype-v1.0.0`, `note-phenotype-v1.1.0`); the tags are not in the public repository."
+  },
+  {
+   "file": "docs/manuscript_methods_draft.md",
+   "line": 81,
+   "old": "were frozen and tagged **before** the cross-tabulation",
+   "new": "were frozen and committed **before** the cross-tabulation"
+  },
+  {
+   "file": "docs/tripod_ai_checklist.md",
+   "line": 65,
+   "old": "the note rule frozen and git-tagged (`note-phenotype-v1.0.0`, `note-phenotype-v1.1.0`) before",
+   "new": "the note rule frozen in commits `b8855f0` and `97954e0` (tagged on the analysis machine only) before"
+  }
+ ],
+ "shared_always": [
+  {
+   "file": "docs/manuscript_methods_draft.md",
+   "line": 5,
+   "old": "field `phase1_commit`).",
+   "new": "field `phase1_commit`). That commit reached the public repository on 2026-09-22 in the same push as the September results, so this order rests on the commit dates, not on GitHub's record."
+  },
+  {
+   "file": "docs/manuscript_methods_draft.md",
+   "line": 176,
+   "old": "commit `e2a4e1e5b2bade9f7f8cb07a7d546a23e57b1b9b`): GOLD_HOLDOUT",
+   "new": "commit `e2a4e1e5b2bade9f7f8cb07a7d546a23e57b1b9b`, published together with the first model results on 2026-09-22): GOLD_HOLDOUT"
+  }
+ ],
+ "option_edits": [
+  {
+   "file": "docs/manuscript_methods_draft.md",
+   "line": 5,
+   "old": "This study is **not registered with any public registry**.",
+   "new": "The parts of this study not run before [DATE] — the adjudication criteria, the reviewer procedure, the Aim 1a estimator and the comparison of both GOLD_HOLDOUT locks with chart review — were **registered at [REGISTRY] ([IDENTIFIER]) on [DATE]**; everything earlier was not registered (item 15)."
+  },
+  {
+   "file": "docs/manuscript_methods_draft.md",
+   "line": 5,
+   "old": "The word \"pre-registered\" is not used anywhere in this draft and should not be introduced.",
+   "new": "The word \"pre-registered\" may be used of the criteria, the estimator and the gold comparison only, and should not be introduced for anything else."
+  },
+  {
+   "file": "docs/manuscript_methods_draft.md",
+   "line": 273,
+   "old": "cannot be, and cannot be suspected of being, retrofitted.",
+   "new": "cannot be, and cannot be suspected of being, retrofitted. The prediction file's hash was also registered at [REGISTRY] ([IDENTIFIER]) on [DATE], before any chart was adjudicated."
+  },
+  {
+   "file": "docs/manuscript_methods_draft.md",
+   "line": 339,
+   "old": "**This study is not registered with any public registry.** Its timing claims rest on the repository's git history: frozen, tagged rules before the cross-tabulation was built, and a pre-specification commit before any model was trained. Reviewers can verify that history only by inspecting the repository.",
+   "new": "**The unrun part of this study was registered at [REGISTRY] ([IDENTIFIER]) on [DATE]**: the adjudication criteria, the reviewer procedure, the Aim 1a estimator with its primary code set, and the comparison of both prediction locks with chart review. Everything computed earlier was not registered; for it the timing claims rest on the public git history, in which the pre-specification, amendments (h)–(j) and amendment (q) each reached GitHub in the same push as results, so their order rests on commit dates."
+  },
+  {
+   "file": "docs/manuscript_methods_draft.md",
+   "line": 365,
+   "old": "The lock commit carries the tag `llm-gold-lock-v1`.",
+   "new": "The lock commit carries the tag `llm-gold-lock-v1`; its four hashes were registered at [REGISTRY] ([IDENTIFIER]) on [DATE]."
+  },
+  {
+   "file": "docs/reference_standard.md",
+   "line": 94,
+   "old": "No registry is claimed.",
+   "new": "The frozen criteria were registered at [REGISTRY] ([IDENTIFIER]) on [DATE]."
+  },
+  {
+   "file": "docs/reference_standard.md",
+   "line": 126,
+   "old": "No registry is claimed.",
+   "new": "Registration of the frozen criteria follows the freeze and precedes the first adjudication."
+  },
+  {
+   "file": "docs/reference_standard.md",
+   "line": 128,
+   "old": "identifiable by commit.*",
+   "new": "identifiable by commit. Updated [DATE]: the criteria, the reviewer procedure, the estimator and the gold comparison were registered ([REGISTRY], [IDENTIFIER]).*"
+  },
+  {
+   "file": "README.md",
+   "line": 26,
+   "old": "The study is not registered.",
+   "new": "The unrun part (criteria, reviewer procedure, estimator, gold comparison) was registered on [DATE] ([REGISTRY], [IDENTIFIER]); everything computed earlier rests on the public git history."
+  },
+  {
+   "file": "docs/tripod_ai_checklist.md",
+   "line": 65,
+   "old": "**There is no registry entry.**",
+   "new": "**The unrun part was registered at [REGISTRY] ([IDENTIFIER]) on [DATE]; everything computed earlier was not.**"
+  }
+ ]
+}

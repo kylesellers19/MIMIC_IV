@@ -1,0 +1,36 @@
+{
+ "generated_utc": "2026-12-19T00:51:04+00:00",
+ "registry_size": 4,
+ "verified": 3,
+ "verified_by_source": {
+  "Crossref by author+year+keywords (unique candidate; lower confidence)": 2,
+  "PubMed by author+year+journal (unique candidate; lower confidence)": 1
+ },
+ "unresolved": 1,
+ "unresolved_ids": [
+  "R24_chen_2026_rule_based_notes_structured"
+ ],
+ "verified_ids": {
+  "R25_suenghataiphorn_2026_llm_mimic_iv_discharge": {
+   "confirmed_by": "Crossref by author+year+keywords (unique candidate; lower confidence)",
+   "doi": "10.1038/s41366-026-02145-9",
+   "pmid": "42420600"
+  },
+  "R26_yardeni_2026_deep_learning_ct": {
+   "confirmed_by": "PubMed by author+year+journal (unique candidate; lower confidence)",
+   "doi": "10.1016/j.cgh.2026.07.009",
+   "pmid": "42480641"
+  },
+  "R27_priya_2026_mayo_subtypes": {
+   "confirmed_by": "Crossref by author+year+keywords (unique candidate; lower confidence)",
+   "doi": "10.1038/s41467-026-75709-y",
+   "pmid": "42637741"
+  }
+ },
+ "search_basis": {
+  "R24_chen_2026_rule_based_notes_structured": "brief",
+  "R25_suenghataiphorn_2026_llm_mimic_iv_discharge": "brief",
+  "R26_yardeni_2026_deep_learning_ct": "brief",
+  "R27_priya_2026_mayo_subtypes": "brief"
+ }
+}

@@ -7,6 +7,10 @@ Comorbidity Index by cell with SMDs. Charlson computed from the Quan et al.
 hierarchy rules and Charlson (1987) weights. Aggregate only. Writes frag_step5.md.
 
 Run: python scripts/comorbid_cluster.py
+
+run_2026-12-18c Phase 3: the Charlson heading carries the sentence added by hand on 2026-12-18 (run_2026-12-18b,
+Phase 8), so the fragment matches docs/predefinition_descriptives.md; the work is split into compute(), render()
+and main() so the rendering can be tested on invented data without reading MIMIC.
 """
 import os
 import numpy as np
@@ -15,7 +19,9 @@ import duckdb
 from scripts.masld_config import DATA
 
 FRAG = os.path.join(os.environ.get("SCRATCH", "/tmp"), "frag_step5.md")
-con = duckdb.connect(); con.execute("SET memory_limit='24GB'")
+CHARLSON_HEADING = ("### Charlson Comorbidity Index by 2×2 cell (Quan 2005 crosswalk, Charlson weights; full index, liver "
+                    "categories included — see `docs/charlson_validation.md` §2, where the code−/note+ SMD of −0.356 "
+                    "becomes +0.004 once both liver categories are removed)\n")
 
 # Quan 2005 crosswalk: category -> (weight, icd10 prefixes, icd9 prefixes)
 CH = {
@@ -78,77 +84,97 @@ CH = {
 def rex(prefixes):
     return "^(" + "|".join(prefixes) + ")"
 
-sel = []
-for cat, (wt, p10, p9) in CH.items():
+def compute():
+  """The admission frame with cell and Charlson score. Reads MIMIC; returns aggregates' inputs only."""
+  con = duckdb.connect(); con.execute("SET memory_limit='24GB'")
+  sel = []
+  for cat, (wt, p10, p9) in CH.items():
     sel.append(f"max(CASE WHEN (icd_version=10 AND regexp_matches(code,'{rex(p10)}')) "
                f"OR (icd_version=9 AND regexp_matches(code,'{rex(p9)}')) THEN 1 ELSE 0 END) AS {cat}")
-cats = con.execute(f"""
-  WITH d AS (SELECT hadm_id, trim(icd_code) AS code, icd_version
-             FROM read_csv('{DATA}/diagnoses_icd.csv.gz', types={{'icd_code':'VARCHAR'}}))
-  SELECT hadm_id, {', '.join(sel)} FROM d GROUP BY hadm_id
-""").fetchdf().set_index("hadm_id")
+  cats = con.execute(f"""
+    WITH d AS (SELECT hadm_id, trim(icd_code) AS code, icd_version
+               FROM read_csv('{DATA}/diagnoses_icd.csv.gz', types={{'icd_code':'VARCHAR'}}))
+    SELECT hadm_id, {', '.join(sel)} FROM d GROUP BY hadm_id
+  """).fetchdf().set_index("hadm_id")
 
-# hierarchy: comp>dm, severe>mild liver, mets>malig
-cats.loc[cats.dm_comp == 1, "dm"] = 0
-cats.loc[cats.severe_liver == 1, "mild_liver"] = 0
-cats.loc[cats.mets == 1, "malig"] = 0
-cats["charlson"] = sum(CH[c][0] * cats[c] for c in CH)
+  # hierarchy: comp>dm, severe>mild liver, mets>malig
+  cats.loc[cats.dm_comp == 1, "dm"] = 0
+  cats.loc[cats.severe_liver == 1, "mild_liver"] = 0
+  cats.loc[cats.mets == 1, "malig"] = 0
+  cats["charlson"] = sum(CH[c][0] * cats[c] for c in CH)
 
-frame = con.execute("""SELECT hadm_id, subject_id, code_positive, note_b
-    FROM read_parquet('data/processed/aim1a_frame.parquet')""").fetchdf()
-frame["cell"] = frame.apply(lambda r: ("code+" if r.code_positive else "code-") +
-                            ("/note+" if r.note_b else "/note-"), axis=1)
-frame = frame.merge(cats["charlson"], left_on="hadm_id", right_index=True, how="left")
+  frame = con.execute("""SELECT hadm_id, subject_id, code_positive, note_b
+      FROM read_parquet('data/processed/aim1a_frame.parquet')""").fetchdf()
+  frame["cell"] = frame.apply(lambda r: ("code+" if r.code_positive else "code-") +
+                              ("/note+" if r.note_b else "/note-"), axis=1)
+  frame = frame.merge(cats["charlson"], left_on="hadm_id", right_index=True, how="left")
+  return frame
 
-L = []
-def w(s=""): L.append(s)
-w("## Step 5 — Clustering & comorbidity burden\n")
 
-# subjects per #admissions
-sadm = frame.groupby("subject_id").size()
 def bucket(n):
     return "1" if n == 1 else "2" if n == 2 else "3-5" if n <= 5 else "6+"
-b = sadm.map(bucket).value_counts()
-w("### Subjects by number of admissions contributed\n")
-w("| admissions | subjects | % |"); w("| --- | --: | --: |")
-for k in ["1", "2", "3-5", "6+"]:
-    w(f"| {k} | {int(b.get(k,0)):,} | {100*b.get(k,0)/len(sadm):.1f}% |")
-w("")
 
-# code-/note+ subjects crossing cells
-rz = frame[frame.cell == "code-/note+"]
-rz_subj = set(rz.subject_id)
-sub_cells = frame[frame.subject_id.isin(rz_subj)].groupby("subject_id")
-cross = sum(1 for _, g in sub_cells if set(g.cell) - {"code-/note+"})
-code_flip = sum(1 for _, g in sub_cells if g.code_positive.nunique() > 1)
-w("### Coding inconsistency among code−/note+ subjects\n")
-w(f"- code−/note+ admissions: {len(rz):,} across **{len(rz_subj):,} subjects**.")
-w(f"- Subjects with ≥1 OTHER admission in a different cell: **{cross:,} "
-  f"({100*cross/len(rz_subj):.1f}%)**.")
-w(f"- Subjects whose **coding status changes** across stays (code+ on some admission, "
-  f"code− on another): **{code_flip:,} ({100*code_flip/len(rz_subj):.1f}%)** — directly "
-  f"informative about coding inconsistency.\n")
 
-# Charlson by cell
 def smd_cont(a, b):
     a, b = a.dropna(), b.dropna()
     d = np.sqrt((a.std(ddof=1)**2 + b.std(ddof=1)**2) / 2)
     return np.nan if d == 0 else (a.mean() - b.mean()) / d
-w("### Charlson Comorbidity Index by 2×2 cell (Quan 2005 crosswalk, Charlson weights)\n")
-w("| cell | n | mean | median [IQR] | SMD vs code+/note+ |")
-w("| --- | --: | --: | --- | --: |")
-ref = frame[frame.cell == "code+/note+"].charlson
-for cell in ["code+/note+", "code-/note+", "code+/note-", "code-/note-"]:
-    g = frame[frame.cell == cell].charlson
-    smd = "" if cell == "code+/note+" else f"{smd_cont(g, ref):+.3f}"
-    w(f"| {cell} | {len(g):,} | {g.mean():.2f} | "
-      f"{g.median():.0f} [{g.quantile(.25):.0f}, {g.quantile(.75):.0f}] | {smd} |")
-w("")
 
-os.makedirs(os.path.dirname(FRAG), exist_ok=True)
-with open(FRAG, "w") as fh:
-    fh.write("\n".join(L) + "\n")
-print(f"wrote {FRAG}")
-print(f"code-/note+ subjects={len(rz_subj):,} cross-cell={cross:,} code-flip={code_flip:,}")
-print("Charlson by cell mean:", {c: round(frame[frame.cell==c].charlson.mean(),2)
-      for c in ['code+/note+','code-/note+','code+/note-','code-/note-']})
+
+def render(frame):
+  """Markdown lines of the Step 5 fragment from a frame with subject_id, code_positive, cell, charlson."""
+  L = []
+  def w(s=""): L.append(s)
+  w("## Step 5 — Clustering & comorbidity burden\n")
+
+  # subjects per #admissions
+  sadm = frame.groupby("subject_id").size()
+  b = sadm.map(bucket).value_counts()
+  w("### Subjects by number of admissions contributed\n")
+  w("| admissions | subjects | % |"); w("| --- | --: | --: |")
+  for k in ["1", "2", "3-5", "6+"]:
+      w(f"| {k} | {int(b.get(k,0)):,} | {100*b.get(k,0)/len(sadm):.1f}% |")
+  w("")
+
+  # code-/note+ subjects crossing cells
+  rz = frame[frame.cell == "code-/note+"]
+  rz_subj = set(rz.subject_id)
+  sub_cells = frame[frame.subject_id.isin(rz_subj)].groupby("subject_id")
+  cross = sum(1 for _, g in sub_cells if set(g.cell) - {"code-/note+"})
+  code_flip = sum(1 for _, g in sub_cells if g.code_positive.nunique() > 1)
+  w("### Coding inconsistency among code−/note+ subjects\n")
+  w(f"- code−/note+ admissions: {len(rz):,} across **{len(rz_subj):,} subjects**.")
+  w(f"- Subjects with ≥1 OTHER admission in a different cell: **{cross:,} "
+    f"({100*cross/len(rz_subj):.1f}%)**.")
+  w(f"- Subjects whose **coding status changes** across stays (code+ on some admission, "
+    f"code− on another): **{code_flip:,} ({100*code_flip/len(rz_subj):.1f}%)** — directly "
+    f"informative about coding inconsistency.\n")
+
+  # Charlson by cell
+  w(CHARLSON_HEADING)
+  w("| cell | n | mean | median [IQR] | SMD vs code+/note+ |")
+  w("| --- | --: | --: | --- | --: |")
+  ref = frame[frame.cell == "code+/note+"].charlson
+  for cell in ["code+/note+", "code-/note+", "code+/note-", "code-/note-"]:
+      g = frame[frame.cell == cell].charlson
+      smd = "" if cell == "code+/note+" else f"{smd_cont(g, ref):+.3f}"
+      w(f"| {cell} | {len(g):,} | {g.mean():.2f} | "
+        f"{g.median():.0f} [{g.quantile(.25):.0f}, {g.quantile(.75):.0f}] | {smd} |")
+  w("")
+  return L, len(rz_subj), cross, code_flip
+
+
+def main():
+    frame = compute()
+    L, n_rz, cross, code_flip = render(frame)
+    os.makedirs(os.path.dirname(FRAG), exist_ok=True)
+    with open(FRAG, "w") as fh:
+        fh.write("\n".join(L) + "\n")
+    print(f"wrote {FRAG}")
+    print(f"code-/note+ subjects={n_rz:,} cross-cell={cross:,} code-flip={code_flip:,}")
+    print("Charlson by cell mean:", {c: round(frame[frame.cell==c].charlson.mean(),2)
+          for c in ['code+/note+','code-/note+','code+/note-','code-/note-']})
+
+
+if __name__ == "__main__":
+    main()

@@ -10,6 +10,11 @@ Edits three documents, each between markers so a rerun replaces its own block an
 
 Every number comes from a results JSON or from a constant of the script that ran the analysis. The
 carry-over check is written from its results file when it exists and as [PENDING] when it does not.
+
+run_2026-12-18c Phase 3: three sentences added by hand on 2026-12-18 (run_2026-12-18b, Phase 8 triage) inside this
+script's blocks are now produced here: methods §14 "What the arm is used for" (amendment (j) re-scoring), results
+Table 6e (which embedding head; what amendment (j) also specifies), and the TRIPOD-LLM 6d/6e row (amendment (p)).
+METHODS, RESULTS, CHECK and CONSTANTS_OUT may be pointed at copies (tests do).
 """
 import json, os, re, sys
 
@@ -22,6 +27,7 @@ R10 = "docs/run_2026-10-27/results"
 R11 = "docs/run_2026-11-10/results"
 START = "<!-- run_2026-11-10 language-model arm: start -->"
 END = "<!-- run_2026-11-10 language-model arm: end -->"
+CONSTANTS_OUT = f"{R11}/manuscript_llm_constants.json"
 METHODS, RESULTS, CHECK = "docs/manuscript_methods_draft.md", "docs/manuscript_results_skeleton.md", "docs/tripod_ai_checklist.md"
 
 
@@ -112,7 +118,8 @@ def methods_block():
         carryover_methods(c), "",
         "**What the arm is used for.** A second computable note phenotype, compared with the frozen rule on the dev/test notes subsample (`docs/llm_review_preliminary.md`). "
         "It is scored against chart review only through the locked GOLD_HOLDOUT answers. Reviewers never see its output. "
-        "Sentence-level validation by two credentialed annotators has not started.", "",
+        "Sentence-level validation by two credentialed annotators has not started. "
+        "Under amendment (j) (S17), the locked TEST predictions of six Aim 1b arms were re-scored against this arm's label (`docs/aim1b_llm_label.md`).", "",
         reference_status()])
 
 
@@ -167,7 +174,9 @@ def results_block():
     for key, name in (("both", "Rule and model agree"), ("rule", "Frozen keyword rule"), ("llm", "Language model"), ("either", "Either")):
         L.append(f"| {name} | {n(dn[key]['admissions'])} | {n(dn[key]['subjects'])} | {dn[key]['pct_uncoded_subjects']}% |")
     L += ["", "### 6e. Aim 1b label dependence (amendment j): locked TEST predictions scored against each label", "",
-          f"TEST admissions of the subsample: {n(lab['test_admissions'])}. No model was retrained.", "",
+          f"TEST admissions of the subsample: {n(lab['test_admissions'])}. No model was retrained. "
+          "The embedding row is the logistic-regression head named in amendment (j), not the LightGBM head kept by the selection rule (`docs/aim1b_notes.md` §8.2). "
+          "Amendment (j) also specifies results on code-negative TEST admissions and the AUPRC difference with its interval; both are in `docs/aim1b_llm_label.md` and not in this table.", "",
           "| Arm | AUROC, rule label | AUROC, model label | Difference (95% CI) | AUPRC, rule label | AUPRC, model label |", "| --- | --: | --: | --: | --: | --: |"]
     for arm, v in lab["arms"].items():
         a, p = v["all"]["AUROC"], v["all"]["AUPRC"]
@@ -200,7 +209,9 @@ def checklist_block():
     rows = [
         ("Model name, version, training cutoff (TRIPOD-LLM 6a)", "Methods §14 \"Model and pinning\"; protocol §3; run manifest", "satisfied"),
         ("Inference settings and output consistency (6c)", "Methods §14 \"Decoding\", \"Quantization check\", \"Carry-over check\"; protocol §3 and §6; a full rerun in every pilot", "satisfied"),
-        ("Raw against parsed output, thresholds (6d, 6e)", "Protocol §3 and §5; the stored reply, strict flag, stop reason and probabilities", "satisfied"),
+        ("Raw against parsed output, thresholds (6d, 6e)", "Protocol §3 and §5; the stored reply, strict flag, stop reason and probabilities. "
+         "Amendment (p) (`docs/analysis_plan_prespecified.md` §7, 2026-11-11): no admission-level probability is defined, and the two candidate scores are options not taken; "
+         "the protocol does not mention amendment (p)", "satisfied"),
         ("Annotation (7d, 8a–c)", "Annotation guide; `scripts/llm_annotation.py`", "pending: needs two credentialed annotators and an adjudicator"),
         ("Prompt development data (9a, 9b; MI-CLAIM-GEN Part 2)", "Methods §14 \"Prompts and how they were developed\", with both disclosures about TEST; protocol §4", "satisfied"),
         ("Compute (12)", "Run manifest (hardware); compute hours in results Table 6a", "partial: no compute record for the GOLD_HOLDOUT run in a tracked file"),
@@ -221,7 +232,7 @@ def main():
     json.dump({"script": "scripts/run1110_manuscript_llm.py", "sentence_cap": CAP, "decoding_options": OPTIONS, "top_logprobs": TOP_LOGPROBS,
                "sources": {"sentence_cap": "scripts/liver_sentences.py CAP", "decoding_options": "scripts/llm_sentence_review.py OPTIONS",
                            "top_logprobs": "scripts/llm_sentence_review.py TOP_LOGPROBS"}},
-              open(f"{R11}/manuscript_llm_constants.json", "w"), indent=1)
+              open(CONSTANTS_OUT, "w"), indent=1)
     s = open(METHODS).read()
     s = put_block(s, methods_block() + "\n\n---", "### Reference notes")
     anchor = "which is the selection rule specified before the arm was run."

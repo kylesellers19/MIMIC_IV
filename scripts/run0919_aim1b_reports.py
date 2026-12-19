@@ -1,7 +1,17 @@
 #!/usr/bin/env python3
-"""run_2026-09-19 — report writers for Phases 7, 8, 9 (read results JSON only; no data). Usage: run0919_aim1b_reports.py [7|8|9|all]"""
+"""run_2026-09-19 — report writers for Phases 7, 8, 9 (read results JSON only; no data). Usage: run0919_aim1b_reports.py [7|8|9|all] [--out DIR]
+
+run_2026-12-18c Phase 3: the sentences added by hand on 2026-12-18 (run_2026-12-18b, Phase 8 triage) are produced
+here, so a re-run writes the corrected pages. --out writes the pages to another folder (default docs/)."""
 import json, os, sys
 R = "docs/run_2026-09-19/results"
+OUT = "docs"
+# run_2026-12-18b Phase 8 corrections (triage items 1-4, 6-10), carried into the generator by run_2026-12-18c
+EXCLUDED_REASON_FIX = {"code_positive": "phenotype code (label axis; this is the code axis of the 2×2 — the model label is the note axis, `note_b`)"}
+EMBED_HEADS_NOTE = " Each head was fitted once, unweighted; no weighted or prior-corrected variant was fitted for the embedding heads (`scripts/run0919_notes_embed_arm.py:64-67`)."
+AUG_CHARLSON_NOTE = " FS-B includes the liver-excluded Charlson index (`charlson_noliver`); the full index is never a feature (`docs/charlson_validation.md`)."
+FUSION_NOTES_NOTE = "; the unweighted TF-IDF variant is set in `scripts/run0919_fusion_lock.py:40`, and the DEV OOF AUPRC rule compares it with the embedding head only"
+FUSION_CHARLSON_NOTE = " Both structured inputs carry the liver-excluded Charlson index (`charlson_noliver`), not the full index (`docs/charlson_validation.md`)."
 SILVER = "**Silver label — known error; not adjudicated truth; final performance requires the gold standard.**"
 DIAG = "**DEVELOPMENT DIAGNOSTIC — label and input share a source; not an accuracy estimate.**"
 def f3(x): return "—" if x is None or (isinstance(x, float) and x != x) else f"{x:.3f}"
@@ -17,7 +27,7 @@ def report7():
          "## Predictors and the leakage audit\n",
          "Everything is time-bounded at discharge; no post-discharge information. Never a feature: the four phenotype codes or anything derived from them; the full Charlson index (contains K76.0/571.x — `docs/charlson_validation.md`); any output of the note rule; note counts or lengths outside the availability set. Each candidate feature was classified before training as *clinical* or *availability/volume-derived*.\n",
          f"| class | n | features |", "| --- | --: | --- |", f"| clinical | {len(C['clinical'])} | {', '.join(C['clinical'])} |", f"| availability / volume | {len(C['availability'])} | {', '.join(C['availability'])} |", "",
-         "Excluded (reason): " + "; ".join(f"{k} — {v}" for k, v in C["excluded"].items()) + ".\n",
+         "Excluded (reason): " + "; ".join(f"{k} — {EXCLUDED_REASON_FIX.get(k, v)}" for k, v in C["excluded"].items()) + ".\n",
          "Feature sets: **FS-A** everything; **FS-B** clinical only; **FS-AVAIL** availability/volume only (how much of the label the documentation process alone predicts). Limitation stated: tree models split on missing values natively, so FS-B still sees the missingness pattern even without explicit indicators; FS-AVAIL bounds that.\n",
          "## Model development\n",
          f"CatBoost (primary), XGBoost and LightGBM comparators; native missing-value handling; no imputation; no synthetic oversampling. Imbalance variants: unweighted; weighted (scale_pos_weight = negatives ÷ positives in the training fold); weighted+corrected (the weighted model's logit shifted by −log of the weight — the analytic prior correction). Tuning: {S['n_configs_per_learner']} configurations per learner on FS-A (unweighted) by 3-fold subject-level CV within DEV with early stopping on an inner 10% subject split; the best configuration per learner (by OOF AUPRC) was reused for every feature set and variant (Tier 1). Then 5-fold subject-level OOF predictions on DEV; final models fit on all DEV; TEST touched once.\n",
@@ -68,7 +78,7 @@ def report7():
               "That is a finding about the data, not a successful clinical model: the silver label is a property of documentation, and the documentation process predicts itself. "
               "It also bounds the caveat that tree models see missingness natively — FS-B cannot be read as a clean 'clinical signal' estimate, because its own missingness pattern carries part of what FS-AVAIL measures directly.\n"]
     L += ["## Calibration plots\n", "Reliability diagrams (10 quantile bins, TEST) for every CatBoost row: `docs/figures/aim1b_cal_cat_*.png`.\n", f"Runtime {S.get('runtime_s', 0)/3600:.1f} h."]
-    open("docs/aim1b_structured.md", "w").write("\n".join(L) + "\n"); print("wrote docs/aim1b_structured.md")
+    open(os.path.join(OUT, "aim1b_structured.md"), "w").write("\n".join(L) + "\n"); print("wrote", os.path.join(OUT, "aim1b_structured.md"))
 
 def report8():
     N = json.load(open(f"{R}/aim1b_notes_tfidf.json")); A = json.load(open(f"{R}/aim1b_notes_arm.json")) if os.path.exists(f"{R}/aim1b_notes_arm.json") else None
@@ -93,20 +103,20 @@ def report8():
         L += ["## 8.2 Transformer embeddings (chunked Bio_ClinicalBERT, 1,536-d admission vectors)\n", DIAG + "\n"]
         for v, r in A["embed_heads"].items():
             if isinstance(r, str): L.append(f"- Variant {v}: {r}."); continue
-            L += [f"Variant {v}: {r['n_embedded']:,} admissions embedded (DEV {r['n_dev']:,}, TEST {r['n_test']:,}, GOLD {r['n_gold']:,}); head kept by DEV OOF AUPRC: **{r['kept']}**.\n", MH.replace("| model |", "| head · split |")]
+            L += [f"Variant {v}: {r['n_embedded']:,} admissions embedded (DEV {r['n_dev']:,}, TEST {r['n_test']:,}, GOLD {r['n_gold']:,}); head kept by DEV OOF AUPRC: **{r['kept']}**.{EMBED_HEADS_NOTE}\n", MH.replace("| model |", "| head · split |")]
             for h, hh in r["heads"].items():
                 L.append(mrow(f"{h} · OOF", hh["oof"])); L.append(mrow(f"{h} · TEST", hh["test"]))
             L.append("")
-        aug = A["augmented"]; L += [f"## 8.3 Notes-augmented model — CatBoost on FS-B + {aug['extra_features']}\n", DIAG + " " + SILVER + "\n", f"DEV {aug['n_dev']:,} · TEST {aug['n_test']:,}.\n", MH.replace("| model |", "| imbalance · split |")]
+        aug = A["augmented"]; L += [f"## 8.3 Notes-augmented model — CatBoost on FS-B + {aug['extra_features']}\n", DIAG + " " + SILVER + "\n", f"DEV {aug['n_dev']:,} · TEST {aug['n_test']:,}.{AUG_CHARLSON_NOTE}\n", MH.replace("| model |", "| imbalance · split |")]
         for nm, v in aug["variants"].items():
             L.append(mrow(f"{nm} · OOF", v["oof"])); L.append(mrow(f"{nm} · TEST", v["test"]))
     else: L += ["## 8.2 / 8.3\n", "Embedding-based heads and the notes-augmented model: not available (see RUN_LOG / BLOCKERS)."]
-    open("docs/aim1b_notes.md", "w").write("\n".join(L) + "\n"); print("wrote docs/aim1b_notes.md")
+    open(os.path.join(OUT, "aim1b_notes.md"), "w").write("\n".join(L) + "\n"); print("wrote", os.path.join(OUT, "aim1b_notes.md"))
 
 def report9():
     F = json.load(open(f"{R}/aim1b_fusion.json"))
     L = ["# Aim 1b — fusion arm (run_2026-09-19, Phase 9.1)\n", F["header"] + "\n", f"Produced by `scripts/run0919_fusion_lock.py`; numbers from `{R}/aim1b_fusion.json`. Locked GOLD_HOLDOUT predictions: `docs/aim1b_locked_predictions.md`.\n",
-         f"Layer 0: structured FS-B best-calibrated variant on DEV OOF = `{F['layer0']['structured_FS-B']}` (FS-A sensitivity = `{F['layer0']['structured_FS-A']}`); notes model = `{F['layer0']['notes']}` ({F['layer0']['notes_source']}). Layer 1: logistic regression on the two logits, fit on the subsample's DEV OOF predictions. Code status is never an input.\n",
+         f"Layer 0: structured FS-B best-calibrated variant on DEV OOF = `{F['layer0']['structured_FS-B']}` (FS-A sensitivity = `{F['layer0']['structured_FS-A']}`); notes model = `{F['layer0']['notes']}` ({F['layer0']['notes_source']}{FUSION_NOTES_NOTE}).{FUSION_CHARLSON_NOTE} Layer 1: logistic regression on the two logits, fit on the subsample's DEV OOF predictions. Code status is never an input.\n",
          "Fusion coefficients: " + "; ".join(f"{k}: intercept {v['intercept']:.3f}, w_structured {v['w_structured']:.3f}, w_notes {v['w_notes']:.3f}" for k, v in F["fusion_coefficients"].items()) + ".\n",
          "## Arms on the subsample TEST admissions\n",
          "**Not every arm is scored on the same admissions.** Arms that need an embedding are evaluated only on the TEST admissions that were encoded before the embedding budget expired; the `n` column makes this explicit and the rows are not strictly comparable with the full-TEST rows.\n",
@@ -116,10 +126,13 @@ def report9():
     L += ["", "## Paired differences versus the primary structured arm (subject-cluster bootstrap, 500 replicates)\n", "| comparison | ΔAUROC (95% CI) | ΔAUPRC (95% CI) | ΔBrier (95% CI) |", "| --- | --- | --- | --- |"]
     for k, v in F["paired_differences"].items(): L.append(f"| {k} | " + " | ".join(f"{v[m]['mean']:+.3f} ({v[m]['ci'][0]:+.3f}, {v[m]['ci'][1]:+.3f})" for m in ["auroc", "auprc", "brier"]) + " |")
     L += ["", "Every row that includes the notes model inherits the circularity caveat: its silver-label advantage is partly the label's own lexicon. H1b-iii (fusion at least as discriminating as the better base learner and better calibrated) is a silver-label observation here; the gold harness (`scripts/aim1b_evaluate_gold.py`) is what tests it."]
-    open("docs/aim1b_fusion.md", "w").write("\n".join(L) + "\n"); print("wrote docs/aim1b_fusion.md")
+    open(os.path.join(OUT, "aim1b_fusion.md"), "w").write("\n".join(L) + "\n"); print("wrote", os.path.join(OUT, "aim1b_fusion.md"))
 
 if __name__ == "__main__":
-    which = sys.argv[1] if len(sys.argv) > 1 else "all"
+    args = sys.argv[1:]
+    if "--out" in args:
+        i = args.index("--out"); OUT = args[i + 1]; del args[i:i + 2]
+    which = args[0] if args else "all"
     for w, f in [("7", report7), ("8", report8), ("9", report9)]:
         if which in (w, "all"):
             try: f()

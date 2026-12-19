@@ -261,7 +261,9 @@ def write_doc(path, res, results_path, tag=""):
          "with the label. Counts from 1 to 10 appear as <11.\n",
          f"Inputs: structured `{res['inputs']['structured']}`, notes `{res['inputs']['notes']}`, on the notes subsample "
          "(DEV out-of-fold to fit, TEST to evaluate). Each of 8 data-availability strata has its own intercept and "
-         "weights on the two standardised logits, partially pooled.\n",
+         "weights on the two standardised logits, partially pooled. The structured input carries the liver-excluded "
+         "Charlson index (`charlson_noliver`), not the full index (`docs/charlson_validation.md`); no Charlson variable "
+         "defines a stratum.\n",          # run_2026-12-18b Phase 8 correction, generated since run_2026-12-18c
          "## Convergence\n", "| attempt | form | target acceptance | warm-up | R-hat max | ESS min | divergences |",
          "| --: | --- | --: | --: | --: | --: | --: |"]
     for i, x in enumerate(res["convergence"]["attempts"], 1):
@@ -287,6 +289,16 @@ def write_doc(path, res, results_path, tag=""):
         L += ["", "Paired subject-cluster bootstrap, hierarchical minus stacked (500 replicates): " + "; ".join(
             f"{k} {v['mean']:+.4f} ({v['ci95'][0]:+.4f}, {v['ci95'][1]:+.4f})"
             for k, v in res["test"]["paired_differences_hierarchical_minus_stacked"].items()) + ".\n"]
+        # run_2026-12-18b Phase 8 addition (triage item 22), generated since run_2026-12-18c
+        cn = {k: res["test"][k]["code_negative_only"] for k in ("hierarchical", "stacked_refit")}
+        n0, p0 = cn["hierarchical"]["n"], cn["hierarchical"]["positives"]
+        pub = lambda v: (SMALL if is_small(v) else format(v, ",")) if isinstance(v, int) else v
+        L += [f"Code-negative TEST admissions (n = {pub(n0)}, "
+              f"{pub(p0)} positive; `{results_path}`, keys `test.hierarchical.code_negative_only` "
+              "and `test.stacked_refit.code_negative_only`; added 2026-12-18 from the stored JSON, without refitting): " +
+              "; ".join(f"{k} AUPRC {m['auprc']:.3f}, Brier {m['brier']:.4f}, log loss {m['log_loss']:.4f}, "
+                        f"intercept {m['cal_intercept']:.2f}, slope {m['cal_slope']:.2f}" for k, m in cn.items()) +
+              ". Code-negative AUROC is in the table above.\n"]
         L += ["## Calibration in the large by stratum (TEST)\n",
               "Observed rate against mean predicted probability. A stratum's rates are withheld where a count is "
               "suppressed.\n", "| stratum | admissions | positives | observed | hierarchical | stacked |",

@@ -547,7 +547,7 @@ Recovery-zone n=22,799, code+/note+ n=5,027. Trigger presence %:
 - Subjects with ≥1 OTHER admission in a different cell: **8,295 (62.8%)**.
 - Subjects whose **coding status changes** across stays (code+ on some admission, code− on another): **1,490 (11.3%)** — directly informative about coding inconsistency.
 
-### Charlson Comorbidity Index by 2×2 cell (Quan 2005 crosswalk, Charlson weights)
+### Charlson Comorbidity Index by 2×2 cell (Quan 2005 crosswalk, Charlson weights; full index, liver categories included — see `docs/charlson_validation.md` §2, where the code−/note+ SMD of −0.356 becomes +0.004 once both liver categories are removed)
 
 | cell | n | mean | median [IQR] | SMD vs code+/note+ |
 | --- | --: | --: | --- | --: |

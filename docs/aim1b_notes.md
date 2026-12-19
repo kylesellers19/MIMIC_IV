@@ -148,7 +148,7 @@ Variant U's top terms are expected to be the lexicon itself — that table is th
 
 **DEVELOPMENT DIAGNOSTIC — label and input share a source; not an accuracy estimate.**
 
-Variant S: 27,845 admissions embedded (DEV 19,872, TEST 5,108, GOLD 2,865); head kept by DEV OOF AUPRC: **lgbm**.
+Variant S: 27,845 admissions embedded (DEV 19,872, TEST 5,108, GOLD 2,865); head kept by DEV OOF AUPRC: **lgbm**. Each head was fitted once, unweighted; no weighted or prior-corrected variant was fitted for the embedding heads (`scripts/run0919_notes_embed_arm.py:64-67`).
 
 | head · split | n | positives | AUROC (95% CI) | AUPRC (95% CI) | Brier (95% CI) | calibration intercept | calibration slope |
 | --- | --: | --: | --- | --- | --- | --: | --: |
@@ -162,7 +162,7 @@ Variant S: 27,845 admissions embedded (DEV 19,872, TEST 5,108, GOLD 2,865); head
 
 **DEVELOPMENT DIAGNOSTIC — label and input share a source; not an accuracy estimate.** **Silver label — known error; not adjudicated truth; final performance requires the gold standard.**
 
-DEV 19,872 · TEST 5,108.
+DEV 19,872 · TEST 5,108. FS-B includes the liver-excluded Charlson index (`charlson_noliver`); the full index is never a feature (`docs/charlson_validation.md`).
 
 | imbalance · split | n | positives | AUROC (95% CI) | AUPRC (95% CI) | Brier (95% CI) | calibration intercept | calibration slope |
 | --- | --: | --: | --- | --- | --- | --: | --: |

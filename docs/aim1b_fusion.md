@@ -4,7 +4,7 @@ Silver label — known error; not adjudicated truth; final performance requires 
 
 Produced by `scripts/run0919_fusion_lock.py`; numbers from `docs/run_2026-09-19/results/aim1b_fusion.json`. Locked GOLD_HOLDOUT predictions: `docs/aim1b_locked_predictions.md`.
 
-Layer 0: structured FS-B best-calibrated variant on DEV OOF = `cat|FS-B|unweighted` (FS-A sensitivity = `cat|FS-A|unweighted`); notes model = `tfidf|S|unweighted` (tfidf). Layer 1: logistic regression on the two logits, fit on the subsample's DEV OOF predictions. Code status is never an input.
+Layer 0: structured FS-B best-calibrated variant on DEV OOF = `cat|FS-B|unweighted` (FS-A sensitivity = `cat|FS-A|unweighted`); notes model = `tfidf|S|unweighted` (tfidf; the unweighted TF-IDF variant is set in `scripts/run0919_fusion_lock.py:40`, and the DEV OOF AUPRC rule compares it with the embedding head only). Both structured inputs carry the liver-excluded Charlson index (`charlson_noliver`), not the full index (`docs/charlson_validation.md`). Layer 1: logistic regression on the two logits, fit on the subsample's DEV OOF predictions. Code status is never an input.
 
 Fusion coefficients: primary: intercept 1.235, w_structured 0.519, w_notes 0.993; sensitivity_FS-A: intercept 0.760, w_structured 0.533, w_notes 0.793.
 

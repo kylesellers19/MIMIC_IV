@@ -188,13 +188,13 @@ Source: `docs/run_2026-09-19/results/aim1b_notes_tfidf.json`; rendered in `docs/
 | S sentence-deleted | weighted | 0.829 (0.794–0.870) | 0.422 (0.346–0.503) | 0.096 (0.086–0.108) | −2.059 | 0.950 |
 | S sentence-deleted | weighted + prior correction | 0.829 (0.794–0.870) | 0.422 (0.346–0.503) | 0.046 (0.038–0.055) | 0.494 | 0.950 |
 
-Within code-negative TEST admissions only (n = 6,057, 286 positive), unweighted: U AUROC 0.907 / AUPRC 0.557; M 0.916 / 0.565; S 0.833 / 0.352.
+Within code-negative TEST admissions only (n = 6,057, 286 positive), unweighted: U AUROC 0.907 / AUPRC 0.557; M 0.916 / 0.565; S 0.833 / 0.352. Weighted and prior-corrected values are not given here; all three imbalance variants are in `docs/aim1b_notes.md` §8.1.
 
 Top positive coefficients, variant U: `steatosis` 11.739 (df 917), `fatty` 11.453 (df 1,709), `fatty liver` 9.427 (df 496), `hepatic steatosis` 9.087 (df 658), `nash` 5.901 (df 237) — **this row is the demonstration of circularity, not a finding.** Variant M: `mask` 22.772 (df 2,599) — masking every lexicon match still leaves the presence of a match as a feature. Variant S: `cirrhosis` 4.112, `liver disease` 4.018, `forms of` 3.728, `fibrosis` 3.625, `obesity` 1.717 — what the rest of the documentation carries, and the only row of this table that speaks to what a notes model could legitimately learn.
 
 ### 4b. Structured arm — silver label, TEST
 
-Source: `docs/run_2026-09-19/results/aim1b_structured.json`, rendered in `docs/aim1b_structured.md`. TEST n = 75,124, 5,426 silver-positive. 95% intervals are 500-replicate subject-cluster bootstraps. FS-A = 94 features (clinical + availability), FS-B = 52 clinical, FS-AVAIL = 42 availability/volume.
+Source: `docs/run_2026-09-19/results/aim1b_structured.json`, rendered in `docs/aim1b_structured.md`. TEST n = 75,124, 5,426 silver-positive. 95% intervals are 500-replicate subject-cluster bootstraps. FS-A = 94 features (clinical + availability), FS-B = 52 clinical, FS-AVAIL = 42 availability/volume. FS-A and FS-B include the liver-excluded Charlson index (`charlson_noliver`); FS-AVAIL has no Charlson variable; the full index is never a feature (`docs/charlson_validation.md`). XGBoost and LightGBM were not fitted on FS-AVAIL (`scripts/run0919_aim1b_structured.py:115`).
 
 | Learner | Feature set | Imbalance variant | AUROC (95% CI) | AUPRC (95% CI) | Brier (95% CI) | Calib. intercept | Calib. slope |
 | --- | --- | --- | --- | --- | --- | --: | --: |
@@ -222,9 +222,9 @@ Source: `docs/run_2026-09-19/results/aim1b_structured.json`, rendered in `docs/a
 
 DEV out-of-fold values for every row are in the results JSON (field `oof`) and agree with TEST to within about 0.01 AUROC throughout.
 
-**Selected hyperparameters** (four random configurations per learner, best by mean DEV out-of-fold AUPRC on FS-A unweighted; the four configurations spanned 0.373–0.387, so the choice is not consequential): CatBoost lr 0.05, depth 8, L2 10 (0.387); XGBoost lr 0.05, depth 8, L2 5, min child weight 10 (0.383); LightGBM lr 0.08, depth 6, L2 10, min child weight 5 (0.384). Runtime 3,953 s.
+**Selected hyperparameters** (four random configurations per learner, best by mean DEV out-of-fold AUPRC on FS-A unweighted; the four configurations spanned 0.373–0.387, so the choice is not consequential): CatBoost lr 0.05, depth 8, L2 10 (0.387); XGBoost lr 0.05, depth 8, L2 5, min child weight 10 (0.383); LightGBM lr 0.08, depth 6, L2 10, min child weight 5 (0.384). Runtime 3,953 s. When the selection metric was fixed is stated in `docs/manuscript_methods_draft.md` §10.5.
 
-#### 4b-i. Within code-negative TEST admissions only (n = 74,109, 4,555 positive)
+#### 4b-i. Within code-negative TEST admissions only (n = 74,109, 4,555 positive; unweighted variants only — all three variants are in `docs/aim1b_structured.md`, "Within code-negative admissions only")
 
 | Learner · feature set | AUROC | AUPRC |
 | --- | --: | --: |
@@ -248,7 +248,7 @@ DEV out-of-fold values for every row are in the results JSON (field `oof`) and a
 
 Availability share of the top 25 features: **FS-A 0.28**, FS-B 0.00 (by construction). `n_diagnoses` ranks fifteenth under FS-A (0.062). **Reading for the manuscript:** the single dominant attribution under FS-A is an availability feature and FS-AVAIL alone out-discriminates the full clinical set on AUROC (0.812 vs 0.787), but availability features do **not** dominate the attribution *ranking*, so the pre-committed expectation (H1b-i) is only partly supported and must be reported as partly supported.
 
-#### 4b-iii. Operating points at the DEV out-of-fold maximum-F1 threshold (descriptive; no threshold is proposed for use)
+#### 4b-iii. Operating points at the DEV out-of-fold maximum-F1 threshold (descriptive; no threshold is proposed for use; FS-A and FS-B only — the FS-AVAIL rows are in `docs/aim1b_structured.md`, "Thresholds")
 
 | Model | Threshold | DEV OOF F1 | TEST sensitivity | TEST specificity | TEST PPV |
 | --- | --: | --: | --: | --: | --: |
@@ -276,7 +276,7 @@ The FS-A advantage over FS-B collapses from 0.070 AUROC in the full population t
 
 #### 4b-v. Subgroup performance
 
-Computed per race, insurance, language, sex and age-band stratum for all nine CatBoost rows, with a metric reported only where a stratum has at least 50 positives and at least 50 negatives, strata below that floor recorded as "not estimable" rather than merged, and a per-stratum `material_calibration_difference` flag (analyst threshold: calibration intercept differing from the overall model by more than 0.5, or slope by more than 0.25). **414 stratum rows; 225 estimable; 34 flagged.** Among the unweighted models the substantive flags are a slope of 0.48–0.77 for BLACK/CAPE VERDEAN and an intercept of +0.55 to +0.58 for HISPANIC OR LATINO, with AUROC broadly similar across strata. Full tables: `docs/run_2026-09-19/results/aim1b_structured.json`, field `subgroups`, rendered in `docs/aim1b_structured.md` §"Subgroups".
+Computed per race, insurance, sex and age-band stratum (no language stratum; `scripts/run0919_aim1b_structured.py:151`) for all nine CatBoost rows, with a metric reported only where a stratum has at least 50 positives and at least 50 negatives, strata below that floor recorded as "not estimable" rather than merged, and a per-stratum `material_calibration_difference` flag (analyst threshold: calibration intercept differing from the overall model by more than 0.5, or slope by more than 0.25). **414 stratum rows; 225 estimable; 34 flagged.** Among the unweighted models the substantive flags are a slope of 0.48–0.77 for BLACK/CAPE VERDEAN and an intercept of +0.55 to +0.58 for HISPANIC OR LATINO, with AUROC broadly similar across strata. Full tables: `docs/run_2026-09-19/results/aim1b_structured.json`, field `subgroups`, rendered in `docs/aim1b_structured.md` §"Subgroups".
 
 ### 4c. Embedding-based notes arm
 
@@ -307,7 +307,7 @@ Within code-negative TEST admissions only (n = 5,016, 239 positive), unweighted:
 
 ### 4d. Stacked fusion
 
-Source: `docs/run_2026-09-19/results/aim1b_fusion.json`, rendered in `docs/aim1b_fusion.md`. Layer 0 = structured FS-B (best-calibrated DEV out-of-fold variant, selected as `cat\|FS-B\|unweighted`; FS-A sensitivity input `cat\|FS-A\|unweighted`) + notes model variant S (selected as `tfidf\|S\|unweighted`, the better of TF-IDF and the embedding head on DEV out-of-fold AUPRC). Layer 1 = logistic regression on the two out-of-fold logits, fitted on subsample DEV only. **Code status is never an input to any layer.** Fitted Layer-1 coefficients: primary intercept 1.235, structured logit 0.519, notes logit 0.993; FS-A sensitivity intercept 0.760, structured 0.533, notes 0.793.
+Source: `docs/run_2026-09-19/results/aim1b_fusion.json`, rendered in `docs/aim1b_fusion.md`. Layer 0 = structured FS-B (best-calibrated DEV out-of-fold variant, selected as `cat\|FS-B\|unweighted`; FS-A sensitivity input `cat\|FS-A\|unweighted`) + notes model variant S (selected as `tfidf\|S\|unweighted`, the better of TF-IDF and the embedding head on DEV out-of-fold AUPRC; the unweighted TF-IDF variant is set in `scripts/run0919_fusion_lock.py:40`, and the rule compares it with the embedding head only). Both structured inputs carry the liver-excluded Charlson index (`charlson_noliver`). The hierarchical Bayesian fusion of amendment (q) and its sensitivity S23 have no table in this file; they are in `docs/aim1b_hier_fusion.md` and `docs/aim1b_hier_fusion_S23.md`. Layer 1 = logistic regression on the two out-of-fold logits, fitted on subsample DEV only. **Code status is never an input to any layer.** Fitted Layer-1 coefficients: primary intercept 1.235, structured logit 0.519, notes logit 0.993; FS-A sensitivity intercept 0.760, structured 0.533, notes 0.793.
 
 All arms are scored on the same subsample TEST admissions, n = 6,164 with 383 silver-positive, **except** the notes-augmented rows, which are scored on the 5,108 of those admissions that have embeddings (322 positive) and are therefore not strictly comparable with the rest of the column.
 
@@ -499,7 +499,7 @@ The model confirms 82.1% of rule-positive uncoded admissions and adds 1.6% of ru
 
 ### 6e. Aim 1b label dependence (amendment j): locked TEST predictions scored against each label
 
-TEST admissions of the subsample: 6,164. No model was retrained.
+TEST admissions of the subsample: 6,164. No model was retrained. The embedding row is the logistic-regression head named in amendment (j), not the LightGBM head kept by the selection rule (`docs/aim1b_notes.md` §8.2). Amendment (j) also specifies results on code-negative TEST admissions and the AUPRC difference with its interval; both are in `docs/aim1b_llm_label.md` and not in this table.
 
 | Arm | AUROC, rule label | AUROC, model label | Difference (95% CI) | AUPRC, rule label | AUPRC, model label |
 | --- | --: | --: | --: | --: | --: |

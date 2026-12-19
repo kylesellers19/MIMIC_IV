@@ -4,7 +4,7 @@ Produced by `scripts/run1127_hier_fusion.py`; numbers from `docs/run_2026-11-27/
 
 **Development diagnostic.** Silver label — known error; not adjudicated truth. The notes input shares a source with the label. Counts from 1 to 10 appear as <11.
 
-Inputs: structured `cat|FS-B|unweighted`, notes `tfidf|S|unweighted`, on the notes subsample (DEV out-of-fold to fit, TEST to evaluate). Each of 8 data-availability strata has its own intercept and weights on the two standardised logits, partially pooled.
+Inputs: structured `cat|FS-B|unweighted`, notes `tfidf|S|unweighted`, on the notes subsample (DEV out-of-fold to fit, TEST to evaluate). Each of 8 data-availability strata has its own intercept and weights on the two standardised logits, partially pooled. The structured input carries the liver-excluded Charlson index (`charlson_noliver`), not the full index (`docs/charlson_validation.md`); no Charlson variable defines a stratum.
 
 ## Convergence
 
@@ -39,6 +39,8 @@ Converged: **yes** (criteria: R-hat ≤ 1.01, ESS ≥ 400, no divergences).
 | stacked_refit | 0.853 | 0.435 | 0.0455 | 0.1704 | -0.21 | 0.93 | 0.847 |
 
 Paired subject-cluster bootstrap, hierarchical minus stacked (500 replicates): auroc +0.0064 (+0.0022, +0.0105); auprc +0.0177 (+0.0007, +0.0339); brier -0.0008 (-0.0016, +0.0000).
+
+Code-negative TEST admissions (n = 6,057, 286 positive; `docs/run_2026-11-27/results/hier_fusion.json`, keys `test.hierarchical.code_negative_only` and `test.stacked_refit.code_negative_only`; added 2026-12-18 from the stored JSON, without refitting): hierarchical AUPRC 0.369, Brier 0.0380, log loss 0.1458, intercept -0.47, slope 0.92; stacked_refit AUPRC 0.353, Brier 0.0386, log loss 0.1481, intercept -0.47, slope 0.91. Code-negative AUROC is in the table above.
 
 ## Calibration in the large by stratum (TEST)
 

@@ -1,0 +1,421 @@
+{
+ "what": "ICD-9 571.9 as a domain of the drawn sample; aggregates only; counts 1-10 never written",
+ "script": "docs/run_2026-12-18/scripts/phase1_domain_estimate.py",
+ "bootstrap": {
+  "kind": "subject-cluster",
+  "replicates": 500,
+  "seed": 20260919,
+  "interval": "95% percentile"
+ },
+ "population_n": 373992,
+ "subjects_n": 161119,
+ "solely_5719_admissions": 40,
+ "code_positive_current": 5740,
+ "code_positive_no5719": 5700,
+ "population": {
+  "a": {
+   "label": "(a) v1.1.0 inpatient",
+   "current": {
+    "A": 4805,
+    "B": 13612,
+    "C": 935,
+    "D": 354640,
+    "recovery_share_pct": 73.91,
+    "recovery_ci95": [
+     72.92,
+     74.83
+    ],
+    "corroboration_share_pct": 83.71,
+    "corroboration_ci95": [
+     82.7,
+     84.8
+    ]
+   },
+   "no5719": {
+    "A": "withheld",
+    "B": "withheld",
+    "C": "withheld",
+    "D": "withheld",
+    "recovery_share_pct": "withheld",
+    "recovery_ci95": "withheld",
+    "corroboration_share_pct": "withheld",
+    "corroboration_ci95": "withheld"
+   },
+   "paired_difference_no5719_minus_current": "withheld",
+   "clears_floor": false,
+   "solely_5719_cells": {
+    "A_to_B": "<11",
+    "C_to_D": "withheld"
+   },
+   "no5719_range_from_public_numbers": {
+    "A": [
+     4795,
+     4804
+    ],
+    "B": [
+     13613,
+     13622
+    ],
+    "C": [
+     896,
+     905
+    ],
+    "D": [
+     354670,
+     354679
+    ],
+    "recovery_share_pct": [
+     73.92,
+     73.96
+    ],
+    "corroboration_share_pct": [
+     84.12,
+     84.28
+    ]
+   }
+  },
+  "b": {
+   "label": "(b) PRIMARY -365/+30",
+   "current": {
+    "A": 5027,
+    "B": 22799,
+    "C": 713,
+    "D": 345453,
+    "recovery_share_pct": 81.93,
+    "recovery_ci95": [
+     81.22,
+     82.66
+    ],
+    "corroboration_share_pct": 87.58,
+    "corroboration_ci95": [
+     86.61,
+     88.55
+    ]
+   },
+   "no5719": {
+    "A": 5015,
+    "B": 22811,
+    "C": 685,
+    "D": 345481,
+    "recovery_share_pct": 81.98,
+    "recovery_ci95": [
+     81.26,
+     82.69
+    ],
+    "corroboration_share_pct": 87.98,
+    "corroboration_ci95": [
+     87.06,
+     88.94
+    ]
+   },
+   "paired_difference_no5719_minus_current": {
+    "recovery_pp": 0.05,
+    "recovery_ci95": [
+     0.02,
+     0.07
+    ],
+    "corroboration_pp": 0.4,
+    "corroboration_ci95": [
+     0.26,
+     0.6
+    ]
+   },
+   "clears_floor": true,
+   "solely_5719_cells": {
+    "A_to_B": 12,
+    "C_to_D": 28
+   }
+  },
+  "c": {
+   "label": "(c) -90/+30",
+   "current": {
+    "A": 4908,
+    "B": 17851,
+    "C": 832,
+    "D": 350401,
+    "recovery_share_pct": 78.43,
+    "recovery_ci95": [
+     77.55,
+     79.25
+    ],
+    "corroboration_share_pct": 85.51,
+    "corroboration_ci95": [
+     84.57,
+     86.53
+    ]
+   },
+   "no5719": {
+    "A": "withheld",
+    "B": "withheld",
+    "C": "withheld",
+    "D": "withheld",
+    "recovery_share_pct": "withheld",
+    "recovery_ci95": "withheld",
+    "corroboration_share_pct": "withheld",
+    "corroboration_ci95": "withheld"
+   },
+   "paired_difference_no5719_minus_current": "withheld",
+   "clears_floor": false,
+   "solely_5719_cells": {
+    "A_to_B": "<11",
+    "C_to_D": "withheld"
+   },
+   "no5719_range_from_public_numbers": {
+    "A": [
+     4898,
+     4907
+    ],
+    "B": [
+     17852,
+     17861
+    ],
+    "C": [
+     793,
+     802
+    ],
+    "D": [
+     350431,
+     350440
+    ],
+    "recovery_share_pct": [
+     78.44,
+     78.48
+    ],
+    "corroboration_share_pct": [
+     85.93,
+     86.09
+    ]
+   }
+  },
+  "d": {
+   "label": "(d) v1.0.0 inpatient",
+   "current": {
+    "A": 4850,
+    "B": 22443,
+    "C": 890,
+    "D": 345809,
+    "recovery_share_pct": 82.23,
+    "recovery_ci95": [
+     81.49,
+     82.91
+    ],
+    "corroboration_share_pct": 84.49,
+    "corroboration_ci95": [
+     83.48,
+     85.6
+    ]
+   },
+   "no5719": {
+    "A": "withheld",
+    "B": "withheld",
+    "C": "withheld",
+    "D": "withheld",
+    "recovery_share_pct": "withheld",
+    "recovery_ci95": "withheld",
+    "corroboration_share_pct": "withheld",
+    "corroboration_ci95": "withheld"
+   },
+   "paired_difference_no5719_minus_current": "withheld",
+   "clears_floor": false,
+   "solely_5719_cells": {
+    "A_to_B": "<11",
+    "C_to_D": "withheld"
+   },
+   "no5719_range_from_public_numbers": {
+    "A": [
+     4840,
+     4849
+    ],
+    "B": [
+     22444,
+     22453
+    ],
+    "C": [
+     851,
+     860
+    ],
+    "D": [
+     345839,
+     345848
+    ],
+    "recovery_share_pct": [
+     82.23,
+     82.27
+    ],
+    "corroboration_share_pct": [
+     84.91,
+     85.07
+    ]
+   }
+  }
+ },
+ "sample": {
+  "charts": 400,
+  "design_strata_n": {
+   "A": 80,
+   "B": 150,
+   "C": 70,
+   "D": 100
+  },
+  "design_weights": {
+   "A": 62.8375,
+   "B": 151.9933,
+   "C": 10.1857,
+   "D": 3454.53
+  },
+  "stored_stratum_and_weight_match_definition_b_current": true,
+  "weights_sum_to_population": 373992.0,
+  "distinct_subjects": "400 minus a count below 11",
+  "charts_beyond_one_per_subject": "<11",
+  "sampled_charts_changing_cell_if_dropped": {
+   "A_to_B": 0,
+   "C_to_D": "<11"
+  },
+  "weights_changed_by_reclassification": 0,
+  "bootstrap": "stratified subject-cluster: subjects resampled within design stratum, design weights unchanged",
+  "estimates": {
+   "a": {
+    "label": "(a) v1.1.0 inpatient",
+    "current": {
+     "recovery_share": {
+      "estimate_pct": "withheld",
+      "why": "a contributing design stratum splits with a count of 1-10"
+     },
+     "corroboration_share": {
+      "estimate_pct": "withheld",
+      "why": "a contributing design stratum splits with a count of 1-10"
+     }
+    },
+    "no5719": {
+     "recovery_share": {
+      "estimate_pct": "withheld",
+      "why": "a contributing design stratum splits with a count of 1-10"
+     },
+     "corroboration_share": {
+      "estimate_pct": "withheld",
+      "why": "a contributing design stratum splits with a count of 1-10"
+     }
+    }
+   },
+   "b": {
+    "label": "(b) PRIMARY -365/+30",
+    "current": {
+     "recovery_share": {
+      "estimate_pct": 81.93,
+      "ci95": "withheld",
+      "why_ci": "interval would be driven only by a count of 1-10 (charts sharing a subject)"
+     },
+     "corroboration_share": {
+      "estimate_pct": 87.58,
+      "ci95": "withheld",
+      "why_ci": "interval would be driven only by a count of 1-10 (charts sharing a subject)"
+     }
+    },
+    "no5719": {
+     "recovery_share": {
+      "estimate_pct": 81.93,
+      "ci95": "withheld",
+      "why_ci": "interval would be driven only by a count of 1-10 (charts sharing a subject)"
+     },
+     "corroboration_share": {
+      "estimate_pct": "withheld",
+      "why": "a contributing design stratum splits with a count of 1-10"
+     }
+    }
+   },
+   "c": {
+    "label": "(c) -90/+30",
+    "current": {
+     "recovery_share": {
+      "estimate_pct": "withheld",
+      "why": "a contributing design stratum splits with a count of 1-10"
+     },
+     "corroboration_share": {
+      "estimate_pct": "withheld",
+      "why": "a contributing design stratum splits with a count of 1-10"
+     }
+    },
+    "no5719": {
+     "recovery_share": {
+      "estimate_pct": "withheld",
+      "why": "a contributing design stratum splits with a count of 1-10"
+     },
+     "corroboration_share": {
+      "estimate_pct": "withheld",
+      "why": "a contributing design stratum splits with a count of 1-10"
+     }
+    }
+   },
+   "d": {
+    "label": "(d) v1.0.0 inpatient",
+    "current": {
+     "recovery_share": {
+      "estimate_pct": "withheld",
+      "why": "a contributing design stratum splits with a count of 1-10"
+     },
+     "corroboration_share": {
+      "estimate_pct": "withheld",
+      "why": "a contributing design stratum splits with a count of 1-10"
+     }
+    },
+    "no5719": {
+     "recovery_share": {
+      "estimate_pct": "withheld",
+      "why": "a contributing design stratum splits with a count of 1-10"
+     },
+     "corroboration_share": {
+      "estimate_pct": "withheld",
+      "why": "a contributing design stratum splits with a count of 1-10"
+     }
+    }
+   }
+  },
+  "estimates_written": 3,
+  "estimates_withheld": 13,
+  "corroboration_b_no5719_range_from_public_numbers": [
+   87.73,
+   89.16
+  ]
+ },
+ "adjudicated_bounds": {
+  "scenarios": "15 design scenarios of docs/aim1a_precision_forecast.md",
+  "adjudicated_positive_total_range": [
+   22231,
+   44064
+  ],
+  "note_rule_ppv_and_sensitivity": "do not involve the code axis: identical under both code sets when design weights are kept",
+  "under_capture_shift_is": "sum of design weights of sampled reclassified charts adjudicated positive, over the weighted positive total; never negative",
+  "population_max_shift_pp": [
+   0.091,
+   0.18
+  ],
+  "sample_realised_max_shift_pp_if_all_reclassified_charts_positive": [
+   0.231,
+   0.458
+  ],
+  "per_reclassified_positive_chart_under_capture_shift_pp_design_weight": [
+   0.0231,
+   0.0458
+  ],
+  "design_weight_of_a_reclassified_C_chart": 10.1857,
+  "design_weight_of_a_D_chart": 3454.53,
+  "design_weight_of_an_A_chart": 62.8375,
+  "pooled_revised_weight_for_code_neg_note_neg_range": [
+   3140.7,
+   3420.6
+  ],
+  "pooled_over_design_weight_factor_for_a_reclassified_chart": [
+   308,
+   336
+  ],
+  "one_reclassified_chart_at_pooled_weight_as_pct_of_positive_total": [
+   7.1,
+   15.4
+  ],
+  "one_reclassified_chart_at_design_weight_as_pct_of_positive_total": [
+   0.023,
+   0.046
+  ],
+  "population_admissions_the_reclassified_charts_stand_for": 28
+ }
+}
